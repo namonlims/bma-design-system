@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T08:06:23.658Z",
+  "generated": "2026-12-14T03:47:13.073Z",
   "source": "src/components/icons/Icon.jsx (repo on GitHub) + design.md Appendix B (Material)",
   "format": "vector — elements[] = SVG primitives (path d · polyline points · circle cx/cy/r …); svg = ready-to-use markup",
   "count": 282,
