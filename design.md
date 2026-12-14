@@ -1,3 +1,4337 @@
+# Design System Token Reference
+
+> **Canonical package:** [`@mih/design-tokens`](https://github.com/namonlims/mih-design) (`packages/design-tokens`).  
+> CSS custom properties ship from that package (`tokens.css`); this `design.md` is the human-readable mirror.  
+> Edit tokens in **mih-design**, then run `npm run tokens:pull` here to refresh this file.
+>
+> Auto-generated from Figma Variable exports. Last updated: 26 ต.ค. 2569 (§1–§4 synced from tokens/figma/ (primitive · brand · breakpoint · semantic) · §4.7 = token ที่ vibe code ใช้แล้ว)
+
+## 0. Working Rules (บังคับทุกงาน UI — ไม่ต้องสั่งซ้ำ)
+
+### 0.1 Component + Hierarchy — ทุกงานที่สร้างออกมา
+
+> ทุกหน้า / ป๊อปอัป / การ์ด / ฟอร์ม / ตาราง ที่สร้างหรือแก้ **ต้องประกอบจาก component กลาง และจัด hierarchy ให้ชัดเสมอ**
+> (ผู้ใช้สั่ง 8 ต.ค. 69 "ทุกการสร้างงานออกมา จะต้องมีการจัด component และ hierarchy")
+
+**Component**
+
+| กติกา | รายละเอียด |
+|---|---|
+| ใช้ของกลางก่อน | ค้นใน `src/components` + §5–§6 + `ComponentsLibraryPage` ก่อนเขียนใหม่ — `Table` · `Popup` · `TabBar` · `PrimarySearch` · `FilterDropdown` · `Select` · `InputField` · `ColorfulBadge` / `StatusBadge` · `Brand*Button` · `CollapsibleCard` · `Tooltip` (`TooltipGroups`) ฯลฯ |
+| ไม่วาดซ้ำ | ห้ามสร้างปุ่ม / แท็บ / ป้าย / ช่องกรอก / ตารางเองด้วย `<div>` + style เมื่อมีตัวกลางอยู่แล้ว |
+| ซ้ำ ≥ 2 ที่ = แยก component | ชิ้นที่ใช้มากกว่าหนึ่งหน้า แยกเป็น component (ไม่ copy-paste) แล้วลงทะเบียนใน design.md §6 + `ComponentsLibraryPage` |
+| ค่าทุกตัวมาจาก token | สี / ระยะ / ขนาดตัวอักษร / มุม / เงา — §1–§4 (ดู `CLAUDE.md`) |
+
+**Hierarchy**
+
+| ระดับ | ใช้ทำอะไร | Token |
+|---|---|---|
+| 1. หัวข้อ (การ์ด / หัวข้อหลัก) | บอกว่าส่วนนี้คืออะไร | `--type-size-base` · `--type-weight-bold` · `--text-brandPrimary-default` |
+| 2. คำอธิบาย / สรุป 1 บรรทัด | บริบทสั้น ๆ ใต้หัวข้อ | `--type-size-xs`–`sm` · `--text-content-secondary` / `tertiary` |
+| 3. กลุ่มย่อย | รวมข้อมูลที่เกี่ยวกัน มีหัวกลุ่มเล็ก + เส้นคั่น | หัวกลุ่ม `--type-size-sm` medium · เส้น `--border-neutral-quaternary` |
+| 4. ป้าย / ค่า | label ซ้าย (เทา) — value ขวา (เข้ม) เรียงคอลัมน์ตรงกัน | label `--text-input-label` / `tertiary` · value `--text-content-default` |
+
+- **ระยะห่างบอกลำดับ:** ระหว่างกลุ่ม `--dim-space-600` (24) > ในกลุ่ม `--dim-space-400` (16) > ป้าย↔ค่า `--dim-space-200` (8)
+- **ปุ่มบอกลำดับ:** การกระทำหลัก 1 ปุ่ม = Fill · รอง = Outline · ที่เหลือ = Ghost / ⋮ (§5.10)
+- **ข้อความยาว:** แยกเป็นรายการ / ตาราง / label-value — ไม่เขียนเป็นประโยคยาวต่อกัน (ทูลทิปดู §6.8.8)
+- **ข้อมูลอ่านอย่างเดียว vs ช่องกรอก:** แยกให้เห็นชัด (ข้อความบนพื้นอ่อน vs ช่อง input)
+**Alignment** (ผู้ใช้สั่ง 17 ต.ค. 69 "เวลาออกแบบต้องอ้างอิง Hierarchy และมี Alignment เพื่อความใช้งานง่าย อ่านง่าย")
+
+| กติกา | รายละเอียด |
+|---|---|
+| ขอบซ้ายเดียวต่อส่วน | หัวข้อ · สรุป · หัวกลุ่ม · ป้าย ในการ์ด/ส่วนเดียวกันเริ่มที่แนวเดียวกัน ไม่เยื้องเอง |
+| ค่าตรงคอลัมน์ | label/value ใช้ grid `max-content minmax(0,1fr)` หรือคอลัมน์ป้ายกว้างคงที่ — ค่าทุกแถวในการ์ดเดียวกันเริ่มที่แนวเดียวกัน แม้อยู่ต่างกลุ่ม |
+| แถวเดียวกันสูง/กว้างเท่ากัน | ช่องกรอก · ปุ่ม · การ์ดในแถวเดียวกันสูงเท่ากัน · ไอคอนกับข้อความกึ่งกลางแนวตั้ง |
+| ตัวเลข | ในตารางชิดขวา + `tabular-nums` · หน่วยต่อท้ายตัวเลขเดียวกันทุกแถว |
+| ปุ่ม | ปุ่มของส่วนอยู่ตำแหน่งเดิมทุกหน้า (หัวการ์ดขวา / ท้ายป๊อปอัปขวา) · ปุ่มหลักอยู่ขวาสุด |
+| จัดกลางเฉพาะ | empty state · ตัวเลข KPI เดี่ยว · ภาพประกอบ — นอกนั้นชิดซ้าย |
+| จอแคบ | grid ยุบ 4 → 2 → 1 คอลัมน์โดยขอบซ้ายยังตรงกัน · label/value จอ < 640 ซ้อนบน-ล่าง |
+| ตรวจก่อนส่ง | ดูภาพหน้าจอ 1440 · 390 ว่าแนวขอบซ้ายน้อยที่สุดและค่าทุกแถวตรงคอลัมน์ |
+
+### 0.2 Collapse / Expand — กางได้ทีละอัน
+
+ดู §6.9.0 — ทุกการพับ-กางในกลุ่มเดียวกัน กางอันใหม่ อันเดิมหุบ (`useAccordionItem`)
+
+---
+
+## 1. Primitive Tokens
+
+Primitive tokens are the raw, mode-independent values. They are the source of truth referenced by all other layers.
+
+### 1a. Color Palettes
+
+Each palette has 11 steps (50 → 950). Values are in HEX.
+
+
+#### `emerald`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F4FBF8` |
+| 100 | `#E2F3EB` |
+| 200 | `#C5EDDA` |
+| 300 | `#91DFBB` |
+| 400 | `#6AD6A5` |
+| 500 | `#54CF97` |
+| 600 | `#08A768` |
+| 700 | `#007549` |
+| 800 | `#004C31` |
+| 900 | `#003322` |
+| 950 | `#002318` |
+
+#### `forest`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FAFCFA` |
+| 100 | `#EFF5EF` |
+| 200 | `#E1F0E0` |
+| 300 | `#A7D2A3` |
+| 400 | `#78B573` |
+| 500 | `#53954E` |
+| 600 | `#427C3D` |
+| 700 | `#366233` |
+| 800 | `#2E4F2C` |
+| 900 | `#274126` |
+| 950 | `#102310` |
+
+#### `neutral`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F9FBFB` |
+| 100 | `#F4F5F5` |
+| 200 | `#E2E4E6` |
+| 300 | `#C9CDD0` |
+| 400 | `#ADB2B7` |
+| 500 | `#858C92` |
+| 600 | `#636B72` |
+| 700 | `#4D5358` |
+| 800 | `#363B3F` |
+| 900 | `#222629` |
+| 950 | `#111314` |
+
+#### `slate`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F5F6FA` |
+| 100 | `#F5F7F9` |
+| 200 | `#E9EDF5` |
+| 300 | `#CBD5E1` |
+| 400 | `#94A3B8` |
+| 500 | `#64748B` |
+| 600 | `#475569` |
+| 700 | `#334155` |
+| 800 | `#1E293B` |
+| 900 | `#0F172A` |
+| 950 | `#020617` |
+
+#### `grey`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFFFFF` |
+| 100 | `#FDFDFD` |
+| 200 | `#FAFAFA` |
+| 300 | `#F7F7F7` |
+| 400 | `#F4F4F4` |
+| 500 | `#F0F0F0` |
+| 600 | `#EBEBEB` |
+| 700 | `#E8E8E8` |
+| 800 | `#E3E3E3` |
+| 900 | `#DEDEDE` |
+| 950 | `#DADADA` |
+
+#### `pink`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FBF4F8` |
+| 100 | `#FCE7F3` |
+| 200 | `#FBCFE8` |
+| 300 | `#F9A8D4` |
+| 400 | `#F472B6` |
+| 500 | `#EC4899` |
+| 600 | `#DB2777` |
+| 700 | `#BE185D` |
+| 800 | `#9D174D` |
+| 900 | `#831843` |
+| 950 | `#500724` |
+
+#### `yellow`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FBFAF4` |
+| 100 | `#FEF9C3` |
+| 200 | `#FEF08A` |
+| 300 | `#FDE047` |
+| 400 | `#FACC15` |
+| 500 | `#EAB308` |
+| 600 | `#CA8A04` |
+| 700 | `#A16207` |
+| 800 | `#854D0E` |
+| 900 | `#713F12` |
+| 950 | `#422006` |
+
+#### `orange`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFF9F0` |
+| 100 | `#FFEDD5` |
+| 200 | `#FED7AA` |
+| 300 | `#FDBA74` |
+| 400 | `#FB923C` |
+| 500 | `#F97316` |
+| 600 | `#EA580C` |
+| 700 | `#C2410C` |
+| 800 | `#9A3412` |
+| 900 | `#7C2D12` |
+| 950 | `#431407` |
+
+#### `teal`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F4FBFA` |
+| 100 | `#D1F6EE` |
+| 200 | `#A2EDDE` |
+| 300 | `#6CDCCA` |
+| 400 | `#3EC3B2` |
+| 500 | `#24A899` |
+| 600 | `#1B867D` |
+| 700 | `#196C65` |
+| 800 | `#195652` |
+| 900 | `#194845` |
+| 950 | `#082B2A` |
+
+#### `purple`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F7F3FC` |
+| 100 | `#F3E8FF` |
+| 200 | `#E9D5FF` |
+| 300 | `#D8B4FE` |
+| 400 | `#C084FC` |
+| 500 | `#A855F7` |
+| 600 | `#9333EA` |
+| 700 | `#7E22CE` |
+| 800 | `#6B21A8` |
+| 900 | `#581C87` |
+| 950 2 | `#3B0764` |
+
+#### `magenta`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FAF3FC` |
+| 100 | `#F9D6FE` |
+| 200 | `#F3ADFD` |
+| 300 | `#EA78F9` |
+| 400 | `#DC4CF2` |
+| 500 | `#C926E0` |
+| 600 | `#A81BBD` |
+| 700 | `#871598` |
+| 800 | `#6E1379` |
+| 900 | `#5A125F` |
+| 950 | `#380040` |
+
+#### `blue`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F0F6FF` |
+| 100 | `#DBEAFE` |
+| 200 | `#BFDBFE` |
+| 300 | `#93C5FD` |
+| 400 | `#60A5FA` |
+| 500 | `#3B82F6` |
+| 600 | `#2563EB` |
+| 700 | `#1D4ED8` |
+| 800 | `#1E40AF` |
+| 900 | `#1E3A8A` |
+| 950 | `#172554` |
+
+#### `indigo`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F3F5FC` |
+| 100 | `#EEF2FF` |
+| 200 | `#E0E7FF` |
+| 300 | `#C7D2FE` |
+| 400 | `#A5B4FC` |
+| 500 | `#818CF8` |
+| 600 | `#6366F1` |
+| 700 | `#4F46E5` |
+| 800 | `#4338CA` |
+| 900 | `#3730A3` |
+| 950 | `#1E1B4B` |
+
+#### `red`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFF0F0` |
+| 100 | `#FEE2E2` |
+| 200 | `#FECACA` |
+| 300 | `#FCA5A5` |
+| 400 | `#F87171` |
+| 500 | `#EF4444` |
+| 600 | `#DC2626` |
+| 700 | `#B91C1C` |
+| 800 | `#991B1B` |
+| 900 | `#7F1D1D` |
+| 950 | `#450A0A` |
+
+#### Special Color Tokens
+
+Alpha-baked shadow primitives. Alpha is pre-multiplied into the swatch — consumers use them as drop-shadow / glow color values directly.
+
+| Token | Hex | Opacity |
+|-------|-----|---------|
+| `color.shadow.050` | `#64748B` | 10 % |
+| `color.shadow.100` | `#64748B` | 15 % |
+| `color.shadow.400` | `#64748B` | 25 % |
+| `color.shadow.indigo-050` | `#818CF8` | 10 % |
+| `color.shadow.indigo-100` | `#818CF8` | 15 % |
+| `color.shadow.indigo-400` | `#818CF8` | 25 % |
+
+> **Indigo shadow primitives** alias `indigo/400` (`#818CF8` — the same swatch used by `--surface-colorfulbadge-indigo-bold`) at three opacity tiers. Used wherever a brand-violet ambient glow is needed — e.g. Doctor AI panel hover and indigo-bold pill drops.
+
+Alpha-baked **background tint** primitives (Figma scope `EFFECT_COLOR`). Each is a `teal`/`sky-cyan` swatch pre-multiplied to 20 % — used directly as a translucent fill (e.g. card / chip ambient wash). The light and dark modes alias these via `background.bg.*` (§4).
+
+| Token | Hex | Opacity |
+|-------|-----|---------|
+| `color.bg.sky-cyan-400` | `#40AAF2` | 20 % |
+| `color.bg.sky-cyan-600` | `#0A73CB` | 20 % |
+| `color.bg.teal-400` | `#3EC3B2` | 20 % |
+| `color.bg.teal-600` | `#1B867D` | 20 % |
+
+Solid **sky-cyan/700** (`--color-sky-cyan-700 = #0859A8`) — the ศูนย์ number text
+inside the Clinic Card badge (Figma DS Card `E5DppVK8yi0EKJp1SUuKa9` 39:197); the
+badge fill itself is a 141° cyan gradient (token exception, inline).
+
+---
+
+### 1a-2. Additional Color Palettes (from JSON)
+
+> Palettes below come from `primitive.tokens.json` and are addressable as primitives. Brand modes (§2) reach into a subset of these for their `primary`/`secondary` maps.
+
+
+#### `blue-serenity`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F0F2FF` |
+| 100 | `#E4E8FF` |
+| 200 | `#D0D7FF` |
+| 300 | `#BBC6FE` |
+| 400 | `#A5B3FC` |
+| 500 | `#8EA0F8` |
+| 600 | `#7A8CF0` |
+| 700 | `#6676E0` |
+| 800 | `#5060C8` |
+| 900 | `#3A4AAA` |
+| 950 | `#2A3488` |
+
+#### `peachy-blush`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFF5F0` |
+| 100 | `#FDE8DE` |
+| 200 | `#FAC8B8` |
+| 300 | `#F5A595` |
+| 400 | `#EE8278` |
+| 500 | `#E0625E` |
+| 600 | `#C84858` |
+| 700 | `#A93556` |
+| 800 | `#882549` |
+| 900 | `#65183A` |
+| 950 | `#440E28` |
+
+#### `sage`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#EEF5EF` |
+| 100 | `#D8EBDA` |
+| 200 | `#B2D5B8` |
+| 300 | `#88BA93` |
+| 400 | `#5F9D6E` |
+| 500 | `#4A8459` |
+| 600 | `#3D6E4A` |
+| 700 | `#34593E` |
+| 800 | `#2B4733` |
+| 900 | `#233829` |
+| 950 | `#17261B` |
+
+#### `warm-gray`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F5F3F1` |
+| 100 | `#EBE7E4` |
+| 200 | `#D5CEC9` |
+| 300 | `#BDB5AF` |
+| 400 | `#A39A94` |
+| 500 | `#8A8078` |
+| 600 | `#726760` |
+| 700 | `#5C504A` |
+| 800 | `#463C37` |
+| 900 | `#312B26` |
+| 950 | `#211D19` |
+
+#### `periwinkle`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F0F0FF` |
+| 100 | `#E4E3FE` |
+| 200 | `#C9C8FC` |
+| 300 | `#A8A5F8` |
+| 400 | `#8B87F2` |
+| 500 | `#7068E8` |
+| 600 | `#5C50D4` |
+| 700 | `#4B3FBA` |
+| 800 | `#3A3092` |
+| 900 | `#272070` |
+| 950 | `#1A1550` |
+
+#### `sky-cyan`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F4F9FD` |
+| 100 | `#E5F2FC` |
+| 200 | `#BCDDF9` |
+| 300 | `#80C3F7` |
+| 400 | `#40AAF2` |
+| 500 | `#0E90E8` |
+| 600 | `#0A73CB` |
+| 700 | `#0859A8` |
+| 800 | `#0A4383` |
+| 900 | `#0C3062` |
+| 950 | `#081E40` |
+
+#### `rose`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FEF2F2` |
+| 100 | `#FCE4E5` |
+| 200 | `#F8C5C7` |
+| 300 | `#F2A0A3` |
+| 400 | `#EA8285` |
+| 500 | `#E27B7F` |
+| 600 | `#CC5E62` |
+| 700 | `#AB4548` |
+| 800 | `#8C3437` |
+| 900 | `#6B2527` |
+| 950 | `#4A181A` |
+
+#### `muted-teal`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F0F8F7` |
+| 100 | `#DAEEED` |
+| 200 | `#B5DBD9` |
+| 300 | `#8DC3C0` |
+| 400 | `#7AABA8` |
+| 500 | `#6F9693` |
+| 600 | `#5A7D7A` |
+| 700 | `#486462` |
+| 800 | `#374E4C` |
+| 900 | `#283A38` |
+| 950 | `#1A2726` |
+
+#### `lavender`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F7F4FF` |
+| 100 | `#EDE7FF` |
+| 200 | `#DDD0FF` |
+| 300 | `#D0BEFF` |
+| 400 | `#CBBCFF` |
+| 500 | `#C8B6FF` |
+| 600 | `#A98EF0` |
+| 700 | `#8A6CD8` |
+| 800 | `#6B4EB8` |
+| 900 | `#4E3490` |
+| 950 | `#342068` |
+
+#### `lime`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F5FCE6` |
+| 100 | `#EAF7CC` |
+| 200 | `#D5EF9A` |
+| 300 | `#BDE36A` |
+| 400 | `#ADD654` |
+| 500 | `#A5CF4F` |
+| 600 | `#88B033` |
+| 700 | `#6B8E26` |
+| 800 | `#526C1C` |
+| 900 | `#3B4E14` |
+| 950 | `#27340D` |
+
+#### `soft-rose`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FEF5F6` |
+| 100 | `#FDE8EA` |
+| 200 | `#FBD1D4` |
+| 300 | `#F8B8BC` |
+| 400 | `#F6AEB2` |
+| 500 | `#F4A4AA` |
+| 600 | `#E07880` |
+| 700 | `#C25560` |
+| 800 | `#9E3A44` |
+| 900 | `#78272F` |
+| 950 | `#521A20` |
+
+#### `soft-lavender`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FAF7FF` |
+| 100 | `#F2ECFF` |
+| 200 | `#E5D9FF` |
+| 300 | `#D6C6FA` |
+| 400 | `#C5B2F5` |
+| 500 | `#B49EEE` |
+| 600 | `#9D87D8` |
+| 700 | `#836FC0` |
+| 800 | `#6655A0` |
+| 900 | `#4A3D7A` |
+| 950 | `#302754` |
+
+#### `soft-sky`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F5FBFF` |
+| 100 | `#E8F5FD` |
+| 200 | `#D6ECFA` |
+| 300 | `#D6ECFA` |
+| 400 | `#A8D3EE` |
+| 500 | `#8EC4E5` |
+| 600 | `#8EC4E5` |
+| 700 | `#5594C4` |
+| 800 | `#3D78A8` |
+| 900 | `#285A82` |
+| 950 | `#183D5C` |
+
+#### `soft-yellow`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFFDF5` |
+| 100 | `#FDF8E2` |
+| 200 | `#FAF0C4` |
+| 300 | `#F8E7AA` |
+| 400 | `#F6DE9C` |
+| 500 | `#F5DD90` |
+| 600 | `#DEC472` |
+| 700 | `#C4A852` |
+| 800 | `#A08838` |
+| 900 | `#786420` |
+| 950 | `#4E4010` |
+
+#### `soft-peach`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFFAF7` |
+| 100 | `#FEF0E8` |
+| 200 | `#FDE2D0` |
+| 300 | `#FCD1B8` |
+| 400 | `#FBBEA0` |
+| 500 | `#FAA381` |
+| 600 | `#E88A66` |
+| 700 | `#D0714D` |
+| 800 | `#B05A38` |
+| 900 | `#844026` |
+| 950 | `#562814` |
+
+#### `dusty-mauve`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F9F4F5` |
+| 100 | `#F2E6E8` |
+| 200 | `#E4CDD0` |
+| 300 | `#D0ADB2` |
+| 400 | `#B58E94` |
+| 500 | `#977177` |
+| 600 | `#7E5A60` |
+| 700 | `#664750` |
+| 800 | `#503840` |
+| 900 | `#3C2A30` |
+| 950 | `#281C21` |
+
+#### `cool-lavender`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#F5F0FF` |
+| 100 | `#EAE0FF` |
+| 200 | `#D0BFFF` |
+| 300 | `#AC8AE8` |
+| 400 | `#8B62D4` |
+| 500 | `#6E45BC` |
+| 600 | `#5230A0` |
+| 700 | `#3C1E80` |
+| 800 | `#281260` |
+| 900 | `#180945` |
+| 950 | `#0C0528` |
+
+#### `sakura`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFF8FA` |
+| 100 | `#FFEDF3` |
+| 200 | `#FFE0EC` |
+| 300 | `#FFCFDF` |
+| 400 | `#FFC0D4` |
+| 500 | `#F5AFCA` |
+| 600 | `#E89DBA` |
+| 700 | `#D687A8` |
+| 800 | `#C07494` |
+| 900 | `#A35C7C` |
+| 950 | `#8A4665` |
+
+#### `rose-mist`
+
+| Step | Hex |
+|------|-----|
+| 50 | `#FFF9F9` |
+| 100 | `#FCEEED` |
+| 200 | `#F8E0DF` |
+| 300 | `#F4D0CF` |
+| 400 | `#EEBFBE` |
+| 500 | `#E5ADAC` |
+| 600 | `#D49A99` |
+| 700 | `#BC8584` |
+| 800 | `#A06F6E` |
+| 900 | `#7E5554` |
+| 950 | `#5E3C3C` |
+
+### 1b. Typography
+
+#### Font Size (px)
+
+| Token | Value |
+| --- | --- |
+| `typography.size.xxs` | `10` |
+| `typography.size.xs` | `12` |
+| `typography.size.sm` | `14` |
+| `typography.size.base` | `16` |
+| `typography.size.title` | `16` — alias `size.base` · page / component titles (`--type-size-title`) |
+| `typography.size.lg` | `18` |
+| `typography.size.xl` | `20` |
+| `typography.size.2xl` | `24` |
+| `typography.size.3xl` | `30` |
+| `typography.size.4xl` | `36` |
+| `typography.size.5xl` | `48` |
+| `typography.size.6xl` | `60` |
+
+#### Font Weight
+
+| Token | Value |
+| --- | --- |
+| `typography.weight.thin` | `100` |
+| `typography.weight.light` | `300` |
+| `typography.weight.regular` | `400` |
+| `typography.weight.medium` | `500` |
+| `typography.weight.bold` | `700` |
+| `typography.weight.title` | `400` — alias `weight.regular` · page / popup / table titles (`--type-weight-title`) |
+| `typography.weight.heading-strong` | `500` — alias `weight.medium` (`--type-weight-heading-strong`) |
+
+#### Letter Spacing
+
+| Token | Value |
+| --- | --- |
+| `typography.letter-spacing.tighter` | `-2` |
+| `typography.letter-spacing.tight` | `-1.5` |
+| `typography.letter-spacing.normal` | `0` |
+| `typography.letter-spacing.wide` | `2.5` |
+| `typography.letter-spacing.wider` | `5` |
+| `typography.letter-spacing.widest` | `10` |
+
+#### Font Family
+
+| Token | Value |
+| --- | --- |
+| `typography.family.heading-graphic` | `Sao Chingcha` |
+| `typography.family.heading-graphic2` | `Mitr` |
+| `typography.family.heading-content` | `Sarabun` |
+| `typography.family.body` | `Sarabun` |
+| `typography.family.ui` | `Sarabun` |
+
+#### Font Style
+
+| Token | Value |
+| --- | --- |
+| `typography.style.thin` | `Thin` |
+| `typography.style.light` | `Light` |
+| `typography.style.regular` | `Regular` |
+| `typography.style.medium` | `Medium` |
+| `typography.style.bold` | `Bold` |
+
+> `heading-graphic` (Sao Chingcha) and `heading-graphic2` (Mitr — Google Fonts) are the two **brand display** typefaces; Mitr has broader weight coverage (200–900). Body / heading / UI use Sarabun.
+
+### 1c. Dimension
+
+#### Spacing (px)
+
+| Token | Value |
+| --- | --- |
+| `dimension.space.0` | `0` |
+| `dimension.space.100` | `4` |
+| `dimension.space.150` | `6` |
+| `dimension.space.200` | `8` |
+| `dimension.space.250` | `10` — โค้ดใช้แล้ว (§4.7) |
+| `dimension.space.300` | `12` |
+| `dimension.space.400` | `16` |
+| `dimension.space.500` | `20` |
+| `dimension.space.600` | `24` |
+| `dimension.space.700` | `28` — โค้ดใช้แล้ว (§4.7) |
+| `dimension.space.800` | `32` |
+| `dimension.space.900` | `36` — โค้ดใช้แล้ว (§4.7) |
+| `dimension.space.1000` | `40` — โค้ดใช้แล้ว (§4.7) |
+| `dimension.space.1200` | `48` |
+| `dimension.space.1600` | `64` |
+| `dimension.space.2400` | `96` |
+| `dimension.space.4000` | `160` |
+| `dimension.space.050` | `2` (CSS `--dim-space-50` · §4.7) |
+| `dimension.space.negative-100` | `-4` |
+| `dimension.space.negative-200` | `-8` |
+| `dimension.space.negative-300` | `-12` |
+| `dimension.space.negative-400` | `-16` |
+| `dimension.space.negative-600` | `-24` |
+
+#### Border Radius (px)
+
+| Token | Value |
+| --- | --- |
+| `dimension.radius.0` | `0` |
+| `dimension.radius.100` | `4` |
+| `dimension.radius.150` | `6` |
+| `dimension.radius.200` | `8` |
+| `dimension.radius.300` | `10` |
+| `dimension.radius.400` | `12` |
+| `dimension.radius.500` | `16` |
+| `dimension.radius.600` | `24` |
+| `dimension.radius.700` | `32` |
+| `dimension.radius.800` | `40` |
+| `dimension.radius.full` | `9999` |
+
+#### Size Scale (px)
+
+| Token | Value |
+| --- | --- |
+| `dimension.size.1` | `1` |
+| `dimension.size.50` | `4` |
+| `dimension.size.100` | `8` |
+| `dimension.size.200` | `12` |
+| `dimension.size.250` | `14` |
+| `dimension.size.300` | `16` |
+| `dimension.size.400` | `20` |
+| `dimension.size.500` | `24` |
+| `dimension.size.600` | `32` |
+| `dimension.size.700` | `36` |
+| `dimension.size.800` | `40` |
+| `dimension.size.900` | `44` |
+| `dimension.size.1000` | `48` |
+| `dimension.size.1100` | `52` |
+| `dimension.size.1200` | `56` |
+| `dimension.size.1300` | `60` |
+| `dimension.size.1400` | `64` |
+| `dimension.size.1500` | `68` |
+| `dimension.size.1600` | `72` |
+| `dimension.size.1700` | `80` |
+| `dimension.size.1800` | `96` |
+| `dimension.size.1900` | `112` |
+| `dimension.size.2000` | `128` |
+| `dimension.size.2100` | `160` |
+| `dimension.size.2200` | `192` |
+| `dimension.size.2300` | `224` |
+| `dimension.size.2400` | `256` |
+| `dimension.size.2500` | `320` |
+| `dimension.size.2600` | `384` |
+| `dimension.size.2700` | `448` |
+| `dimension.size.2800` | `512` |
+| `dimension.size.2900` | `640` |
+| `dimension.size.2950` | `720` |
+| `dimension.size.3000` | `768` |
+| `dimension.size.3100` | `960` |
+| `dimension.size.3200` | `1200` |
+
+#### Blur (px)
+
+| Token | Value |
+| --- | --- |
+| `dimension.blur.100` | `4` |
+
+#### Opacity
+
+| Token | CSS variable | Value | ใช้กับ |
+| --- | --- | --- | --- |
+| `opacity.disabled` | `--opacity-disabled` | `0.5` | ตัวคุมที่ปิดใช้งานซึ่งไม่มีสี disabled ของตัวเอง (XCloseButton · ปุ่มไอคอน) |
+
+#### Depth / Z-index
+
+| Token | Value |
+| --- | --- |
+| `dimension.depth.0` | `0` |
+| `dimension.depth.100` | `4` |
+| `dimension.depth.200` | `8` |
+| `dimension.depth.400` | `16` |
+| `dimension.depth.800` | `32` |
+| `dimension.depth.1200` | `48` |
+| `dimension.depth.025` | `1` |
+| `dimension.depth.negative-025` | `-1` |
+| `dimension.depth.negative-100` | `-4` |
+| `dimension.depth.negative-200` | `-8` |
+| `dimension.depth.negative-400` | `-16` |
+| `dimension.depth.negative-800` | `-32` |
+| `dimension.depth.negative-1200` | `-48` |
+
+#### Stroke Width (px)
+
+| Token | Value |
+| --- | --- |
+| `dimension.stroke.100` | `1` |
+| `dimension.stroke.150` | `1.5` |
+| `dimension.stroke.200` | `2` |
+| `dimension.stroke.300` | `3` |
+| `dimension.stroke.400` | `4` |
+| `dimension.stroke.500` | `5` |
+| `dimension.stroke.600` | `6` |
+| `dimension.stroke.700` | `7` |
+| `dimension.stroke.800` | `8` |
+| `dimension.stroke.900` | `9` |
+
+> `dimension.radius.1000` (100px) — success card top arch (Archive Mobile [178:122765](https://www.figma.com/design/4WXeI8fgBLQGgQ9VheM2yD/-Archive--Mobile-Application?node-id=178-122765)).
+
+### 1d. Effect Styles
+
+Effect styles define shadows and blurs. Multi-layer effects are separated by `+`.
+
+**Shadow color notation:** `#RRGGBBAA` where AA is alpha in hex (e.g. `1A` = 10%, `26` = 15%, `40` = 25%)
+
+| Token | Effect Layers |
+|-------|---------------|
+| `effect.input.100` | `drop_shadow blur=0px x=0 y=0 #08A76826` |
+| `effect.drop-shadow-top.100` | `drop_shadow blur=4px x=0 y=-1 #64748B1A` |
+| `effect.drop-shadow-top.200` | `drop_shadow blur=4px x=0 y=-1 #64748B1A` + `drop_shadow blur=8px x=0 y=-1 #64748B26` |
+| `effect.drop-shadow-top.300` | `drop_shadow blur=4px x=0 y=-4 #64748B1A` + `drop_shadow blur=4px x=0 y=-4 #64748B26` |
+| `effect.drop-shadow-top.400` | `drop_shadow blur=4px x=0 y=-4 #64748B1A` + `drop_shadow blur=32px x=0 y=-16 #64748B26` |
+| `effect.drop-shadow-top.500` | `drop_shadow blur=4px x=0 y=-4 #64748B1A` + `drop_shadow blur=16px x=0 y=-16 #64748B26` |
+| `effect.drop-shadow-top.600` | `drop_shadow blur=32px x=0 y=-16 #64748B40` |
+| `effect.drop-shadow-bottom.100` | `drop_shadow blur=4px x=0 y=1 #64748B1A` → `--shadow-drop-bottom-100` · alias `--shadow-avatar-ring` |
+| `effect.drop-shadow-bottom.200` | `drop_shadow blur=4px x=0 y=1 #64748B1A` + `drop_shadow blur=8px x=0 y=1 #64748B26` |
+| `effect.drop-shadow-bottom.300` | `drop_shadow blur=4px x=0 y=4 #64748B1A` + `drop_shadow blur=4px x=0 y=4 #64748B26` |
+| `effect.drop-shadow-bottom.400` | `drop_shadow blur=4px x=0 y=4 #64748B1A` + `drop_shadow blur=32px x=0 y=16 #64748B26` |
+| `effect.drop-shadow-bottom.500` | `drop_shadow blur=4px x=0 y=4 #64748B1A` + `drop_shadow blur=16px x=0 y=16 #64748B26` |
+| `effect.drop-shadow-bottom.600` | `drop_shadow blur=32px x=0 y=16 #64748B40` |
+| `effect.brand-drop-shadow-top.100` | `drop_shadow blur=4px x=0 y=-1 #08A76814` |
+| `effect.brand-drop-shadow-top.200` | `drop_shadow blur=4px x=0 y=-1 #08A76814` + `drop_shadow blur=8px x=0 y=-1 #08A7681A` |
+| `effect.brand-drop-shadow-top.300` | `drop_shadow blur=4px x=0 y=-4 #08A76814` + `drop_shadow blur=4px x=0 y=-4 #08A7681A` |
+| `effect.brand-drop-shadow-top.400` | `drop_shadow blur=4px x=0 y=-4 #08A76814` + `drop_shadow blur=32px x=0 y=-16 #08A7681A` |
+| `effect.brand-drop-shadow-top.500` | `drop_shadow blur=4px x=0 y=-4 #08A76814` + `drop_shadow blur=16px x=0 y=-16 #08A7681A` |
+| `effect.brand-drop-shadow-top.600` | `drop_shadow blur=32px x=0 y=-16 #08A76833` |
+| `effect.brand-drop-shadow-bottom.100` | `drop_shadow blur=4px x=0 y=1 #08A76814` |
+| `effect.brand-drop-shadow-bottom.200` | `drop_shadow blur=4px x=0 y=1 #08A76814` + `drop_shadow blur=8px x=0 y=1 #08A7681A` |
+| `effect.brand-drop-shadow-bottom.300` | `drop_shadow blur=4px x=0 y=4 #08A76814` + `drop_shadow blur=4px x=0 y=4 #08A7681A` |
+| `effect.brand-drop-shadow-bottom.400` | `drop_shadow blur=4px x=0 y=4 #08A76814` + `drop_shadow blur=32px x=0 y=16 #08A7681A` |
+| `effect.brand-drop-shadow-bottom.500` | `drop_shadow blur=4px x=0 y=4 #08A76814` + `drop_shadow blur=16px x=0 y=16 #08A7681A` |
+| `effect.brand-drop-shadow-bottom.600` | `drop_shadow blur=32px x=0 y=16 #08A76833` |
+| `effect.brand-inner-shadow.100` | `inner_shadow blur=2px x=0 y=1 #08A76814` |
+| `effect.brand-inner-shadow.200` | `inner_shadow blur=4px x=0 y=2 #08A7681A` |
+| `effect.brand-inner-shadow.300` | `inner_shadow blur=6px x=0 y=4 #08A7681F` |
+| `effect.brand-inner-shadow.400` | `inner_shadow blur=8px x=0 y=4 #08A76826` |
+| `effect.brand-inner-shadow.500` | `inner_shadow blur=12px x=0 y=8 #08A7682E` |
+| `effect.brand-inner-shadow.600` | `inner_shadow blur=16px x=0 y=12 #08A76838` |
+| `effect.blur.overlay` | `background_blur 8px` |
+| `effect.blur.layer` | `layer_blur 6px` |
+| `effect.blur.glass` | `background_blur 12px` |
+| `effect.indigo-drop-shadow-bottom.100` | `drop_shadow blur=4px x=0 y=1 #818CF814` |
+| `effect.indigo-drop-shadow-bottom.200` | `drop_shadow blur=4px x=0 y=1 #818CF814` + `drop_shadow blur=8px x=0 y=1 #818CF81A` |
+| `effect.telemed-fab-hover` (→ `--shadow-telemed-fab-hover`) | `drop_shadow blur=28px spread=-4 x=0 y=10 #7A4CE580` + `drop_shadow blur=12px x=0 y=4 #D833A152` — purple→magenta glow on the telemed floating CTA hover, matches its gradient |
+
+#### Motion tokens
+
+CSS custom properties for enter/exit transitions. Declared in [`src/index.css`](src/index.css) `:root`; consumed by `.mih-popup-*` (centered modals) and `.mih-popover-in` (anchored popovers).
+
+| Token | CSS variable | Value | Role |
+|---|---|---|---|
+| Modal duration | `--motion-duration-modal` | **220 ms** | Overlay + panel enter/exit for `<Popup>` · `<AlertDialog>` |
+| Popover duration | `--motion-duration-popover` | **160 ms** | Anchored popover entrance (`Popover`, `ProfilePopover`, search panels) |
+| Standard easing | `--motion-easing-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Modal fade + lift |
+| Popover easing | `--motion-easing-popover` | `ease-out` | Popover scale-in |
+| Panel offset Y | `--motion-panel-offset-y` | `var(--dim-space-200)` (**8 px**) | Modal panel start position (enter from below) |
+| Panel scale from | `--motion-panel-scale-from` | **0.98** | Modal panel start scale |
+| Calendar duration | `--motion-duration-calendar` | **320 ms** | Appointment calendar period slide (`AppointmentCalendarView`) |
+| Calendar offset X | `--motion-offset-calendar-x` | `var(--dim-space-600)` (**24 px**) | Horizontal slide distance |
+| Enter easing | `--motion-easing-enter` | `cubic-bezier(0.16, 1, 0.3, 1)` | Calendar slide · step transitions |
+
+> **Reduced motion:** `@media (prefers-reduced-motion: reduce)` disables transitions on `.mih-popup-overlay` / `.mih-popup-dialog` and snaps to the visible state.
+
+---
+
+## 2. Brand Tokens
+
+Brand tokens alias Primitive color palettes. There are **10 brand modes**. Each mode defines:
+- **primary** — maps to one Primitive color palette
+- **secondary** — maps to another Primitive color palette
+
+Switching the brand mode automatically changes all components that alias brand tokens — including Button, Form Input, Checkbox, Radio, Step, Calendar, Timeslot, Search, and more.
+
+### Implementation — CSS Variable System
+
+The preview uses a two-layer CSS variable system so every brand-aliased token updates atomically when the mode changes.
+
+**Layer 1 — Brand Primitives** (switch these per mode):
+
+```css
+/* In :root — default (emerald/forest) */
+--brand-p50: #F4FBF8;  --brand-p100: #E2F3EB;  --brand-p200: #C5EDDA;
+--brand-p300: #84DBB4; --brand-p400: #6AD6A5;  --brand-p500: #54CF97;
+--brand-p600: #08A768; --brand-p700: #007549;  --brand-p800: #004C31;
+--brand-p900: #003322; --brand-p950: #002318;
+/* RGB triplets for rgba() */
+--brand-p600-rgb: 8, 167, 104;
+--brand-p700-rgb: 0, 117, 73;
+```
+
+**Layer 2 — Semantic Tokens** (reference brand primitives):
+
+```css
+/* Button */
+--surface-brandPrimaryButton-default:       var(--brand-p700);
+--surface-brandPrimaryButton-default-hover: var(--brand-p800);
+--surface-brandPrimaryButton-tertiary:      var(--brand-p100);
+--border-brandPrimaryButton-default:        var(--brand-p700);
+--focus-ring-brand: rgba(var(--brand-p600-rgb), 0.25);
+
+/* Form Input */
+--border-input-hover:        var(--brand-p600);
+--border-input-typing:       var(--brand-p600);
+--focus-ring-input-hover:    rgba(var(--brand-p600-rgb), 0.14);
+
+/* Checkbox / Radio */
+--surface-checkbox-checked:  var(--brand-p700);
+--border-checkbox-hover:     var(--brand-p600);
+
+/* Step */
+--sdc-circle-def-bg:  var(--brand-p100);   /* surface/steps/default */
+--sdc-circle-cur-bg:  var(--brand-p700);   /* surface/steps/selected */
+--sdc-circle-cur-ring: rgba(var(--brand-p600-rgb), 0.15);
+
+/* Calendar, Timeslot, Search, Action List … all alias var(--brand-p*) */
+```
+
+**Mode switching** — set `data-brand` on `<html>`:
+
+```js
+// JS
+function setBrand(mode) {
+  document.documentElement.setAttribute('data-brand', mode);
+}
+```
+
+```css
+/* CSS override per mode */
+[data-brand="blue-serenity"] {
+  --brand-p700: #6676E0;
+  --brand-p600: #7A8CF0;
+  --brand-p600-rgb: 122, 140, 240;
+  --brand-p700-rgb: 102, 118, 224;
+  /* … all steps 50–950 … */
+}
+```
+
+### Brand Modes Overview
+
+| Mode | primary palette | secondary palette | Primary-700 | Primary-600 |
+|------|-----------------|-------------------|-------------|-------------|
+| `default` | `emerald` | `forest` | `#007549` | `#08A768` |
+| `blue-serenity` | `blue-serenity` | `blue-serenity` | `#6676E0` | `#7A8CF0` |
+| `dusty-mauve` | `dusty-mauve` | `dusty-mauve` | `#664750` | `#7E5A60` |
+| `muted-teal` | `muted-teal` | `muted-teal` | `#486462` | `#5A7D7A` |
+| `rose-mist` | `rose-mist` | `rose-mist` | `#BC8584` | `#D49A99` |
+| `sakura` | `sakura` | `sakura` | `#D687A8` | `#E89DBA` |
+| `soft-lavender` | `soft-lavender` | `soft-lavender` | `#836FC0` | `#9D87D8` |
+| `soft-peach` | `soft-peach` | `soft-peach` | `#D0714D` | `#E88A66` |
+| `soft-sky` | `soft-sky` | `soft-sky` | `#5594C4` | `#8EC4E5` |
+| `warm-gray` | `warm-gray` | `warm-gray` | `#5C504A` | `#726760` |
+
+### Brand Color Values per Mode
+
+Each brand token step (`50`–`950`) resolves to the corresponding step in the mapped Primitive palette.
+
+> **Usage in code:** Reference `brand.primary.{step}` or `brand.secondary.{step}` and switch the brand mode to automatically change colors. Alpha tokens (`primaryBorder`, `PrimaryShadow`, `primaryText`) follow the same brand-mode switch and are pre-baked transparency variants used for shadows, focus rings, and subdued text.
+
+#### Brand: `default`
+
+| Step | primary (`emerald`) | secondary (`forest`) |
+|------|------------------------|------------------------|
+| 50 | `#F4FBF8` | `#FAFCFA` |
+| 100 | `#E2F3EB` | `#EFF5EF` |
+| 200 | `#C5EDDA` | `#E1F0E0` |
+| 300 | `#91DFBB` | `#A7D2A3` |
+| 400 | `#6AD6A5` | `#78B573` |
+| 500 | `#54CF97` | `#53954E` |
+| 600 | `#08A768` | `#427C3D` |
+| 700 | `#007549` | `#366233` |
+| 800 | `#004C31` | `#2E4F2C` |
+| 900 | `#003322` | `#274126` |
+| 950 | `#002318` | `#102310` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#6AD6A5` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#08A768` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#6AD6A5` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#6AD6A5` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#6AD6A5` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#08A768` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#08A768` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#08A768` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#7DE0B3` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#007549` | `50%` | `primaryText/700` |
+
+#### Brand: `blue-serenity`
+
+| Step | primary (`blue-serenity`) | secondary (`blue-serenity`) |
+|------|------------------------|------------------------|
+| 50 | `#F0F2FF` | `#F0F2FF` |
+| 100 | `#E4E8FF` | `#E4E8FF` |
+| 200 | `#D0D7FF` | `#D0D7FF` |
+| 300 | `#BBC6FE` | `#BBC6FE` |
+| 400 | `#A5B3FC` | `#A5B3FC` |
+| 500 | `#8EA0F8` | `#8EA0F8` |
+| 600 | `#7A8CF0` | `#7A8CF0` |
+| 700 | `#6676E0` | `#6676E0` |
+| 800 | `#5060C8` | `#5060C8` |
+| 900 | `#3A4AAA` | `#3A4AAA` |
+| 950 | `#2A3488` | `#2A3488` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#A5B3FC` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#8EA0F8` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#A5B3FC` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#A5B3FC` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#A5B3FC` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#8EA0F8` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#8EA0F8` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#8EA0F8` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#BBC6FE` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#6676E0` | `50%` | `primaryText/700` |
+
+#### Brand: `dusty-mauve`
+
+| Step | primary (`dusty-mauve`) | secondary (`dusty-mauve`) |
+|------|------------------------|------------------------|
+| 50 | `#F9F4F5` | `#F9F4F5` |
+| 100 | `#F2E6E8` | `#F2E6E8` |
+| 200 | `#E4CDD0` | `#E4CDD0` |
+| 300 | `#D0ADB2` | `#D0ADB2` |
+| 400 | `#B58E94` | `#B58E94` |
+| 500 | `#977177` | `#977177` |
+| 600 | `#7E5A60` | `#7E5A60` |
+| 700 | `#664750` | `#664750` |
+| 800 | `#503840` | `#503840` |
+| 900 | `#3C2A30` | `#3C2A30` |
+| 950 | `#281C21` | `#281C21` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#B58E94` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#7E5A60` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#B58E94` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#B58E94` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#B58E94` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#7E5A60` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#7E5A60` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#7E5A60` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#D0ADB2` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#664750` | `50%` | `primaryText/700` |
+
+#### Brand: `muted-teal`
+
+| Step | primary (`muted-teal`) | secondary (`muted-teal`) |
+|------|------------------------|------------------------|
+| 50 | `#F0F8F7` | `#F0F8F7` |
+| 100 | `#DAEEED` | `#DAEEED` |
+| 200 | `#B5DBD9` | `#B5DBD9` |
+| 300 | `#8DC3C0` | `#8DC3C0` |
+| 400 | `#7AABA8` | `#7AABA8` |
+| 500 | `#6F9693` | `#6F9693` |
+| 600 | `#5A7D7A` | `#5A7D7A` |
+| 700 | `#486462` | `#486462` |
+| 800 | `#374E4C` | `#374E4C` |
+| 900 | `#283A38` | `#283A38` |
+| 950 | `#1A2726` | `#1A2726` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#7AABA8` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#6F9693` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#7AABA8` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#7AABA8` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#7AABA8` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#6F9693` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#6F9693` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#6F9693` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#8DC3C0` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#486462` | `50%` | `primaryText/700` |
+
+#### Brand: `rose-mist`
+
+| Step | primary (`rose-mist`) | secondary (`rose-mist`) |
+|------|------------------------|------------------------|
+| 50 | `#FFF9F9` | `#FFF9F9` |
+| 100 | `#FCEEED` | `#FCEEED` |
+| 200 | `#F8E0DF` | `#F8E0DF` |
+| 300 | `#F4D0CF` | `#F4D0CF` |
+| 400 | `#EEBFBE` | `#EEBFBE` |
+| 500 | `#E5ADAC` | `#E5ADAC` |
+| 600 | `#D49A99` | `#D49A99` |
+| 700 | `#BC8584` | `#BC8584` |
+| 800 | `#A06F6E` | `#A06F6E` |
+| 900 | `#7E5554` | `#7E5554` |
+| 950 | `#5E3C3C` | `#5E3C3C` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#EEBFBE` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#D49A99` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#EEBFBE` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#EEBFBE` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#EEBFBE` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#D49A99` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#D49A99` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#D49A99` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#F4D0CF` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#BC8584` | `50%` | `primaryText/700` |
+
+#### Brand: `sakura`
+
+| Step | primary (`sakura`) | secondary (`sakura`) |
+|------|------------------------|------------------------|
+| 50 | `#FFF8FA` | `#FFF8FA` |
+| 100 | `#FFEDF3` | `#FFEDF3` |
+| 200 | `#FFE0EC` | `#FFE0EC` |
+| 300 | `#FFCFDF` | `#FFCFDF` |
+| 400 | `#FFC0D4` | `#FFC0D4` |
+| 500 | `#F5AFCA` | `#F5AFCA` |
+| 600 | `#E89DBA` | `#E89DBA` |
+| 700 | `#D687A8` | `#D687A8` |
+| 800 | `#C07494` | `#C07494` |
+| 900 | `#A35C7C` | `#A35C7C` |
+| 950 | `#8A4665` | `#8A4665` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#FFC0D4` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#E89DBA` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#FFC0D4` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#FFC0D4` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#FFC0D4` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#E89DBA` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#E89DBA` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#E89DBA` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#F9A8D4` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#D687A8` | `50%` | `primaryText/700` |
+
+#### Brand: `soft-lavender`
+
+| Step | primary (`soft-lavender`) | secondary (`soft-lavender`) |
+|------|------------------------|------------------------|
+| 50 | `#FAF7FF` | `#FAF7FF` |
+| 100 | `#F2ECFF` | `#F2ECFF` |
+| 200 | `#E5D9FF` | `#E5D9FF` |
+| 300 | `#D6C6FA` | `#D6C6FA` |
+| 400 | `#C5B2F5` | `#C5B2F5` |
+| 500 | `#B49EEE` | `#B49EEE` |
+| 600 | `#9D87D8` | `#9D87D8` |
+| 700 | `#836FC0` | `#836FC0` |
+| 800 | `#6655A0` | `#6655A0` |
+| 900 | `#4A3D7A` | `#4A3D7A` |
+| 950 | `#302754` | `#302754` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#C5B2F5` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#9D87D8` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#C5B2F5` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#C5B2F5` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#C5B2F5` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#9D87D8` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#9D87D8` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#9D87D8` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#D6C6FA` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#836FC0` | `50%` | `primaryText/700` |
+
+#### Brand: `soft-peach`
+
+| Step | primary (`soft-peach`) | secondary (`soft-peach`) |
+|------|------------------------|------------------------|
+| 50 | `#FFFAF7` | `#FFFAF7` |
+| 100 | `#FEF0E8` | `#FEF0E8` |
+| 200 | `#FDE2D0` | `#FDE2D0` |
+| 300 | `#FCD1B8` | `#FCD1B8` |
+| 400 | `#FBBEA0` | `#FBBEA0` |
+| 500 | `#FAA381` | `#FAA381` |
+| 600 | `#E88A66` | `#E88A66` |
+| 700 | `#D0714D` | `#D0714D` |
+| 800 | `#B05A38` | `#B05A38` |
+| 900 | `#844026` | `#844026` |
+| 950 | `#562814` | `#562814` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#FBBEA0` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#E88A66` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#FBBEA0` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#FBBEA0` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#FBBEA0` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#E88A66` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#E88A66` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#E88A66` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#FCD1B8` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#D0714D` | `50%` | `primaryText/700` |
+
+#### Brand: `soft-sky`
+
+| Step | primary (`soft-sky`) | secondary (`soft-sky`) |
+|------|------------------------|------------------------|
+| 50 | `#F5FBFF` | `#F5FBFF` |
+| 100 | `#E8F5FD` | `#E8F5FD` |
+| 200 | `#D6ECFA` | `#D6ECFA` |
+| 300 | `#D6ECFA` | `#D6ECFA` |
+| 400 | `#A8D3EE` | `#A8D3EE` |
+| 500 | `#8EC4E5` | `#8EC4E5` |
+| 600 | `#8EC4E5` | `#8EC4E5` |
+| 700 | `#5594C4` | `#5594C4` |
+| 800 | `#3D78A8` | `#3D78A8` |
+| 900 | `#285A82` | `#285A82` |
+| 950 | `#183D5C` | `#183D5C` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#A8D3EE` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#8EC4E5` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#A8D3EE` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#A8D3EE` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#A8D3EE` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#8EC4E5` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#8EC4E5` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#8EC4E5` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#A8D3EE` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#5594C4` | `50%` | `primaryText/700` |
+
+#### Brand: `warm-gray`
+
+| Step | primary (`warm-gray`) | secondary (`warm-gray`) |
+|------|------------------------|------------------------|
+| 50 | `#F5F3F1` | `#F5F3F1` |
+| 100 | `#EBE7E4` | `#EBE7E4` |
+| 200 | `#D5CEC9` | `#D5CEC9` |
+| 300 | `#BDB5AF` | `#BDB5AF` |
+| 400 | `#A39A94` | `#A39A94` |
+| 500 | `#8A8078` | `#8A8078` |
+| 600 | `#726760` | `#726760` |
+| 700 | `#5C504A` | `#5C504A` |
+| 800 | `#463C37` | `#463C37` |
+| 900 | `#312B26` | `#312B26` |
+| 950 | `#211D19` | `#211D19` |
+
+| Alpha Token | Hex | Alpha | Source step |
+|-------------|-----|-------|-------------|
+| `brand.primaryBorder.400` | `#A39A94` | `15%` | `primaryBorder/400` |
+| `brand.primaryBorder.600` | `#8A8078` | `15%` | `primaryBorder/600` |
+| `brand.PrimaryShadow.400` | `#A39A94` | `8%` | `PrimaryShadow/400` |
+| `brand.PrimaryShadow.401` | `#A39A94` | `10%` | `PrimaryShadow/401` |
+| `brand.PrimaryShadow.402` | `#A39A94` | `20%` | `PrimaryShadow/402` |
+| `brand.PrimaryShadow.600` | `#8A8078` | `8%` | `PrimaryShadow/600` |
+| `brand.PrimaryShadow.601` | `#8A8078` | `10%` | `PrimaryShadow/601` |
+| `brand.PrimaryShadow.602` | `#8A8078` | `20%` | `PrimaryShadow/602` |
+| `brand.primaryText.300` | `#BDB5AF` | `50%` | `primaryText/300` |
+| `brand.primaryText.700` | `#5C504A` | `50%` | `primaryText/700` |
+
+---
+
+## 3. Breakpoint Tokens
+
+Breakpoint tokens define responsive layout widths aligned with Tailwind CSS breakpoints.
+
+| Mode | `default` (px) |
+|------|----------------|
+| `xs` | `402` |
+| `sm` | `640` |
+| `md` | `768` |
+| `lg` | `1024` |
+| `xl` | `1280` |
+| `2xl` | `1536` |
+
+---
+
+## 4. Semantic Tokens
+
+Semantic tokens assign design meaning to values. They have two modes — **light** and **dark** — and reference Brand (for primary/secondary) or Primitive tokens.
+
+**Categories:** `background` · `text` · `border` · `icon` · `surface`
+
+> **Primary/Secondary tokens change** when the Brand mode is switched. All other semantic tokens (neutral, disabled, positive, warning, progress, danger, info, screen) reference Primitive directly and remain stable across brands.
+
+### How light → dark works
+
+Dark mode **inverts the palette step**, it does not pick new colours:
+
+| Light step | Dark step |
+|---|---|
+| 50 | 950 |
+| 100 | 900 |
+| 200 | 800 |
+| 300 | 700 |
+| 400 | 600 |
+| 500 | 500 (unchanged — the midpoint) |
+
+Examples: `neutral/100` `#F4F5F5` → `neutral/900` `#222629` · `red/100` `#FEE2E2` →
+`red/900` `#7F1D1D` · `blue/200` `#BFDBFE` → `blue/800` `#1E40AF`. The dark column of
+every table below already follows this rule — read the value from the table rather than
+computing it, and never sample a colour by eye.
+
+**Implementation notes** (`tokens.css`):
+
+- Overrides live in `[data-mode="dark"]` blocks, applied via `<html data-mode="dark">`.
+- They are built from the `--d-*` neutral ramp, which **must be declared inside a
+  `[data-mode="dark"]` block**. A ramp declared only under `[data-mobile-theme="dark"]`
+  is out of scope on `<html>`, so every `var(--d-*)` reference fails to compute and
+  silently falls back to its light value — the whole site stays light with no error.
+- Tokens the app reads but `:root` never declares (`var(--x, #light)`) must also be
+  declared in the dark block, otherwise they resolve to their light inline fallback in
+  both modes.
+- `--mobile-*` is scoped to the phone frame and must **not** follow `<html data-mode>`.
+- Text/icon tokens paired with a tinted surface must flip together — a dark surface with
+  dark text is unreadable.
+
+### 4.1. `background`
+
+| Token | Light | Dark | Alias (Light) | Alias (Dark) |
+|-------|-------|------|----------------|----------------|
+| `background.brandPrimary.default` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `background.brandPrimary.default-hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `background.brandPrimary.secondary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `background.brandPrimary.secondary-hover` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `background.brandPrimary.tertiary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `background.brandPrimary.tertiary-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `background.brandSecondary.default` | `#53954E` | `#53954E` | `Brand/secondary/500` | `Brand/secondary/500` |
+| `background.brandSecondary.default-hover` | `#427C3D` | `#53954E` | `Brand/secondary/600` | `Brand/secondary/500` |
+| `background.brandSecondary.secondary` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `background.brandSecondary.secondary-hover` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `background.brandSecondary.tertiary` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `background.brandSecondary.tertiary-hover` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `background.neutral.default` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `background.neutral.default-hover` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `background.neutral.secondary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `background.neutral.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `background.neutral.tertiary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `background.neutral.tertiary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `background.disabled.default` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `background.disabled.default-hover` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `background.disabled.secondary` | `#E2E4E6` | `#E2E4E6` | `Primitive/color/neutral/200` | `Primitive/color/neutral/200` |
+| `background.disabled.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `background.disabled.tertiary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `background.disabled.tertiary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `background.positive.default` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `background.positive.default-hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `background.positive.secondary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `background.positive.secondary-hover` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `background.positive.tertiary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `background.positive.tertiary-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `background.warning.default` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `background.warning.default-hover` | `#EA580C` | `#FB923C` | `Primitive/color/orange/600` | `Primitive/color/orange/400` |
+| `background.warning.secondary` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `background.warning.secondary-hover` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `background.warning.tertiary` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `background.warning.tertiary-hover` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `background.progress.default` | `#EAB308` | `#EAB308` | `Primitive/color/yellow/500` | `Primitive/color/yellow/500` |
+| `background.progress.default-hover` | `#CA8A04` | `#FACC15` | `Primitive/color/yellow/600` | `Primitive/color/yellow/400` |
+| `background.progress.secondary` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `background.progress.secondary-hover` | `#FDE047` | `#A16207` | `Primitive/color/yellow/300` | `Primitive/color/yellow/700` |
+| `background.progress.tertiary` | `#FEF9C3` | `#713F12` | `Primitive/color/yellow/100` | `Primitive/color/yellow/900` |
+| `background.progress.tertiary-hover` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `background.danger.default` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+| `background.danger.default-hover` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `background.danger.secondary` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `background.danger.secondary-hover` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `background.danger.tertiary` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `background.danger.tertiary-hover` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `background.info.default` | `#3B82F6` | `#3B82F6` | `Primitive/color/blue/500` | `Primitive/color/blue/500` |
+| `background.info.default-hover` | `#2563EB` | `#60A5FA` | `Primitive/color/blue/600` | `Primitive/color/blue/400` |
+| `background.info.secondary` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `background.info.secondary-hover` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `background.info.tertiary` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `background.info.tertiary-hover` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `background.screen.100` | `#F5F6FA` | `#0F172A` | `Primitive/color/slate/50` | `Primitive/color/slate/900` |
+| `background.screen.200` | `#F5F7F9` | `#1E293B` | `Primitive/color/slate/100` | `Primitive/color/slate/800` |
+| `background.screen.300` | `#E9EDF5` | `#334155` | `Primitive/color/slate/200` | `Primitive/color/slate/700` |
+| `background.screen.400` | `#CBD5E1` | `#475569` | `Primitive/color/slate/300` | `Primitive/color/slate/600` |
+| `background.screen.default` | `#FFFFFF` | `#0F172A` | `Primitive/color/grey/50` | `Primitive/color/slate/900` |
+| `background.screen.brand-100` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `background.screen.brand-200` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `background.screen.disabled` | `#64748B` | `#94A3B8` | `Primitive/color/slate/500` | `Primitive/color/slate/400` |
+| `background.overlay.default` | `#64748B @ 50%` | `#64748B @ 50%` | `` |
+| `background.bg.teal-400` | `#3EC3B2 @ 20%` | `#1B867D @ 20%` | `Primitive/color/bg/teal-400` |
+| `background.bg.blue-400` | `#40AAF2 @ 20%` | `#0A73CB @ 20%` | `Primitive/color/bg/sky-cyan-400` |
+
+> `background.bg.*` are translucent ambient-wash fills (alpha-baked primitives, §1 *Special Color Tokens*). Light aliases `color/bg/teal-400` & `color/bg/sky-cyan-400`; dark aliases the deeper `color/bg/teal-600` & `color/bg/sky-cyan-600` — both at 20 % opacity.
+
+### 4.2. `text`
+
+| Token | Light | Dark | Alias (Light) | Alias (Dark) |
+|-------|-------|------|----------------|----------------|
+| `text.brandPrimary.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.brandPrimary.secondary` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `text.brandPrimary.tertiary` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `text.brandPrimary.quaternary` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `text.brandPrimary.on-brand` | `#FFFFFF` | `#002318` | `Primitive/color/grey/50` | `Primitive/color/emerald/950` |
+| `text.brandSecondary.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `text.brandSecondary.secondary` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `text.brandSecondary.tertiary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `text.brandSecondary.quaternary` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `text.brandSecondary.on-default` | `#FFFFFF` | `#102310` | `Primitive/color/grey/50` | `Primitive/color/forest/950` |
+| `text.neutral.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.neutral.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.neutral.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.neutral.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.neutral.on-neutral` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.disabled.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.disabled.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.disabled.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.disabled.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.disabled.on-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.positive.default` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.positive.secondary` | `#1B867D` | `#3EC3B2` | `Primitive/color/teal/600` | `Primitive/color/teal/400` |
+| `text.positive.tertiary` | `#3EC3B2` | `#1B867D` | `Primitive/color/teal/400` | `Primitive/color/teal/600` |
+| `text.positive.quaternary` | `#6CDCCA` | `#196C65` | `Primitive/color/teal/300` | `Primitive/color/teal/700` |
+| `text.positive.on-positive` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.warning.default` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.warning.secondary` | `#EA580C` | `#FB923C` | `Primitive/color/orange/600` | `Primitive/color/orange/400` |
+| `text.warning.tertiary` | `#FB923C` | `#EA580C` | `Primitive/color/orange/400` | `Primitive/color/orange/600` |
+| `text.warning.quaternary` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `text.warning.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.progress.default` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `text.progress.secondary` | `#CA8A04` | `#FACC15` | `Primitive/color/yellow/600` | `Primitive/color/yellow/400` |
+| `text.progress.tertiary` | `#FACC15` | `#CA8A04` | `Primitive/color/yellow/400` | `Primitive/color/yellow/600` |
+| `text.progress.quaternary` | `#FDE047` | `#A16207` | `Primitive/color/yellow/300` | `Primitive/color/yellow/700` |
+| `text.progress.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.danger.default` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.danger.secondary` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `text.danger.tertiary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `text.danger.quaternary` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `text.danger.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.info.default` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.info.secondary` | `#2563EB` | `#60A5FA` | `Primitive/color/blue/600` | `Primitive/color/blue/400` |
+| `text.info.tertiary` | `#60A5FA` | `#2563EB` | `Primitive/color/blue/400` | `Primitive/color/blue/600` |
+| `text.info.quaternary` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `text.info.on-info` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.navy.default` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `text.navy.secondary` | `#6366F1` | `#A5B4FC` | `Primitive/color/indigo/600` | `Primitive/color/indigo/400` |
+| `text.navy.tertiary` | `#A5B4FC` | `#6366F1` | `Primitive/color/indigo/400` | `Primitive/color/indigo/600` |
+| `text.navy.quaternary` | `#C7D2FE` | `#4F46E5` | `Primitive/color/indigo/300` | `Primitive/color/indigo/700` |
+| `text.navy.on-info` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.magenta.default` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `text.magenta.secondary` | `#A81BBD` | `#DC4CF2` | `Primitive/color/magenta/600` | `Primitive/color/magenta/400` |
+| `text.magenta.tertiary` | `#DC4CF2` | `#A81BBD` | `Primitive/color/magenta/400` | `Primitive/color/magenta/600` |
+| `text.magenta.quaternary` | `#EA78F9` | `#871598` | `Primitive/color/magenta/300` | `Primitive/color/magenta/700` |
+| `text.magenta.on-info` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.pink.default` | `#BE185D` | `#F9A8D4` | `Primitive/color/pink/700` | `Primitive/color/pink/300` |
+| `text.pink.secondary` | `#DB2777` | `#F472B6` | `Primitive/color/pink/600` | `Primitive/color/pink/400` |
+| `text.pink.tertiary` | `#F472B6` | `#DB2777` | `Primitive/color/pink/400` | `Primitive/color/pink/600` |
+| `text.pink.quaternary` | `#F9A8D4` | `#BE185D` | `Primitive/color/pink/300` | `Primitive/color/pink/700` |
+| `text.pink.on-info` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.breadcrumb.pagename` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.breadcrumb.current` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `text.content.default` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `text.content.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.content.tertiary` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.content.quaternary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.content.on-content` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.input.default` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.input.hover` | `#ADB2B7` | `#C9CDD0` | `Primitive/color/neutral/400` | `Primitive/color/neutral/300` |
+| `text.input.typing` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.input.filled` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.input.error` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.input.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.input.label` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.input.helper` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.input.errorHelper` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `text.input.require` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `text.primarySearch.default` | `#ADB2B7` | `#858C92` | `Primitive/color/neutral/400` | `Primitive/color/neutral/500` |
+| `text.primarySearch.hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.primarySearch.typing` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.primarySearch.filled` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.secondarySearch.default` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.secondarySearch.hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.secondarySearch.typing` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.secondarySearch.filled` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.brandPrimaryButton.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.brandPrimaryButton.secondary` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `text.brandPrimaryButton.tertiary` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `text.brandPrimaryButton.quaternary` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `text.brandPrimaryButton.on-brand` | `#FFFFFF` | `#002318` | `Primitive/color/grey/50` | `Primitive/color/emerald/950` |
+| `text.brandSecondaryButton.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `text.brandSecondaryButton.secondary` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `text.brandSecondaryButton.tertiary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `text.brandSecondaryButton.quaternary` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `text.brandSecondaryButton.on-default` | `#FFFFFF` | `#102310` | `Primitive/color/grey/50` | `Primitive/color/forest/950` |
+| `text.disabledButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.disabledButton.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.disabledButton.tertiary` | `#ADB2B7` | `#858C92` | `Primitive/color/neutral/400` | `Primitive/color/neutral/500` |
+| `text.disabledButton.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.disabledButton.on-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.dangerButton.default` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.dangerButton.secondary` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `text.dangerButton.tertiary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `text.dangerButton.quaternary` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `text.dangerButton.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.neutralButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.neutralButton.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.neutralButton.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.neutralButton.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.neutralButton.on-neutral` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.neutralTag.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.neutralTag.hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.neutralTag.selected` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.neutralTag.selected-hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.brandTag.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.brandTag.title` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.brandTag.hover` | `#007549` | `#C9CDD0` | `Brand/primary/700` | `Primitive/color/neutral/300` |
+| `text.brandTag.selected` | `#007549` | `#C9CDD0` | `Brand/primary/700` | `Primitive/color/neutral/300` |
+| `text.brandTag.selected-hover` | `#007549` | `#C9CDD0` | `Brand/primary/700` | `Primitive/color/neutral/300` |
+| `text.statuslBadge.neutral` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.statuslBadge.brand` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.statuslBadge.info` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.statuslBadge.success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.statuslBadge.warning` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `text.statuslBadge.in progress` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.statuslBadge.error` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.colorfulBadge.badge-on` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.colorfulBadge.grey` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.colorfulBadge.green` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.colorfulBadge.blue` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.colorfulBadge.teal` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.colorfulBadge.yellow` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `text.colorfulBadge.orange` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.colorfulBadge.red` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.colorfulBadge.indigo` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `text.colorfulBadge.pink` | `#BE185D` | `#F9A8D4` | `Primitive/color/pink/700` | `Primitive/color/pink/300` |
+| `text.colorfulBadge.megenta` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `text.colorfulBadge.purple` | `#7E22CE` | `#D8B4FE` | `Primitive/color/purple/700` | `Primitive/color/purple/300` |
+| `text.pagination.default` | `#4D5358` | `#E2E4E6` | `Primitive/color/neutral/700` | `Primitive/color/neutral/200` |
+| `text.pagination.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.pagination.selected` | `#007549` | `#FFFFFF` | `Brand/primary/700` | `Primitive/color/grey/50` |
+| `text.tooltip.tooltip-on` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.tabUnderline.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.tabUnderline.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `text.tabUnderline.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabUnderline.disabled` | `#C9CDD0` | `#636B72` | `Primitive/color/neutral/300` | `Primitive/color/neutral/600` |
+| `text.tabPill.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabPill.subtext-default` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.tabPill.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabPill.subtext-hover` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.tabPill.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabPill.selected-selected` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.tabPill.disabled` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `text.tabPill.selected-disabled` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `text.tabCapsule.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.tabCapsule.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabCapsule.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.tabCapsule.disabled` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.tabCapsule.inProgress` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.tabCapsule.success` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.timeslot.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.timeslot.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.timeslot.disabled` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `text.timeslot.selected` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `text.accordion.collapsed` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.accordion.expanded` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.accordion.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.accordion.content` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.alert.info` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.alert.success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.alert.warning` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.alert.error` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.alertDialog.text` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.alertDialog.subtext` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.calendar.date-default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.calendar.date-current` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar.date-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar.date-selected` | `#FFFFFF` | `#DADADA` | `Primitive/color/grey/50` | `Primitive/color/grey/950` |
+| `text.calendar.date-disabled` | `#CBD5E1` | `#334155` | `Primitive/color/slate/300` | `Primitive/color/slate/700` |
+| `text.calendar.month` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.calendar slot.date-default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.calendar slot.date-current` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.calendar slot.date-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar slot.date-selected` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `text.calendar slot.date-disabled` | `#CBD5E1` | `#334155` | `Primitive/color/slate/300` | `Primitive/color/slate/700` |
+| `text.calendar slot.month` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.calendar slot.slot-default` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `text.calendar slot.slot-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar slot.slot-selected` | `#FFFFFF` | `#DADADA` | `Primitive/color/grey/50` | `Primitive/color/grey/950` |
+| `text.calendar slot.slot-disabled` | `#CBD5E1` | `#334155` | `Primitive/color/slate/300` | `Primitive/color/slate/700` |
+| `text.calendar slot.text` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar slot.cta-default` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `text.calendar slot.cta-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.calendar slot.cta-disabled` | `#CBD5E1` | `#334155` | `Primitive/color/slate/300` | `Primitive/color/slate/700` |
+| `text.list.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.list.subtext` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.list.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.list.subtext-hover` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `text.list.selected` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.list.selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.modal.text` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.modal.subtext` | `#ADB2B7` | `#ADB2B7` | `Primitive/color/neutral/400` | `Primitive/color/neutral/400` |
+| `text.modal.content` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.sideMenu.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.sideMenu.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.sideMenu.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.sideMenu.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.sideMenu.selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.topic.primary-title` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.topic.primary-subtext-default` | `#858C92` | `#ADB2B7` | `Primitive/color/neutral/500` | `Primitive/color/neutral/400` |
+| `text.topic.primary-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.topic.primary-subtext-hover` | `#858C92` | `#ADB2B7` | `Primitive/color/neutral/500` | `Primitive/color/neutral/400` |
+| `text.topic.primary-disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.topic.primary-subtext-disabled` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `text.topic.secondary-title` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.topic.secondary-subtext` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.topic.secondary-subtext-on` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.topic.tertiary-title` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `text.topic.tertiary-subtext` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `text.topic.tertiary-subtext-on` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.navigation.title` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.navigation.subtext` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.statusSummaryCard.Info-number` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.statusSummaryCard.Indigo-number` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `text.statusSummaryCard.lavender-number` | `#8A6CD8` | `#D0BEFF` | `Primitive/color/lavender/700` | `Primitive/color/lavender/300` |
+| `text.statusSummaryCard.sakura-number` | `#D687A8` | `#FFCFDF` | `Primitive/color/sakura/700` | `Primitive/color/sakura/300` |
+| `text.statusSummaryCard.Positive-number` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.statusSummaryCard.Lime-number` | `#6B8E26` | `#BDE36A` | `Primitive/color/lime/700` | `Primitive/color/lime/300` |
+| `text.statusSummaryCard.Inprogress-number` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.statusSummaryCard.Destructive-number` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.statusSummaryCard.subtext` | `#858C92` | `#ADB2B7` | `Primitive/color/neutral/500` | `Primitive/color/neutral/400` |
+| `text.statusSummaryCard.increase` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.statusSummaryCard.decrease` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `text.categorySummaryCard.A-number` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `text.categorySummaryCard.B-number` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.categorySummaryCard.C-number` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.categorySummaryCard.D-number` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `text.categorySummaryCard.E-number` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `text.categorySummaryCard.F-number` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.categorySummaryCard.G-number` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `text.categorySummaryCard.H-number` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `text.categorySummaryCard.Title` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `text.categorySummaryCard.Subtext` | `#858C92` | `#ADB2B7` | `Primitive/color/neutral/500` | `Primitive/color/neutral/400` |
+| `text.categorySummaryCard.Warning` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `text.formBuilder.text` | `#007549` | `#54CF97` | `Brand/primary/700` | `Brand/primary/500` |
+| `text.formBuilder.subtext` | `#858C92` | `#C9CDD0` | `Primitive/color/neutral/500` | `Primitive/color/neutral/300` |
+| `text.formBuilder.error` | `#DC2626` | `#FCA5A5` | `Primitive/color/red/600` | `Primitive/color/red/300` |
+| `text.steps.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.steps.select` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.steps.success` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `text.steps.title` | `#007549 @ 50%` | `#7DE0B3 @ 50%` | `Brand/primaryText/700` |
+| `text.steps.title-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.steps.title-select` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `text.steps.title-success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `text.steps.subtitle` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.table.title` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `text.table.subtext` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `text.table.footer` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+
+### 4.3. `border`
+
+| Token | Light | Dark | Alias (Light) | Alias (Dark) |
+|-------|-------|------|----------------|----------------|
+| `border.brandPrimary.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.brandPrimary.secondary` | `#08A768` | `#08A768` | `Brand/primary/400` · ⚠ โค้ด ≠ Figma (Figma: `#6AD6A5`) |
+| `border.brandPrimary.tertiary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.brandPrimary.quaternary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.brandSecondary.default` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `border.brandSecondary.secondary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `border.brandSecondary.tertiary` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `border.brandSecondary.quaternary` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `border.neutral.default` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `border.neutral.secondary` | `#C8CDD1` | `#636B72` | `Primitive/color/neutral/400` · ⚠ โค้ด ≠ Figma (Figma: `#ADB2B7`) |
+| `border.neutral.tertiary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.neutral.quaternary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `border.disabled.default` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `border.disabled.secondary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `border.disabled.tertiary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.disabled.quaternary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `border.positive.default` | `#1B867D` | `#3EC3B2` | `Primitive/color/teal/600` | `Primitive/color/teal/400` |
+| `border.positive.secondary` | `#3EC3B2` | `#1B867D` | `Primitive/color/teal/400` | `Primitive/color/teal/600` |
+| `border.positive.tertiary` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `border.positive.quaternary` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `border.warning.default` | `#FDBA74` | `#FB923C` | `Primitive/color/orange/600` · ⚠ โค้ด ≠ Figma (Figma: `#EA580C`) |
+| `border.warning.secondary` | `#FB923C` | `#EA580C` | `Primitive/color/orange/400` | `Primitive/color/orange/600` |
+| `border.warning.tertiary` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `border.warning.quaternary` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `border.progress.default` | `#CA8A04` | `#FACC15` | `Primitive/color/yellow/600` | `Primitive/color/yellow/400` |
+| `border.progress.secondary` | `#FACC15` | `#CA8A04` | `Primitive/color/yellow/400` | `Primitive/color/yellow/600` |
+| `border.progress.tertiary` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `border.progress.quaternary` | `#FEF9C3` | `#713F12` | `Primitive/color/yellow/100` | `Primitive/color/yellow/900` |
+| `border.danger.default` | `#E58585` | `#F87171` | `Primitive/color/red/600` · ⚠ โค้ด ≠ Figma (Figma: `#DC2626`) |
+| `border.danger.secondary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `border.danger.tertiary` | `#F6C9C9` | `#991B1B` | `Primitive/color/red/200` · ⚠ โค้ด ≠ Figma (Figma: `#FECACA`) |
+| `border.danger.quaternary` | `#F7D9D9` | `#7F1D1D` | `Primitive/color/red/100` · ⚠ โค้ด ≠ Figma (Figma: `#FEE2E2`) |
+| `border.info.default` | `#2563EB` | `#60A5FA` | `Primitive/color/blue/600` | `Primitive/color/blue/400` |
+| `border.info.secondary` | `#60A5FA` | `#2563EB` | `Primitive/color/blue/400` | `Primitive/color/blue/600` |
+| `border.info.tertiary` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `border.info.quaternary` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `border.input.default` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.input.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.input.typing` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.input.filled` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.input.error` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `border.input.disabled` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.primarySearch.default` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.primarySearch.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.primarySearch.typing` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.primarySearch.filled` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.aiSearch.default` | `#6F82FF` | `#818CF8` | `Primitive/color/indigo/500` · ⚠ โค้ด ≠ Figma (Figma: `#818CF8`) |
+| `border.aiSearch.hover` | `#4338CA` | `#C7D2FE` | `Primitive/color/indigo/700` · ⚠ โค้ด ≠ Figma (Figma: `#4F46E5`) |
+| `border.aiSearch.typing` | `#4338CA` | `#C7D2FE` | `Primitive/color/indigo/700` · ⚠ โค้ด ≠ Figma (Figma: `#4F46E5`) |
+| `border.aiSearch.filled` | `#4F46E5` | `#818CF8` | `Primitive/color/indigo/500` · ⚠ โค้ด ≠ Figma (Figma: `#818CF8`) |
+| `border.secondarySearch.default` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `border.secondarySearch.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.secondarySearch.typing` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.secondarySearch.filled` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `border.image.default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `border.brandPrimaryButton.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.brandPrimaryButton.default-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `border.brandPrimaryButton.secondary` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `border.brandPrimaryButton.secondary-hover` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `border.brandPrimaryButton.tertiary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.brandPrimaryButton.tertiary-hover` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `border.brandPrimaryButton.quaternary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.brandPrimaryButton.quaternary-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.brandSecondaryButton.default` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `border.brandSecondaryButton.default-hover` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `border.brandSecondaryButton.secondary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `border.brandSecondaryButton.secondary-hover` | `#53954E` | `#53954E` | `Brand/secondary/500` | `Brand/secondary/500` |
+| `border.brandSecondaryButton.tertiary` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `border.brandSecondaryButton.tertiary-hover` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `border.brandSecondaryButton.quaternary` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `border.brandSecondaryButton.quaternary-hover` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `border.disabledButton.default` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `border.disabledButton.secondary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `border.disabledButton.tertiary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.disabledButton.quaternary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `border.dangerButton.default` | `#DC2626` | `#FCA5A5` | `Primitive/color/red/600` | `Primitive/color/red/300` |
+| `border.dangerButton.default-hover` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `border.dangerButton.secondary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `border.dangerButton.secondary-hover` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+| `border.dangerButton.tertiary` | `#FECACA` | `#7F1D1D` | `Primitive/color/red/200` | `Primitive/color/red/900` |
+| `border.dangerButton.tertiary-hover` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `border.dangerButton.quaternary` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `border.dangerButton.quaternary-hover` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `border.neutralButton.default` | `#4D5358` | `#ADB2B7` | `Primitive/color/neutral/600` · ⚠ โค้ด ≠ Figma (Figma: `#636B72`) |
+| `border.neutralButton.default-hover` | `#363B3F` | `#C9CDD0` | `Primitive/color/neutral/700` · ⚠ โค้ด ≠ Figma (Figma: `#4D5358`) |
+| `border.neutralButton.secondary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `border.neutralButton.secondary-hover` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `border.neutralButton.tertiary` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.neutralButton.tertiary-hover` | `#C9CDD0` | `#636B72` | `Primitive/color/neutral/300` | `Primitive/color/neutral/600` |
+| `border.neutralButton.quaternary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `border.neutralButton.quaternary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.neutralTag.default` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.neutralTag.default-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.neutralTag.selected` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.neutralTag.quaternary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.brandTag.default` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.brandTag.default-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.brandTag.selected` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.brandTag.quaternary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.modal.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.modal.secondary` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `border.modal.tertiary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.modal.quaternary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.modal.cardBorder` | `#F5F6FA` | `#004C31` | `Primitive/color/slate/50` | `Brand/primary/800` |
+| `border.navigation.default` | `#F4F5F5` | `#4D5358` | `Primitive/color/neutral/100` | `Primitive/color/neutral/700` |
+| `border.calendar slot.slot-default` | `#E2F3EB` | `#002318` | `Brand/primary/100` | `Brand/primary/950` |
+| `border.calendar slot.slot-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.calendar slot.slot-selected` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `border.calendar slot.slot-disabled` | `#F5F7F9` | `#0F172A` | `Primitive/color/slate/100` | `Primitive/color/slate/900` |
+| `border.statusBadge.brand` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.statusBadge.neutral` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.statusBadge.info` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `border.statusBadge.success` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `border.statusBadge.warning` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `border.statusBadge.warning2` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `border.statusBadge.error` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `border.colorfulBadge.brand` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.colorfulBadge.neutral` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.colorfulBadge.info` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `border.colorfulBadge.success` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `border.colorfulBadge.warning` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `border.colorfulBadge.warning2` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `border.colorfulBadge.error` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `border.popover.grey` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.tab.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.tab.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.tab.selected-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `border.tab.line` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `border.accordion.default` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `border.accordion.line` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.alert.info` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `border.alert.success` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `border.alert.warning` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `border.alert.error` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `border.alertDialog.default` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.sideMenu.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `border.sideMenu.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.sideMenu.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `border.sideMenu.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.sideMenu.selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.timeslot.default` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.pill.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `border.tabCapsule.default` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.tabCapsule.hover` | `#C5EDDA` | `#007549` | `Brand/primary/200` | `Brand/primary/700` |
+| `border.tabCapsule.selected` | `#C5EDDA` | `#007549` | `Brand/primary/200` | `Brand/primary/700` |
+| `border.tabCapsule.disabled` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.tabCapsule.inProgress` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.tabCapsule.success` | `#E2E4E6` | `#24A899` | `Primitive/color/neutral/200` | `Primitive/color/teal/500` |
+| `border.card.default` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `border.card.brand-100` | `#C5EDDA` | `#4D5358` | `Primitive/color/emerald/200` | `Primitive/color/neutral/700` |
+| `border.card.indigo-100` | `#E0E7FF` | `#4F46E5` | `Primitive/color/indigo/200` | `Primitive/color/indigo/700` |
+| `border.card.blue-100` | `#BFDBFE` | `#1D4ED8` | `Primitive/color/blue/200` | `Primitive/color/blue/700` |
+| `border.card.sakura-100` | `#FFE0EC` | `#D687A8` | `Primitive/color/sakura/200` | `Primitive/color/sakura/700` |
+| `border.switch.default` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `border.switch.disabled` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `border.formBuilder.default` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.formBuilder.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `border.formBuilder.filled` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.formBuilder.error` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `border.steps.default` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `border.table.default` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `border.table.line` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `border.dropdown.default` | `#EBEBEB` | `#F4F4F4` | `Primitive/color/grey/600` | `Primitive/color/grey/400` |
+| `border.actionList.default` | `#EBEBEB` | `#F4F4F4` | `Primitive/color/grey/600` | `Primitive/color/grey/400` |
+| `border.slider.primary` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `border.slider.neutral` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `border.slider.blue` | `#3B82F6` | `#3B82F6` | `Primitive/color/blue/500` | `Primitive/color/blue/500` |
+| `border.slider.indigo` | `#818CF8` | `#818CF8` | `Primitive/color/indigo/500` | `Primitive/color/indigo/500` |
+| `border.slider.lavender` | `#C8B6FF` | `#C8B6FF` | `Primitive/color/lavender/500` | `Primitive/color/lavender/500` |
+| `border.slider.teal` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `border.slider.lime` | `#A5CF4F` | `#A5CF4F` | `Primitive/color/lime/500` | `Primitive/color/lime/500` |
+| `border.slider.sakura` | `#F5AFCA` | `#F5AFCA` | `Primitive/color/sakura/500` | `Primitive/color/sakura/500` |
+| `border.slider.orange` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `border.slider.red` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+
+### 4.4. `icon`
+
+| Token | Light | Dark | Alias (Light) | Alias (Dark) |
+|-------|-------|------|----------------|----------------|
+| `icon.brandPrimary.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.brandPrimary.secondary` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.brandPrimary.tertiary` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `icon.brandPrimary.quaternary` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `icon.brandPrimary.on-brand` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.brandSecondary.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `icon.brandSecondary.secondary` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `icon.brandSecondary.tertiary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `icon.brandSecondary.quaternary` | `#91DFBB` | `#366233` | `Brand/secondary/300` · ⚠ โค้ด ≠ Figma (Figma: `#A7D2A3`) |
+| `icon.brandSecondary.on-default` | `#FFFFFF` | `#102310` | `Primitive/color/grey/50` | `Primitive/color/forest/950` |
+| `icon.neutral.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.neutral.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `icon.neutral.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.neutral.quaternary` | `#C6CBD0` | `#4D5358` | `Primitive/color/neutral/300` · ⚠ โค้ด ≠ Figma (Figma: `#C9CDD0`) |
+| `icon.neutral.on-neutral` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.disabled.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.disabled.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `icon.disabled.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.disabled.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.disabled.on-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.positive.default` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.positive.secondary` | `#1B867D` | `#3EC3B2` | `Primitive/color/teal/600` | `Primitive/color/teal/400` |
+| `icon.positive.tertiary` | `#3EC3B2` | `#1B867D` | `Primitive/color/teal/400` | `Primitive/color/teal/600` |
+| `icon.positive.quaternary` | `#6CDCCA` | `#196C65` | `Primitive/color/teal/300` | `Primitive/color/teal/700` |
+| `icon.positive.on-brand` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.positive.success` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `icon.warning.default` | `#F59E0B` | `#FDBA74` | `Primitive/color/orange/700` · ⚠ โค้ด ≠ Figma (Figma: `#C2410C`) |
+| `icon.warning.secondary` | `#EA580C` | `#FB923C` | `Primitive/color/orange/600` | `Primitive/color/orange/400` |
+| `icon.warning.tertiary` | `#EA580C` | `#EA580C` | `Primitive/color/orange/400` · ⚠ โค้ด ≠ Figma (Figma: `#FB923C`) |
+| `icon.warning.quaternary` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `icon.warning.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.progress.default` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `icon.progress.secondary` | `#CA8A04` | `#FACC15` | `Primitive/color/yellow/600` | `Primitive/color/yellow/400` |
+| `icon.progress.tertiary` | `#FACC15` | `#CA8A04` | `Primitive/color/yellow/400` | `Primitive/color/yellow/600` |
+| `icon.progress.quaternary` | `#FDE047` | `#A16207` | `Primitive/color/yellow/300` | `Primitive/color/yellow/700` |
+| `icon.progress.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.danger.default` | `#DC2626` | `#FCA5A5` | `Primitive/color/red/700` · ⚠ โค้ด ≠ Figma (Figma: `#B91C1C`) |
+| `icon.danger.secondary` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `icon.danger.tertiary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `icon.danger.quaternary` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `icon.danger.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.info.default` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `icon.info.secondary` | `#2563EB` | `#60A5FA` | `Primitive/color/blue/600` | `Primitive/color/blue/400` |
+| `icon.info.tertiary` | `#60A5FA` | `#2563EB` | `Primitive/color/blue/400` | `Primitive/color/blue/600` |
+| `icon.info.quaternary` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `icon.info.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.indigo.default` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `icon.indigo.secondary` | `#6366F1` | `#A5B4FC` | `Primitive/color/indigo/600` | `Primitive/color/indigo/400` |
+| `icon.indigo.tertiary` | `#A5B4FC` | `#6366F1` | `Primitive/color/indigo/400` | `Primitive/color/indigo/600` |
+| `icon.indigo.quaternary` | `#C7D2FE` | `#4F46E5` | `Primitive/color/indigo/300` | `Primitive/color/indigo/700` |
+| `icon.indigo.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.lavender.default` | `#8A6CD8` | `#D0BEFF` | `Primitive/color/lavender/700` | `Primitive/color/lavender/300` |
+| `icon.lavender.secondary` | `#A98EF0` | `#CBBCFF` | `Primitive/color/lavender/600` | `Primitive/color/lavender/400` |
+| `icon.lavender.tertiary` | `#CBBCFF` | `#A98EF0` | `Primitive/color/lavender/400` | `Primitive/color/lavender/600` |
+| `icon.lavender.quaternary` | `#D0BEFF` | `#8A6CD8` | `Primitive/color/lavender/300` | `Primitive/color/lavender/700` |
+| `icon.lavender.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.lime.default` | `#6B8E26` | `#BDE36A` | `Primitive/color/lime/700` | `Primitive/color/lime/300` |
+| `icon.lime.secondary` | `#88B033` | `#ADD654` | `Primitive/color/lime/600` | `Primitive/color/lime/400` |
+| `icon.lime.tertiary` | `#ADD654` | `#88B033` | `Primitive/color/lime/400` | `Primitive/color/lime/600` |
+| `icon.lime.quaternary` | `#BDE36A` | `#6B8E26` | `Primitive/color/lime/300` | `Primitive/color/lime/700` |
+| `icon.lime.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.sakura.default` | `#D687A8` | `#FFCFDF` | `Primitive/color/sakura/700` | `Primitive/color/sakura/300` |
+| `icon.sakura.secondary` | `#E89DBA` | `#FFC0D4` | `Primitive/color/sakura/600` | `Primitive/color/sakura/400` |
+| `icon.sakura.tertiary` | `#FFC0D4` | `#E89DBA` | `Primitive/color/sakura/400` | `Primitive/color/sakura/600` |
+| `icon.sakura.quaternary` | `#FFCFDF` | `#D687A8` | `Primitive/color/sakura/300` | `Primitive/color/sakura/700` |
+| `icon.sakura.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.pink.default` | `#BE185D` | `#F9A8D4` | `Primitive/color/pink/700` | `Primitive/color/pink/300` |
+| `icon.pink.secondary` | `#DB2777` | `#F472B6` | `Primitive/color/pink/600` | `Primitive/color/pink/400` |
+| `icon.pink.tertiary` | `#F472B6` | `#DB2777` | `Primitive/color/pink/400` | `Primitive/color/pink/600` |
+| `icon.pink.quaternary` | `#F9A8D4` | `#BE185D` | `Primitive/color/pink/300` | `Primitive/color/pink/700` |
+| `icon.pink.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.navy.default` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `icon.navy.secondary` | `#6366F1` | `#A5B4FC` | `Primitive/color/indigo/600` | `Primitive/color/indigo/400` |
+| `icon.navy.tertiary` | `#A5B4FC` | `#6366F1` | `Primitive/color/indigo/400` | `Primitive/color/indigo/600` |
+| `icon.navy.quaternary` | `#C7D2FE` | `#4F46E5` | `Primitive/color/indigo/300` | `Primitive/color/indigo/700` |
+| `icon.navy.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.magenta.default` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `icon.magenta.secondary` | `#A81BBD` | `#DC4CF2` | `Primitive/color/magenta/600` | `Primitive/color/magenta/400` |
+| `icon.magenta.tertiary` | `#DC4CF2` | `#A81BBD` | `Primitive/color/magenta/400` | `Primitive/color/magenta/600` |
+| `icon.magenta.quaternary` | `#EA78F9` | `#871598` | `Primitive/color/magenta/300` | `Primitive/color/magenta/700` |
+| `icon.magenta.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.input.default` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.input.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.input.typing` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.input.filled` | `#4D5358` | `#636B72` | `Primitive/color/neutral/400` · ⚠ โค้ด ≠ Figma (Figma: `#ADB2B7`) |
+| `icon.input.error` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.input.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.primarySearch.default` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.primarySearch.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.primarySearch.typing` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.primarySearch.filled` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.aiSearch.default` | `#4F46E5` | `#A5B4FC` | `Primitive/color/indigo/600` · ⚠ โค้ด ≠ Figma (Figma: `#6366F1`) |
+| `icon.aiSearch.hover` | `#4338CA` | `#C7D2FE` | `Primitive/color/indigo/700` · ⚠ โค้ด ≠ Figma (Figma: `#4F46E5`) |
+| `icon.aiSearch.typing` | `#4338CA` | `#C7D2FE` | `Primitive/color/indigo/700` · ⚠ โค้ด ≠ Figma (Figma: `#4F46E5`) |
+| `icon.aiSearch.filled` | `#4F46E5` | `#A5B4FC` | `Primitive/color/indigo/600` · ⚠ โค้ด ≠ Figma (Figma: `#6366F1`) |
+| `icon.secondarySearch.default` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.secondarySearch.hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.secondarySearch.typing` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.secondarySearch.filled` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.brandPrimaryButton.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.brandPrimaryButton.default-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `icon.brandPrimaryButton.secondary` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.brandPrimaryButton.secondary-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.brandPrimaryButton.tertiary` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `icon.brandPrimaryButton.tertiary-hover` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `icon.brandPrimaryButton.quaternary` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `icon.brandPrimaryButton.quaternary-hover` | `#6AD6A5` | `#08A768` | `Brand/primary/400` | `Brand/primary/600` |
+| `icon.brandPrimaryButton.on-brand` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.brandSecondaryButton.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `icon.brandSecondaryButton.default-hover` | `#2E4F2C` | `#E1F0E0` | `Brand/secondary/800` | `Brand/secondary/200` |
+| `icon.brandSecondaryButton.secondary` | `#427C3D` | `#78B573` | `Brand/secondary/600` | `Brand/secondary/400` |
+| `icon.brandSecondaryButton.secondary-hover` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `icon.brandSecondaryButton.tertiary` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `icon.brandSecondaryButton.tertiary-hover` | `#53954E` | `#53954E` | `Brand/secondary/500` | `Brand/secondary/500` |
+| `icon.brandSecondaryButton.quaternary` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `icon.brandSecondaryButton.quaternary-hover` | `#78B573` | `#427C3D` | `Brand/secondary/400` | `Brand/secondary/600` |
+| `icon.brandSecondaryButton.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.disablediconButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.disablediconButton.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `icon.disablediconButton.tertiary` | `#ADB2B7` | `#858C92` | `Primitive/color/neutral/400` | `Primitive/color/neutral/500` |
+| `icon.disablediconButton.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.disablediconButton.on-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.dangerButton.default` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.dangerButton.secondary` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `icon.dangerButton.tertiary` | `#F87171` | `#DC2626` | `Primitive/color/red/400` | `Primitive/color/red/600` |
+| `icon.dangerButton.quaternary` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `icon.dangerButton.on-default` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `icon.neutralButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.neutralButton.secondary` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `icon.neutralButton.tertiary` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.neutralButton.quaternary` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.neutralButton.on-neutral` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.tag.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.tag.tailing` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.tag.hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.tag.selected` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.tag.selected-hover` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.brandTag.default` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `icon.brandTag.tailing` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.brandTag.hover` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `icon.brandTag.selected` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `icon.brandTag.selected-hover` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `icon.colorfulBadge.badge-on` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.colorfulBadge.grey` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.colorfulBadge.green` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.colorfulBadge.blue` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `icon.colorfulBadge.teal` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.colorfulBadge.yellow` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `icon.colorfulBadge.orange` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `icon.colorfulBadge.red` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.colorfulBadge.indigo` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `icon.colorfulBadge.pink` | `#BE185D` | `#F9A8D4` | `Primitive/color/pink/700` | `Primitive/color/pink/300` |
+| `icon.colorfulBadge.megenta` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `icon.colorfulBadge.purple` | `#7E22CE` | `#D8B4FE` | `Primitive/color/purple/700` | `Primitive/color/purple/300` |
+| `icon.statuslBadge.neutral` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.statuslBadge.brand` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.statuslBadge.info` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `icon.statuslBadge.success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.statuslBadge.warning` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `icon.statuslBadge.error` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.tabUnderline.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.tabUnderline.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.tabUnderline.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabUnderline.selected-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `icon.tabUnderline.disabled` | `#C9CDD0` | `#636B72` | `Primitive/color/neutral/300` | `Primitive/color/neutral/600` |
+| `icon.tabCapsule.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.tabCapsule.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabCapsule.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabCapsule.disabled` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `icon.tabCapsule.inProgress` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `icon.tabCapsule.success` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `icon.tabPill.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabPill.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabPill.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.tabPill.disabled` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `icon.accordion.collapsed` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.accordion.expanded` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.accordion.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.alert.info` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `icon.alert.success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.alert.warning` | `#D97706` | `#FDBA74` | `Primitive/color/orange/700` · ⚠ โค้ด ≠ Figma (Figma: `#C2410C`) |
+| `icon.alert.error` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.alertDialog.info` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.alertDialog.success` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.alertDialog.warning` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.alertDialog.error` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.calendar.selected` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.calendar.hover` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.calendar slot.selected` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `icon.list.primary-default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.list.primary-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.list.primary-selected` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.list.primary-selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.list.secondary-default` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `icon.list.secondary-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.list.secondary-selected` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `icon.list.secondary-selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.sideMenu.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `icon.sideMenu.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.sideMenu.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.sideMenu.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.sideMenu.selected-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.topic.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.topic.hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `icon.topic.disabled` | `#ADB2B7` | `#636B72` | `Primitive/color/neutral/400` | `Primitive/color/neutral/600` |
+| `icon.statusSummaryCard.Info` | `#1D4ED8` | `#93C5FD` | `Primitive/color/blue/700` | `Primitive/color/blue/300` |
+| `icon.statusSummaryCard.Positive` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `icon.statusSummaryCard.Inprogress` | `#C2410C` | `#FDBA74` | `Primitive/color/orange/700` | `Primitive/color/orange/300` |
+| `icon.statusSummaryCard.Destructive` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.statusSummaryCard.increase` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `icon.statusSummaryCard.decrease` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `icon.formBuilder.default` | `#007549` | `#CBD5E1` | `Brand/primary/700` | `Primitive/color/slate/300` |
+| `icon.formBuilder.iconBox-default` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `icon.formBuilder.content` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `icon.formBuilder.iconBox-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `icon.formBuilder.error` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `icon.step.success-on` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+
+### 4.5. `surface`
+
+| Token | Light | Dark | Alias (Light) | Alias (Dark) |
+|-------|-------|------|----------------|----------------|
+| `surface.brandPrimary.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.brandPrimary.default-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `surface.brandPrimary.secondary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.brandPrimary.secondary-hover` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `surface.brandPrimary.tertiary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.brandPrimary.tertiary-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.brandPrimary.quaternary` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.brandPrimary.quaternary-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.brandSecondary.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `surface.brandSecondary.default-hover` | `#2E4F2C` | `#E1F0E0` | `Brand/secondary/800` | `Brand/secondary/200` |
+| `surface.brandSecondary.secondary` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `surface.brandSecondary.secondary-hover` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `surface.brandSecondary.tertiary` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `surface.brandSecondary.tertiary-hover` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `surface.brandSecondary.quaternary` | `#FAFCFA` | `#102310` | `Brand/secondary/50` | `Brand/secondary/950` |
+| `surface.brandSecondary.quaternary-hover` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `surface.neutral.default` | `#FFFFFF` | `#C9CDD0` | `Primitive/color/neutral/700` · ⚠ โค้ด ≠ Figma (Figma: `#4D5358`) |
+| `surface.neutral.default-hover` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `surface.neutral.secondary` | `#1B2227` | `#E2E4E6` | `Primitive/color/neutral/800` · ⚠ โค้ด ≠ Figma (Figma: `#363B3F`) |
+| `surface.neutral.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `surface.neutral.tertiary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.neutral.tertiary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.neutral.quaternary` | `#F9FBFB` | `#363B3F` | `Primitive/color/neutral/50` | `Primitive/color/neutral/800` |
+| `surface.neutral.quaternary-hover` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.disabled.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `surface.disabled.default-hover` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `surface.disabled.secondary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.disabled.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `surface.disabled.tertiary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.disabled.tertiary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.disabled.quaternary` | `#F9FBFB` | `#111314` | `Primitive/color/neutral/50` | `Primitive/color/neutral/950` |
+| `surface.disabled.quaternary-hover` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.positive.default` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `surface.positive.default-hover` | `#195652` | `#A2EDDE` | `Primitive/color/teal/800` | `Primitive/color/teal/200` |
+| `surface.positive.secondary` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `surface.positive.secondary-hover` | `#6CDCCA` | `#196C65` | `Primitive/color/teal/300` | `Primitive/color/teal/700` |
+| `surface.positive.tertiary` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.positive.tertiary-hover` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `surface.positive.quaternary` | `#F4FBF8` | `#082B2A` | `Primitive/color/teal/50` · ⚠ โค้ด ≠ Figma (Figma: `#F4FBFA`) |
+| `surface.positive.quaternary-hover` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.warning.default` | `#EAB308` | `#FDBA74` | `Primitive/color/orange/700` · ⚠ โค้ด ≠ Figma (Figma: `#C2410C`) |
+| `surface.warning.default-hover` | `#9A3412` | `#FED7AA` | `Primitive/color/orange/800` | `Primitive/color/orange/200` |
+| `surface.warning.secondary` | `#FDF1E0` | `#9A3412` | `Primitive/color/orange/200` · ⚠ โค้ด ≠ Figma (Figma: `#FED7AA`) |
+| `surface.warning.secondary-hover` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `surface.warning.tertiary` | `#FEF3C7` | `#7C2D12` | `Primitive/color/orange/100` · ⚠ โค้ด ≠ Figma (Figma: `#FFEDD5`) |
+| `surface.warning.tertiary-hover` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `surface.warning.quaternary` | `#FFF9F0` | `#431407` | `Primitive/color/orange/50` | `Primitive/color/orange/950` |
+| `surface.warning.quaternary-hover` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.progress.default` | `#A16207` | `#FDE047` | `Primitive/color/yellow/700` | `Primitive/color/yellow/300` |
+| `surface.progress.default-hover` | `#854D0E` | `#FEF08A` | `Primitive/color/yellow/800` | `Primitive/color/yellow/200` |
+| `surface.progress.secondary` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `surface.progress.secondary-hover` | `#FDE047` | `#A16207` | `Primitive/color/yellow/300` | `Primitive/color/yellow/700` |
+| `surface.progress.tertiary` | `#FEF9C3` | `#713F12` | `Primitive/color/yellow/100` | `Primitive/color/yellow/900` |
+| `surface.progress.tertiary-hover` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `surface.progress.quaternary` | `#FBFAF4` | `#422006` | `Primitive/color/yellow/50` | `Primitive/color/yellow/950` |
+| `surface.progress.quaternary-hover` | `#FEF9C3` | `#713F12` | `Primitive/color/yellow/100` | `Primitive/color/yellow/900` |
+| `surface.danger.default` | `#DC2626` | `#FCA5A5` | `Primitive/color/red/700` · ⚠ โค้ด ≠ Figma (Figma: `#B91C1C`) |
+| `surface.danger.default-hover` | `#991B1B` | `#FECACA` | `Primitive/color/red/800` | `Primitive/color/red/200` |
+| `surface.danger.secondary` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.danger.secondary-hover` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `surface.danger.tertiary` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.danger.tertiary-hover` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.danger.quaternary` | `#FFF0F0` | `#450A0A` | `Primitive/color/red/50` | `Primitive/color/red/950` |
+| `surface.danger.quaternary-hover` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.info.default` | `#3B82F6` | `#93C5FD` | `Primitive/color/blue/700` · ⚠ โค้ด ≠ Figma (Figma: `#1D4ED8`) |
+| `surface.info.default-hover` | `#1E40AF` | `#BFDBFE` | `Primitive/color/blue/800` | `Primitive/color/blue/200` |
+| `surface.info.secondary` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `surface.info.secondary-hover` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `surface.info.tertiary` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.info.tertiary-hover` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `surface.info.quaternary` | `#F0F6FF` | `#172554` | `Primitive/color/blue/50` | `Primitive/color/blue/950` |
+| `surface.info.quaternary-hover` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.navy.default` | `#4F46E5` | `#C7D2FE` | `Primitive/color/indigo/700` | `Primitive/color/indigo/300` |
+| `surface.navy.default-hover` | `#4338CA` | `#E0E7FF` | `Primitive/color/indigo/800` | `Primitive/color/indigo/200` |
+| `surface.navy.secondary` | `#E0E7FF` | `#4338CA` | `Primitive/color/indigo/200` | `Primitive/color/indigo/800` |
+| `surface.navy.secondary-hover` | `#C7D2FE` | `#4F46E5` | `Primitive/color/indigo/300` | `Primitive/color/indigo/700` |
+| `surface.navy.tertiary` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.navy.tertiary-hover` | `#E0E7FF` | `#4338CA` | `Primitive/color/indigo/200` | `Primitive/color/indigo/800` |
+| `surface.navy.quaternary` | `#F3F5FC` | `#1E1B4B` | `Primitive/color/indigo/50` | `Primitive/color/indigo/950` |
+| `surface.navy.quaternary-hover` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.magenta.default` | `#871598` | `#EA78F9` | `Primitive/color/magenta/700` | `Primitive/color/magenta/300` |
+| `surface.magenta.default-hover` | `#6E1379` | `#F3ADFD` | `Primitive/color/magenta/800` | `Primitive/color/magenta/200` |
+| `surface.magenta.secondary` | `#F3ADFD` | `#6E1379` | `Primitive/color/magenta/200` | `Primitive/color/magenta/800` |
+| `surface.magenta.secondary-hover` | `#EA78F9` | `#871598` | `Primitive/color/magenta/300` | `Primitive/color/magenta/700` |
+| `surface.magenta.tertiary` | `#F9D6FE` | `#5A125F` | `Primitive/color/magenta/100` | `Primitive/color/magenta/900` |
+| `surface.magenta.tertiary-hover` | `#F3ADFD` | `#6E1379` | `Primitive/color/magenta/200` | `Primitive/color/magenta/800` |
+| `surface.magenta.quaternary` | `#FAF3FC` | `#380040` | `Primitive/color/magenta/50` | `Primitive/color/magenta/950` |
+| `surface.magenta.quaternary-hover` | `#F9D6FE` | `#5A125F` | `Primitive/color/magenta/100` | `Primitive/color/magenta/900` |
+| `surface.pink.default` | `#BE185D` | `#F9A8D4` | `Primitive/color/pink/700` | `Primitive/color/pink/300` |
+| `surface.pink.default-hover` | `#9D174D` | `#FBCFE8` | `Primitive/color/pink/800` | `Primitive/color/pink/200` |
+| `surface.pink.secondary` | `#FBCFE8` | `#9D174D` | `Primitive/color/pink/200` | `Primitive/color/pink/800` |
+| `surface.pink.secondary-hover` | `#F9A8D4` | `#BE185D` | `Primitive/color/pink/300` | `Primitive/color/pink/700` |
+| `surface.pink.tertiary` | `#FCE7F3` | `#831843` | `Primitive/color/pink/100` | `Primitive/color/pink/900` |
+| `surface.pink.tertiary-hover` | `#FBCFE8` | `#9D174D` | `Primitive/color/pink/200` | `Primitive/color/pink/800` |
+| `surface.pink.quaternary` | `#FBF4F8` | `#500724` | `Primitive/color/pink/50` | `Primitive/color/pink/950` |
+| `surface.pink.quaternary-hover` | `#FCE7F3` | `#831843` | `Primitive/color/pink/100` | `Primitive/color/pink/900` |
+| `surface.input.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.input.disabled` | `#F4F5F5` | `#363B3F` | `Primitive/color/neutral/100` | `Primitive/color/neutral/800` |
+| `surface.search.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.modal.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.modal.disabled` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `surface.switch.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.switch.icon` | `#FFFFFF` | `#FFFFFF` | `Primitive/color/grey/50` | `Primitive/color/grey/50` |
+| `surface.switch.icon-disabled` | `#F4F5F5` | `#636B72` | `Primitive/color/neutral/100` | `Primitive/color/neutral/600` |
+| `surface.switch.off` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `surface.switch.off-hover` | `#C9CDD0` | `#636B72` | `Primitive/color/neutral/300` | `Primitive/color/neutral/600` |
+| `surface.switch.on` | `#08A768` | `#3EC3B2` | `Primitive/color/teal/600` · ⚠ โค้ด ≠ Figma (Figma: `#1B867D`) |
+| `surface.switch.hover` | `#3EC3B2` | `#1B867D` | `Primitive/color/teal/400` | `Primitive/color/teal/600` |
+| `surface.switch.checkbox-dedault-hover` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `surface.switch.on-hover` | `#196C65` | `#6CDCCA` | `Primitive/color/teal/700` | `Primitive/color/teal/300` |
+| `surface.switch.checkbox` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `surface.switch.checkbox-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.switch.radio-dedault-hover` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `surface.switch.radio` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `surface.switch.radio-hover` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.switch.disabled` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `surface.switch.A` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `surface.switch.B` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.switch.C` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `surface.switch.D` | `#F3ADFD` | `#6E1379` | `Primitive/color/magenta/200` | `Primitive/color/magenta/800` |
+| `surface.switch.E` | `#E0E7FF` | `#4338CA` | `Primitive/color/indigo/200` | `Primitive/color/indigo/800` |
+| `surface.switch.F` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.switch.G` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `surface.switch.H` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `surface.tooltip.default` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `surface.tooltip.white` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.notification.default` | `#DB2777` | `#F472B6` | `Primitive/color/pink/600` | `Primitive/color/pink/400` |
+| `surface.navigation.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.card.100` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.card.200` | `#FDFDFD` | `#363B3F` | `Primitive/color/grey/100` | `Primitive/color/neutral/800` |
+| `surface.card.300` | `#F4F5F5` | `#363B3F` | `Primitive/color/neutral/100` | `Primitive/color/neutral/800` |
+| `surface.card.brand-100` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.card.indigo-100` | `#F3F5FC` | `#1E1B4B` | `Primitive/color/indigo/50` | `Primitive/color/indigo/950` |
+| `surface.card.sakura-200` | `#FFEDF3` | `#A35C7C` | `Primitive/color/sakura/100` | `Primitive/color/sakura/900` |
+| `surface.card.blue-100` | `#F0F6FF` | `#172554` | `Primitive/color/blue/50` | `Primitive/color/blue/950` |
+| `surface.brandPrimaryButton.default` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.brandPrimaryButton.default-hover` | `#004C31` | `#C5EDDA` | `Brand/primary/800` | `Brand/primary/200` |
+| `surface.brandPrimaryButton.secondary` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.brandPrimaryButton.secondary-hover` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `surface.brandPrimaryButton.tertiary` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.brandPrimaryButton.tertiary-hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.brandPrimaryButton.quaternary` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.brandPrimaryButton.quaternary-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.brandPrimaryButton.quinary` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `surface.brandPrimaryButton.quinary-hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.brandSecondarybutton.default` | `#366233` | `#A7D2A3` | `Brand/secondary/700` | `Brand/secondary/300` |
+| `surface.brandSecondarybutton.default-hover` | `#2E4F2C` | `#E1F0E0` | `Brand/secondary/800` | `Brand/secondary/200` |
+| `surface.brandSecondarybutton.secondary` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `surface.brandSecondarybutton.secondary-hover` | `#A7D2A3` | `#366233` | `Brand/secondary/300` | `Brand/secondary/700` |
+| `surface.brandSecondarybutton.tertiary` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `surface.brandSecondarybutton.tertiary-hover` | `#E1F0E0` | `#2E4F2C` | `Brand/secondary/200` | `Brand/secondary/800` |
+| `surface.brandSecondarybutton.quaternary` | `#FAFCFA` | `#102310` | `Brand/secondary/50` | `Brand/secondary/950` |
+| `surface.brandSecondarybutton.quaternary-hover` | `#EFF5EF` | `#274126` | `Brand/secondary/100` | `Brand/secondary/900` |
+| `surface.brandSecondarybutton.quinary` | `#FFFFFF` | `#020617` | `Primitive/color/grey/50` | `Primitive/color/slate/950` |
+| `surface.brandSecondarybutton.quinary-hover` | `#FAFCFA` | `#102310` | `Brand/secondary/50` | `Brand/secondary/950` |
+| `surface.disabledButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `surface.disabledButton.default-hover` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `surface.disabledButton.secondary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.disabledButton.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `surface.disabledButton.tertiary` | `#F4F5F5` | `#363B3F` | `Primitive/color/neutral/100` | `Primitive/color/neutral/800` |
+| `surface.disabledButton.tertiary-hover` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `surface.disabledButton.quaternary` | `#F9FBFB` | `#111314` | `Primitive/color/neutral/50` | `Primitive/color/neutral/950` |
+| `surface.disabledButton.quaternary-hover` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.dangerButton.default` | `#B91C1C` | `#FCA5A5` | `Primitive/color/red/700` | `Primitive/color/red/300` |
+| `surface.dangerButton.default-hover` | `#991B1B` | `#FECACA` | `Primitive/color/red/800` | `Primitive/color/red/200` |
+| `surface.dangerButton.secondary` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.dangerButton.secondary-hover` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `surface.dangerButton.tertiary` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.dangerButton.tertiary-hover` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.dangerButton.quaternary` | `#FFF0F0` | `#450A0A` | `Primitive/color/red/50` | `Primitive/color/red/950` |
+| `surface.dangerButton.quaternary-hover` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.dangerButton.quinary` | `#FFFFFF` | `#DADADA` | `Primitive/color/grey/50` | `Primitive/color/grey/950` |
+| `surface.dangerButton.quinary-hover` | `#FFF0F0` | `#450A0A` | `Primitive/color/red/50` | `Primitive/color/red/950` |
+| `surface.neutralButton.default` | `#4D5358` | `#C9CDD0` | `Primitive/color/neutral/700` | `Primitive/color/neutral/300` |
+| `surface.neutralButton.default-hover` | `#363B3F` | `#E2E4E6` | `Primitive/color/neutral/800` | `Primitive/color/neutral/200` |
+| `surface.neutralButton.secondary` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.neutralButton.secondary-hover` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `surface.neutralButton.tertiary` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.neutralButton.tertiary-hover` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.neutralButton.quaternary` | `#F9FBFB` | `#111314` | `Primitive/color/neutral/50` | `Primitive/color/neutral/950` |
+| `surface.neutralButton.quaternary-hover` | `#F4F5F5` | `#222629` | `Primitive/color/neutral/100` | `Primitive/color/neutral/900` |
+| `surface.neutralButton.quinary` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.neutralButton.quinary-hover` | `#F9FBFB` | `#111314` | `Primitive/color/neutral/50` | `Primitive/color/neutral/950` |
+| `surface.neutralTag.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.neutralTag.default-hover` | `#F9FBFB` | `#222629` | `Primitive/color/neutral/50` | `Primitive/color/neutral/900` |
+| `surface.neutralTag.selected` | `#F4F5F5` | `#363B3F` | `Primitive/color/neutral/100` | `Primitive/color/neutral/800` |
+| `surface.neutralTag.selectedy-hover` | `#E2E4E6` | `#4D5358` | `Primitive/color/neutral/200` | `Primitive/color/neutral/700` |
+| `surface.brandTag.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.brandTag.default-hover` | `#F4FBF8` | `#003322` | `Brand/primary/50` | `Brand/primary/900` |
+| `surface.brandTag.selected` | `#F4FBF8` | `#003322` | `Brand/primary/50` | `Brand/primary/900` |
+| `surface.brandTag.selected-hover` | `#E2F3EB` | `#004C31` | `Brand/primary/100` | `Brand/primary/800` |
+| `surface.statusBadge.brand` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.statusBadge.neutral` | `#F5F7F9` | `#334155` | `Primitive/color/slate/100` | `Primitive/color/slate/700` |
+| `surface.statusBadge.info` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.statusBadge.success` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.statusBadge.warning` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.statusBadge.error` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.colorfulBadge.green-bold` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `surface.colorfulBadge.green-medium` | `#91DFBB` | `#007549` | `Brand/primary/300` | `Brand/primary/700` |
+| `surface.colorfulBadge.green` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.colorfulBadge.grey-bold` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `surface.colorfulBadge.grey-medium` | `#C9CDD0` | `#4D5358` | `Primitive/color/neutral/300` | `Primitive/color/neutral/700` |
+| `surface.colorfulBadge.grey` | `#F5F7F9` | `#0F172A` | `Primitive/color/slate/100` | `Primitive/color/slate/900` |
+| `surface.colorfulBadge.blue-bold` | `#3B82F6` | `#3B82F6` | `Primitive/color/blue/500` | `Primitive/color/blue/500` |
+| `surface.colorfulBadge.blue-medium` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `surface.colorfulBadge.blue` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.colorfulBadge.teal-bold` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.colorfulBadge.teal-medium` | `#6CDCCA` | `#196C65` | `Primitive/color/teal/300` | `Primitive/color/teal/700` |
+| `surface.colorfulBadge.teal` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.colorfulBadge.yellow-bold` | `#EAB308` | `#EAB308` | `Primitive/color/yellow/500` | `Primitive/color/yellow/500` |
+| `surface.colorfulBadge.yellow-medium` | `#FDE047` | `#A16207` | `Primitive/color/yellow/300` | `Primitive/color/yellow/700` |
+| `surface.colorfulBadge.yellow` | `#FEF9C3` | `#713F12` | `Primitive/color/yellow/100` | `Primitive/color/yellow/900` |
+| `surface.colorfulBadge.orange-bold` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `surface.colorfulBadge.orange-medium` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `surface.colorfulBadge.orange` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.colorfulBadge.red-bold` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+| `surface.colorfulBadge.red-medium` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `surface.colorfulBadge.red` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.colorfulBadge.indigo-bold` | `#818CF8` | `#818CF8` | `Primitive/color/indigo/500` | `Primitive/color/indigo/500` |
+| `surface.colorfulBadge.indigo-medium` | `#C7D2FE` | `#4F46E5` | `Primitive/color/indigo/300` | `Primitive/color/indigo/700` |
+| `surface.colorfulBadge.indigo` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.colorfulBadge.pink-bold` | `#EC4899` | `#EC4899` | `Primitive/color/pink/500` | `Primitive/color/pink/500` |
+| `surface.colorfulBadge.pink-medium` | `#F9A8D4` | `#BE185D` | `Primitive/color/pink/300` | `Primitive/color/pink/700` |
+| `surface.colorfulBadge.pink` | `#FCE7F3` | `#831843` | `Primitive/color/pink/100` | `Primitive/color/pink/900` |
+| `surface.colorfulBadge.megenta-bold` | `#C926E0` | `#C926E0` | `Primitive/color/magenta/500` | `Primitive/color/magenta/500` |
+| `surface.colorfulBadge.megenta-medium` | `#EA78F9` | `#871598` | `Primitive/color/magenta/300` | `Primitive/color/magenta/700` |
+| `surface.colorfulBadge.megenta` | `#F9D6FE` | `#5A125F` | `Primitive/color/magenta/100` | `Primitive/color/magenta/900` |
+| `surface.colorfulBadge.purple-bold` | `#A855F7` | `#A855F7` | `Primitive/color/purple/500` | `Primitive/color/purple/500` |
+| `surface.colorfulBadge.purple-medium` | `#D8B4FE` | `#7E22CE` | `Primitive/color/purple/300` | `Primitive/color/purple/700` |
+| `surface.colorfulBadge.purple` | `#F3E8FF` | `#581C87` | `Primitive/color/purple/100` | `Primitive/color/purple/900` |
+| `surface.pagination.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.pagination.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.pagination.selected` | `#E2F3EB` | `#007549` | `Brand/primary/100` | `Brand/primary/700` |
+| `surface.list.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.list.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.list.selected` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.list.selected-hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.timeslot.default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.timeslot.hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.timeslot.selected` | `#FFFFFF` | `#91DFBB` | `Brand/primary/700` · ⚠ โค้ด ≠ Figma (Figma: `#007549`) |
+| `surface.timeslot.disabled` | `#FAFCFA` | `#102310` | `Brand/secondary/50` | `Brand/secondary/950` |
+| `surface.timeslot.box` | `#FAFCFA` | `#102310` | `Brand/secondary/50` | `Brand/secondary/950` |
+| `surface.accordion.collapsed` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.accordion.expanded` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.accordion.disabled` | `#F4F5F5` | `#363B3F` | `Primitive/color/neutral/100` | `Primitive/color/neutral/800` |
+| `surface.alert.info` | `#F0F6FF` | `#172554` | `Primitive/color/blue/50` | `Primitive/color/blue/950` |
+| `surface.alert.success` | `#F4FBFA` | `#082B2A` | `Primitive/color/teal/50` | `Primitive/color/teal/950` |
+| `surface.alert.warning` | `#FFF9F0` | `#431407` | `Primitive/color/orange/50` | `Primitive/color/orange/950` |
+| `surface.alert.error` | `#FFF0F0` | `#450A0A` | `Primitive/color/red/50` | `Primitive/color/red/950` |
+| `surface.smallAlert.success` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.smallAlert.error` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+| `surface.alertDialog.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.calendar.date-default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar.date-current` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.calendar.date-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.calendar.date-selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.calendar.date-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.date-default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.date-current` | `#08A768` | `#6AD6A5` | `Brand/primary/600` | `Brand/primary/400` |
+| `surface.calendar slot.date-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.calendar slot.date-selected` | `#007549` | `#08A768` | `Brand/primary/700` | `Brand/primary/600` |
+| `surface.calendar slot.date-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.slot-default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.slot-hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.calendar slot.slot-selected` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.calendar slot.slot-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.cta-default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.calendar slot.cta-hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.calendar slot.cta-disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.sideMenu.default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.sideMenu.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.sideMenu.disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.sideMenu.selected` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.sideMenu.selected-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.topic.default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.topic.hover` | `#F4FBF8` | `#003322` | `Brand/primary/50` | `Brand/primary/900` |
+| `surface.topic.disabled` | `#F9FBFB` | `#363B3F` | `Primitive/color/neutral/50` | `Primitive/color/neutral/800` |
+| `surface.tabPill.default` | `#FFFFFF` | `#363B3F` | `Primitive/color/grey/50` | `Primitive/color/neutral/800` |
+| `surface.tabPill.hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.tabPill.selected` | `#FFFFFF` | `#363B3F` | `Primitive/color/grey/50` | `Primitive/color/neutral/800` |
+| `surface.tabPill.disabled` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.tabPill.background` | `#E2F3EB` | `#003322` | `Primitive/color/emerald/100` | `Primitive/color/emerald/900` |
+| `surface.tabCapsule.default` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.tabCapsule.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.tabCapsule.selected` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.tabCapsule.disabled` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.tabCapsule.success` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.statusSummaryCard.Info` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.statusSummaryCard.Indigo` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.statusSummaryCard.Sakura` | `#FFEDF3` | `#A35C7C` | `Primitive/color/sakura/100` | `Primitive/color/sakura/900` |
+| `surface.statusSummaryCard.Positive` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.statusSummaryCard.Lime` | `#EAF7CC` | `#3B4E14` | `Primitive/color/lime/100` | `Primitive/color/lime/900` |
+| `surface.statusSummaryCard.Inprogress` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.statusSummaryCard.Destructive` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.statusSummaryCard.increase` | `#D1F6EE` | `#003322` | `Primitive/color/teal/100` | `Primitive/color/emerald/900` |
+| `surface.statusSummaryCard.decrease` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.categorySummaryCard.A` | `#BFDBFE` | `#1E40AF` | `Primitive/color/blue/200` | `Primitive/color/blue/800` |
+| `surface.categorySummaryCard.B` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.categorySummaryCard.C` | `#A2EDDE` | `#195652` | `Primitive/color/teal/200` | `Primitive/color/teal/800` |
+| `surface.categorySummaryCard.D` | `#F3ADFD` | `#6E1379` | `Primitive/color/magenta/200` | `Primitive/color/magenta/800` |
+| `surface.categorySummaryCard.E` | `#E0E7FF` | `#4338CA` | `Primitive/color/indigo/200` | `Primitive/color/indigo/800` |
+| `surface.categorySummaryCard.F` | `#FECACA` | `#991B1B` | `Primitive/color/red/200` | `Primitive/color/red/800` |
+| `surface.categorySummaryCard.G` | `#FEF08A` | `#854D0E` | `Primitive/color/yellow/200` | `Primitive/color/yellow/800` |
+| `surface.categorySummaryCard.H` | `#FED7AA` | `#9A3412` | `Primitive/color/orange/200` | `Primitive/color/orange/800` |
+| `surface.formBuilder.default` | `#F4FBF8` | `#E8E8E8` | `Brand/primary/50` | `Primitive/color/grey/700` |
+| `surface.formBuilder.default-on` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.formBuilder.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.formBuilder.filled` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.formBuilder.error` | `#FFF0F0` | `#450A0A` | `Primitive/color/red/50` | `Primitive/color/red/950` |
+| `surface.formBuilder.card` | `#FFFFFF` | `#111314` | `Primitive/color/grey/50` | `Primitive/color/neutral/950` |
+| `surface.scrollBar.neutral-bar` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.scrollBar.neutral-pill` | `#ADB2B7` | `#ADB2B7` | `Primitive/color/neutral/400` | `Primitive/color/neutral/400` |
+| `surface.scrollBar.info-bar` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.scrollBar.info-pill` | `#93C5FD` | `#1D4ED8` | `Primitive/color/blue/300` | `Primitive/color/blue/700` |
+| `surface.scrollBar.success-bar` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.scrollBar.success-pill` | `#6CDCCA` | `#196C65` | `Primitive/color/teal/300` | `Primitive/color/teal/700` |
+| `surface.scrollBar.warning-bar` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.scrollBar.warning-pill` | `#FDBA74` | `#C2410C` | `Primitive/color/orange/300` | `Primitive/color/orange/700` |
+| `surface.scrollBar.error-bar` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.scrollBar.error-pill` | `#FCA5A5` | `#B91C1C` | `Primitive/color/red/300` | `Primitive/color/red/700` |
+| `surface.indicator.grey` | `#636B72` | `#ADB2B7` | `Primitive/color/neutral/600` | `Primitive/color/neutral/400` |
+| `surface.indicator.blue` | `#2563EB` | `#60A5FA` | `Primitive/color/blue/600` | `Primitive/color/blue/400` |
+| `surface.indicator.indigo` | `#6366F1` | `#A5B4FC` | `Primitive/color/indigo/600` | `Primitive/color/indigo/400` |
+| `surface.indicator.teal` | `#1B867D` | `#3EC3B2` | `Primitive/color/teal/600` | `Primitive/color/teal/400` |
+| `surface.indicator.green` | `#08A768` | `#6AD6A5` | `Primitive/color/emerald/600` | `Brand/primary/400` |
+| `surface.indicator.orange` | `#EA580C` | `#FB923C` | `Primitive/color/orange/600` | `Primitive/color/orange/400` |
+| `surface.indicator.yellow` | `#CA8A04` | `#FACC15` | `Primitive/color/yellow/600` | `Primitive/color/yellow/400` |
+| `surface.indicator.red` | `#DC2626` | `#F87171` | `Primitive/color/red/600` | `Primitive/color/red/400` |
+| `surface.indicator.pink` | `#DB2777` | `#F472B6` | `Primitive/color/pink/600` | `Primitive/color/pink/400` |
+| `surface.indicator.purple` | `#9333EA` | `#C084FC` | `Primitive/color/purple/600` | `Primitive/color/purple/400` |
+| `surface.indicator.magenta` | `#A81BBD` | `#DC4CF2` | `Primitive/color/magenta/600` | `Primitive/color/magenta/400` |
+| `surface.steps.default` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.steps.hover` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.steps.selected` | `#007549` | `#91DFBB` | `Brand/primary/700` | `Brand/primary/300` |
+| `surface.steps.success` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.steps.success-hover` | `#1B867D` | `#3EC3B2` | `Primitive/color/teal/600` | `Primitive/color/teal/400` |
+| `surface.table.header` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.table.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.table.hover` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.table.selected` | `#F4FBF8` | `#002318` | `Brand/primary/50` | `Brand/primary/950` |
+| `surface.table.selected-hover` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.table.footer` | `#E2F3EB` | `#003322` | `Brand/primary/100` | `Brand/primary/900` |
+| `surface.dropdown.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.actionList.default` | `#FFFFFF` | `#222629` | `Primitive/color/grey/50` | `Primitive/color/neutral/900` |
+| `surface.progress Bar.neutral-bar` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.progress Bar.neutral-pill` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `surface.progress Bar.blue-bar` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.progress Bar.blue-pill` | `#3B82F6` | `#3B82F6` | `Primitive/color/blue/500` | `Primitive/color/blue/500` |
+| `surface.progress Bar.indigo-bar` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.progress Bar.indigo-pill` | `#818CF8` | `#818CF8` | `Primitive/color/indigo/500` | `Primitive/color/indigo/500` |
+| `surface.progress Bar.lavender-bar` | `#EDE7FF` | `#4E3490` | `Primitive/color/lavender/100` | `Primitive/color/lavender/900` |
+| `surface.progress Bar.lavender-pill` | `#C8B6FF` | `#C8B6FF` | `Primitive/color/lavender/500` | `Primitive/color/lavender/500` |
+| `surface.progress Bar.teal-bar` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.progress Bar.teal-pill` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.progress Bar.lime-bar` | `#EAF7CC` | `#3B4E14` | `Primitive/color/lime/100` | `Primitive/color/lime/900` |
+| `surface.progress Bar.lime-pill` | `#A5CF4F` | `#A5CF4F` | `Primitive/color/lime/500` | `Primitive/color/lime/500` |
+| `surface.progress Bar.sakura-bar` | `#FFEDF3` | `#A35C7C` | `Primitive/color/sakura/100` | `Primitive/color/sakura/900` |
+| `surface.progress Bar.sakura-pill` | `#F5AFCA` | `#F5AFCA` | `Primitive/color/sakura/500` | `Primitive/color/sakura/500` |
+| `surface.progress Bar.orange-bar` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.progress Bar.orange-pill` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `surface.progress Bar.red-bar` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.progress Bar.red-pill` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+| `surface.slider.primary-bar` | `#C5EDDA` | `#004C31` | `Brand/primary/200` | `Brand/primary/800` |
+| `surface.slider.primary-pill` | `#54CF97` | `#54CF97` | `Brand/primary/500` | `Brand/primary/500` |
+| `surface.slider.neutral-bar` | `#E2E4E6` | `#363B3F` | `Primitive/color/neutral/200` | `Primitive/color/neutral/800` |
+| `surface.slider.neutral-pill` | `#858C92` | `#858C92` | `Primitive/color/neutral/500` | `Primitive/color/neutral/500` |
+| `surface.slider.blue-bar` | `#DBEAFE` | `#1E3A8A` | `Primitive/color/blue/100` | `Primitive/color/blue/900` |
+| `surface.slider.blue-pill` | `#3B82F6` | `#3B82F6` | `Primitive/color/blue/500` | `Primitive/color/blue/500` |
+| `surface.slider.indigo-bar` | `#EEF2FF` | `#3730A3` | `Primitive/color/indigo/100` | `Primitive/color/indigo/900` |
+| `surface.slider.indigo-pill` | `#818CF8` | `#818CF8` | `Primitive/color/indigo/500` | `Primitive/color/indigo/500` |
+| `surface.slider.lavender-bar` | `#EDE7FF` | `#4E3490` | `Primitive/color/lavender/100` | `Primitive/color/lavender/900` |
+| `surface.slider.lavender-pill` | `#C8B6FF` | `#C8B6FF` | `Primitive/color/lavender/500` | `Primitive/color/lavender/500` |
+| `surface.slider.teal-bar` | `#D1F6EE` | `#194845` | `Primitive/color/teal/100` | `Primitive/color/teal/900` |
+| `surface.slider.teal-pill` | `#24A899` | `#24A899` | `Primitive/color/teal/500` | `Primitive/color/teal/500` |
+| `surface.slider.lime-bar` | `#EAF7CC` | `#3B4E14` | `Primitive/color/lime/100` | `Primitive/color/lime/900` |
+| `surface.slider.lime-pill` | `#A5CF4F` | `#A5CF4F` | `Primitive/color/lime/500` | `Primitive/color/lime/500` |
+| `surface.slider.sakura-bar` | `#FFEDF3` | `#A35C7C` | `Primitive/color/sakura/100` | `Primitive/color/sakura/900` |
+| `surface.slider.sakura-pill` | `#F5AFCA` | `#F5AFCA` | `Primitive/color/sakura/500` | `Primitive/color/sakura/500` |
+| `surface.slider.orange-bar` | `#FFEDD5` | `#7C2D12` | `Primitive/color/orange/100` | `Primitive/color/orange/900` |
+| `surface.slider.orange-pill` | `#F97316` | `#F97316` | `Primitive/color/orange/500` | `Primitive/color/orange/500` |
+| `surface.slider.red-bar` | `#FEE2E2` | `#7F1D1D` | `Primitive/color/red/100` | `Primitive/color/red/900` |
+| `surface.slider.red-pill` | `#EF4444` | `#EF4444` | `Primitive/color/red/500` | `Primitive/color/red/500` |
+
+### 4.6. `typography`
+
+#### Text Styles — overview
+
+**45 text styles** · **3 font families** · **8 groups** (per Figma `3465:2`, `3467:2`, plus Display Graphic 2).
+
+> 🔗 **Primitives:** the px / weight / letter-spacing values referenced by these styles live in [§1b. Typography](#1b-typography) (font-size scale `xxs`–`6xl`, weight `thin`–`bold`, letter-spacing `tighter`/`normal`).
+
+##### Font families
+
+| Family | Role | Styles | Weights | Sample |
+|---|---|---|---|---|
+| **Sao Chingcha** | Display graphic 1 — Thai-led hero, brand moments | 9 | Bold only | `Aa Bb Cc · กขคงจ · 0123456789` |
+| **Mitr**         | Display graphic 2 only (web) — brand display family · headings and buttons use Sarabun | 17 | Bold (graphic2) — broader scale available 200–900 | `Aa Bb Cc · กขคงจ · 0123456789` |
+| **Sarabun**      | UI typography — display, body, labels, captions, buttons (no longer used for headings) | 19 | Regular · Medium · Bold | `Aa Bb Cc · กขคงจ · 0123456789` |
+
+> Sao Chingcha + Mitr are the two **brand display** typefaces. Headings h1–h8 and buttons use **Sarabun** (ผู้ใช้ 24 ต.ค. 69 ข้อ 2ข · 7 พ.ย. 69 ข้อ 6ก) · Sarabun is the workhorse for body / display / labels / captions / buttons · the mobile app keeps its own Mitr headings.
+
+##### Groups
+
+| Group | Count | Family | Weight | Size range | Common use |
+|---|---|---|---|---|---|
+| Display Graphic   | 9 | Sao Chingcha | Bold | 60 → 14 px | Hero, marketing splash, brand moments. LH 125%, LS 0. |
+| Display Graphic 2 | 9 | Mitr | Bold (default) · Medium / SemiBold available | 60 → 14 px | Alternative display headings, posters, kiosk hero blocks where Mitr's wider Latin glyphs read better. LH 125%, LS 0. |
+| Display / Heading | 9 | Sarabun | Bold | 60 → 14 px | Page-level display headlines. `display1` LS 0; `display2`–`display9` LS −2% (`tighter`). |
+| Heading | 8 | Sarabun | Regular | 36 → 12 px | Section headings. h1–h4 LH **137.5%**; h5–h8 LH **150%**. |
+| Body | 4 | Sarabun | Regular | 20 → 14 px | Body text, paragraphs, descriptions. LH 150%. |
+| Label | 2 | Sarabun | Medium | 14, 12 px | Form labels, nav items, tab labels, tags, chips, overlines. |
+| Caption | 2 | Sarabun | Regular | 12, 10 px | Supporting text, timestamps, metadata, legal copy, hints. |
+| Button | 2 | Sarabun | Medium | 16, 14 px | `button.lg` — CTA / primary. `button.sm` — secondary / compact. |
+
+#### Full token reference
+
+Every style below maps to a Figma text style of the same name. The right-hand "Alias:" columns expose the primitive-token paths each style composes from (so retheming swaps one place, all styles follow).
+
+| Token | Font Family | Weight | Size | Line Height | Letter Spacing | Alias: Family | Alias: Weight | Alias: Size | Alias: Tracking |
+|-------|-------------|--------|------|-------------|----------------|---------------|---------------|-------------|-----------------|
+| `typography.display.graphic1` | Sao Chingcha | Bold | 60px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.6xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2` | Sao Chingcha | Bold | 48px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.5xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic3` | Sao Chingcha | Bold | 36px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.4xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic4` | Sao Chingcha | Bold | 30px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.3xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic5` | Sao Chingcha | Bold | 24px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.2xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic6` | Sao Chingcha | Bold | 20px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic7` | Sao Chingcha | Bold | 18px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.lg` | `typography.letter-spacing.normal` |
+| `typography.display.graphic8` | Sao Chingcha | Bold | 16px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.base` | `typography.letter-spacing.normal` |
+| `typography.display.graphic9` | Sao Chingcha | Bold | 14px | 125% | 0% | `typography.family.heading-graphic` | `typography.weight.bold` | `typography.size.sm` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-1` | Mitr | Bold | 60px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.6xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-2` | Mitr | Bold | 48px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.5xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-3` | Mitr | Bold | 36px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.4xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-4` | Mitr | Bold | 30px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.3xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-5` | Mitr | Bold | 24px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.2xl` | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-6` | Mitr | Bold | 20px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.xl`  | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-7` | Mitr | Bold | 18px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.lg`  | `typography.letter-spacing.normal` |
+| `typography.display.graphic2-8` | Mitr | Bold | 16px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.base`| `typography.letter-spacing.normal` |
+| `typography.display.graphic2-9` | Mitr | Bold | 14px | 125% | 0% | `typography.family.heading-graphic2` | `typography.weight.bold` | `typography.size.sm`  | `typography.letter-spacing.normal` |
+| `typography.display1` | Sarabun | Bold | 60px | 125% | 0% | `typography.family.body` | `typography.weight.bold` | `typography.size.6xl` | `typography.letter-spacing.normal` |
+| `typography.display2` | Sarabun | Bold | 48px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.5xl` | `typography.letter-spacing.tighter` |
+| `typography.display3` | Sarabun | Bold | 36px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.4xl` | `typography.letter-spacing.tighter` |
+| `typography.display4` | Sarabun | Bold | 30px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.3xl` | `typography.letter-spacing.tighter` |
+| `typography.display5` | Sarabun | Bold | 24px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.2xl` | `typography.letter-spacing.tighter` |
+| `typography.display6` | Sarabun | Bold | 20px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.xl` | `typography.letter-spacing.tighter` |
+| `typography.display7` | Sarabun | Bold | 18px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.lg` | `typography.letter-spacing.tighter` |
+| `typography.display8` | Sarabun | Bold | 16px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.base` | `typography.letter-spacing.tighter` |
+| `typography.display9` | Sarabun | Bold | 14px | 125% | -2% | `typography.family.body` | `typography.weight.bold` | `typography.size.sm` | `typography.letter-spacing.tighter` |
+| `typography.h1` | Sarabun | Regular | 36px | 137.5% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.4xl`  | `typography.letter-spacing.normal` |
+| `typography.h2` | Sarabun | Regular | 30px | 137.5% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.3xl`  | `typography.letter-spacing.normal` |
+| `typography.h3` | Sarabun | Regular | 24px | 137.5% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.2xl`  | `typography.letter-spacing.normal` |
+| `typography.h4` | Sarabun | Regular | 20px | 137.5% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.xl`   | `typography.letter-spacing.normal` |
+| `typography.h5` | Sarabun | Regular | 18px | 150%   | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.lg`   | `typography.letter-spacing.normal` |
+| `typography.h5-emphasis` | Sarabun | Medium | 18px | 150% | 0% | `typography.family.heading-content` | `typography.weight.medium` | `typography.size.lg` | `typography.letter-spacing.normal` |
+| `typography.h6` | Sarabun | Regular | 16px | 150%   | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.base` | `typography.letter-spacing.normal` |
+| `typography.h7` | Sarabun | Regular | 14px | 150%   | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.sm`   | `typography.letter-spacing.normal` |
+| `typography.h8` | Sarabun | Regular | 12px | 150%   | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.xs`   | `typography.letter-spacing.normal` |
+| `typography.body1` | Sarabun | Regular | 20px | 150% | 0% | `typography.family.body` | `typography.weight.regular` | `typography.size.xl` | `typography.letter-spacing.normal` |
+| `typography.body2` | Sarabun | Regular | 18px | 150% | 0% | `typography.family.body` | `typography.weight.regular` | `typography.size.lg` | `typography.letter-spacing.normal` |
+| `typography.body3` | Sarabun | Regular | 16px | 150% | 0% | `typography.family.body` | `typography.weight.regular` | `typography.size.base` | `typography.letter-spacing.normal` |
+| `typography.body4` | Sarabun | Regular | 14px | 150% | 0% | `typography.family.body` | `typography.weight.regular` | `typography.size.sm` | `typography.letter-spacing.normal` |
+| `typography.label1` | Sarabun | Medium | 14px | 150% | 0% | `typography.family.body` | `typography.weight.medium` | `typography.size.sm` | `typography.letter-spacing.normal` |
+| `typography.label2` | Sarabun | Medium | 12px | 150% | 0% | `typography.family.body` | `typography.weight.medium` | `typography.size.xs` | `typography.letter-spacing.normal` |
+| `typography.caption1` | Sarabun | Regular | 12px | 150% | 0px | `typography.family.body` | `typography.weight.regular` | `typography.size.xs` | `typography.letter-spacing.normal` |
+| `typography.caption2` | Sarabun | Regular | 10px | 150% | 0px | `typography.family.body` | `typography.weight.regular` | `typography.size.xxs` | `typography.letter-spacing.normal` |
+| `typography.button.lg` | Sarabun | Regular | 16px | 150% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.base` | `typography.letter-spacing.normal` |
+| `typography.button.sm` | Sarabun | Regular | 14px | 150% | 0% | `typography.family.heading-content` | `typography.weight.regular` | `typography.size.sm` | `typography.letter-spacing.normal` |
+
+---
+
+### 4.7. Vibe-code sync — token ที่โค้ดใช้แล้ว (26 ต.ค. 69)
+
+> token ที่โค้ด bma.health เรียกใช้อยู่แล้ว แต่เดิมไม่มีค่าโหมดสว่าง (มีแค่ใน `[data-mode="dark"]` หรือไม่เคยนิยาม) — หน้าจอจึงแสดง fallback ของแต่ละจุด
+> ค่าด้านล่าง = fallback ที่โค้ดแสดงอยู่ (ค่าที่ใช้มากสุด) หน้าจอจึงไม่เปลี่ยน · ประเภท: **เติมค่าสว่าง** = มีค่ามืดแล้ว · **ใหม่** = เพิ่งนิยาม
+> ตัวแปรภายในของแอป (`--mih-*` · `--header-morph*` · `--qps-*` ฯลฯ) ไม่ใช่ token จึงไม่อยู่ในตารางนี้
+
+| Token | ค่า (โหมดสว่าง) | ประเภท | จุดที่ใช้ |
+|---|---|---|---:|
+| `--dim-blur-100` | `4px` | ใหม่ | 2 |
+| `--dim-radius-0` | `0px` | ใหม่ | 2 |
+| `--dim-size-50` | `4px` | ใหม่ | 1 |
+| `--dim-space-1000` | `40px` | ใหม่ | 6 |
+| `--dim-space-250` | `10px` | ใหม่ | 7 |
+| `--dim-space-50` | `2px` | ใหม่ | 17 |
+| `--dim-space-700` | `28px` | ใหม่ | 4 |
+| `--dim-space-900` | `36px` | ใหม่ | 3 |
+| `--type-family-button` | `var(--type-family-heading-content)` | ใหม่ | 9 |
+| `--type-family-heading` | `var(--type-family-heading-content)` | ใหม่ | 24 |
+| `--type-family-mono` | `ui-monospace, SFMono-Regular, Menlo, monospace` | ใหม่ | 13 |
+| `--type-lineheight-relaxed` | `1.7` | ใหม่ | 2 |
+| `--type-family-display` | `var(--type-family-heading-graphic)` (Sao Chingcha) — เฉพาะ `/m` ใน `mobile.css` | ใหม่ | 11 |
+| `--background-neutral-tertiary` | `#F4F5F5` | เติมค่าสว่าง | 1 |
+| `--background-screen-default` | `#FFFFFF` | เติมค่าสว่าง | 5 |
+| `--surface-actionlist-default` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--surface-alert-error-default` | `#DC2626` | ใหม่ | 1 |
+| `--surface-alert-warning-default` | `#EA580C` | ใหม่ | 1 |
+| `--surface-avatar-fallback` | `#9AA1A8` | ใหม่ | 2 |
+| `--surface-brandTag-default` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--surface-card-brand-100` | `var(--brand-p50)` | เติมค่าสว่าง | 7 |
+| `--surface-card-default` | `#FFFFFF` | เติมค่าสว่าง | 14 |
+| `--surface-card-quaternary` | `#F9FBFB` | เติมค่าสว่าง | 45 |
+| `--surface-content-default` | `#FFFFFF` | เติมค่าสว่าง | 10 |
+| `--surface-content-secondary` | `#F5F6F7` | เติมค่าสว่าง | 8 |
+| `--surface-danger-default` | `#DC2626` | เติมค่าสว่าง | 7 |
+| `--surface-destructive-default` | `#D42F2F` | ใหม่ | 1 |
+| `--surface-indicator-indigo` | `#6366F1` | เติมค่าสว่าง | 2 |
+| `--surface-info-default` | `#3B82F6` | ใหม่ | 1 |
+| `--surface-negative-primary` | `#D04949` | ใหม่ | 2 |
+| `--surface-neutral-default` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--surface-neutral-primary` | `#FFFFFF` | เติมค่าสว่าง | 9 |
+| `--surface-neutral-secondary` | `#1B2227` | ใหม่ | 2 |
+| `--surface-neutralbutton-default` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--surface-page-default` | `#FFFFFF` | เติมค่าสว่าง | 3 |
+| `--surface-positive-primary` | `#08A768` | เติมค่าสว่าง | 5 |
+| `--surface-positive-quaternary` | `var(--surface-brandPrimary-quaternary)` | เติมค่าสว่าง | 2 |
+| `--surface-positive-secondary` | `#A2EDDE` | เติมค่าสว่าง | 5 |
+| `--surface-progress-quaternary` | `#FBFAF4` | เติมค่าสว่าง | 1 |
+| `--surface-sidesubmenu-hover` | `var(--brand-p100)` | เติมค่าสว่าง | 1 |
+| `--surface-sidesubmenu-selected` | `var(--brand-p100)` | เติมค่าสว่าง | 1 |
+| `--surface-slider-indigo-bar` | `#EEF2FF` | เติมค่าสว่าง | 1 |
+| `--surface-slider-indigo-pill` | `#818CF8` | ใหม่ | 1 |
+| `--surface-slider-lavender-bar` | `#EDE7FF` | เติมค่าสว่าง | 1 |
+| `--surface-slider-lavender-pill` | `#C8B6FF` | ใหม่ | 1 |
+| `--surface-slider-sakura-bar` | `#FFEDF3` | เติมค่าสว่าง | 1 |
+| `--surface-slider-sakura-pill` | `#F5AFCA` | ใหม่ | 1 |
+| `--surface-success-default` | `#1F9D55` | ใหม่ | 1 |
+| `--surface-switch-knob-disabled` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--surface-switch-unchecked-default` | `#E2E4E6` | เติมค่าสว่าง | 1 |
+| `--surface-switch-unchecked-disabled` | `#F4F5F5` | เติมค่าสว่าง | 1 |
+| `--surface-switch-unchecked-hover` | `#C9CDD0` | เติมค่าสว่าง | 1 |
+| `--surface-timeslot-box` | `#FAFCFA` | เติมค่าสว่าง | 1 |
+| `--surface-timeslot-default` | `#FFFFFF` | เติมค่าสว่าง | 2 |
+| `--surface-timeslot-disabled` | `#FAFCFA` | เติมค่าสว่าง | 1 |
+| `--surface-warning-default` | `#EAB308` | ใหม่ | 1 |
+| `--surface-warning-quaternary` | `#FFF9F0` | เติมค่าสว่าง | 25 |
+| `--surface-warning-secondary` | `#FDF1E0` | ใหม่ | 2 |
+| `--surface-warning-tertiary` | `#FEF3C7` | ใหม่ | 1 |
+| `--border-brandPrimary-secondary` | `var(--brand-p600)` | เติมค่าสว่าง | 9 |
+| `--border-brandsecondary-quaternary` | `#EFF5EF` | เติมค่าสว่าง | 1 |
+| `--border-brandSecondary-quaternary` | `var(--border-brandsecondary-quaternary)` | ใหม่ | 1 |
+| `--border-brandTag-default` | `#E2E4E6` | เติมค่าสว่าง | 1 |
+| `--border-card-brand-100` | `var(--brand-p200)` | เติมค่าสว่าง | 1 |
+| `--border-content-quaternary` | `var(--border-neutral-quaternary)` | ใหม่ | 2 |
+| `--border-content-tertiary` | `#E1E3E5` | เติมค่าสว่าง | 33 |
+| `--border-danger-default` | `#E58585` | ใหม่ | 2 |
+| `--border-danger-quaternary` | `#F7D9D9` | ใหม่ | 1 |
+| `--border-danger-subdued` | `#F5C2C2` | ใหม่ | 1 |
+| `--border-danger-tertiary` | `#F6C9C9` | ใหม่ | 1 |
+| `--border-info-quaternary` | `#DBEAFE` | เติมค่าสว่าง | 2 |
+| `--border-info-tertiary` | `#BFDBFE` | เติมค่าสว่าง | 3 |
+| `--border-modal-cardborder` | `#F5F6FA` | เติมค่าสว่าง | 1 |
+| `--border-negative-primary` | `#E7A0A0` | ใหม่ | 2 |
+| `--border-neutral-secondary` | `#C8CDD1` | ใหม่ | 8 |
+| `--border-slider-indigo` | `#818CF8` | ใหม่ | 1 |
+| `--border-slider-lavender` | `#C8B6FF` | ใหม่ | 1 |
+| `--border-slider-sakura` | `#F5AFCA` | ใหม่ | 1 |
+| `--border-statusbadge-error` | `#B91C1C` | เติมค่าสว่าง | 1 |
+| `--border-statusbadge-warning` | `#FDBA74` | เติมค่าสว่าง | 2 |
+| `--border-success-default` | `#1F9D55` | ใหม่ | 2 |
+| `--border-success-subdued` | `#BFE5CC` | ใหม่ | 1 |
+| `--border-warning-default` | `#FDBA74` | ใหม่ | 1 |
+| `--border-warning-primary` | `#F0C589` | ใหม่ | 1 |
+| `--border-warning-subdued` | `#F6DFA8` | ใหม่ | 1 |
+| `--text-brandprimary-default` | `var(--brand-p700)` | เติมค่าสว่าง | 5 |
+| `--text-brandPrimaryButton-onBrand` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--text-brandTag-default` | `#4D5358` | เติมค่าสว่าง | 1 |
+| `--text-content-primary` | `var(--text-content-default)` | เติมค่าสว่าง | 114 |
+| `--text-input-placeholder` | `#ADB2B7` | เติมค่าสว่าง | 5 |
+| `--text-negative-primary` | `#B91C1C` | เติมค่าสว่าง | 5 |
+| `--text-neutral-disabled` | `#CBD5E1` | เติมค่าสว่าง | 1 |
+| `--text-neutral-on-neutral` | `#FFFFFF` | เติมค่าสว่าง | 5 |
+| `--text-positive-on-positive` | `#FFFFFF` | เติมค่าสว่าง | 1 |
+| `--text-positive-secondary` | `#1B867D` | เติมค่าสว่าง | 2 |
+| `--text-sidesubmenu-default` | `var(--brand-p700)` | เติมค่าสว่าง | 2 |
+| `--text-sidesubmenu-disabled` | `#C9CDD0` | เติมค่าสว่าง | 1 |
+| `--text-sidesubmenu-selected` | `var(--brand-p700)` | เติมค่าสว่าง | 1 |
+| `--text-timeslot-default` | `#4D5358` | เติมค่าสว่าง | 1 |
+| `--text-tooltip-default` | `#F9FBFB` | เติมค่าสว่าง | 1 |
+| `--text-topic-primary-disabled` | `#ADB2B7` | เติมค่าสว่าง | 1 |
+| `--text-topic-primary-subtext-disabled` | `#C9CDD0` | เติมค่าสว่าง | 1 |
+| `--icon-alert-warning` | `#D97706` | ใหม่ | 1 |
+| `--icon-content-secondary` | `var(--text-content-secondary)` | เติมค่าสว่าง | 9 |
+| `--icon-content-tertiary` | `#7A7F83` | ใหม่ | 7 |
+| `--icon-danger-default` | `#DC2626` | ใหม่ | 2 |
+| `--icon-disablediconButton-default` | `#4D5358` | เติมค่าสว่าง | 1 |
+| `--icon-info-default` | `#1D4ED8` | เติมค่าสว่าง | 1 |
+| `--icon-info-tertiary` | `#60A5FA` | เติมค่าสว่าง | 1 |
+| `--icon-negative-primary` | `#D04949` | ใหม่ | 1 |
+| `--icon-neutral-quaternary` | `#C6CBD0` | ใหม่ | 1 |
+| `--icon-positive-default` | `#196C65` | เติมค่าสว่าง | 1 |
+| `--icon-positive-tertiary` | `#3EC3B2` | เติมค่าสว่าง | 1 |
+| `--icon-statusbadge-warning` | `#B25E09` | ใหม่ | 2 |
+| `--icon-success-default` | `#1B8A4C` | ใหม่ | 1 |
+| `--icon-topic-primary-disabled` | `#C9CDD0` | เติมค่าสว่าง | 2 |
+| `--icon-warning-default` | `#F59E0B` | ใหม่ | 1 |
+| `--icon-warning-tertiary` | `#EA580C` | เติมค่าสว่าง | 9 |
+
+## 5. Component Token Mapping
+
+Component Token Mapping แสดงว่าแต่ละ property ของ component ใช้ Semantic token ใด แบ่งตาม variant, state และ size
+
+> Source: Figma Button section (node `319:2012`) cross-referenced against Primitive/Semantic token layers.
+> Brand mode: **default** (primary = emerald palette, secondary = forest palette).
+> All hex values shown for **light / dark** modes respectively.
+
+> 📘 **Usage Guidelines (Do / Don't):** Per-component Do/Don't rules — behavior · dos · donts — live in the live components page, **not** in this token document. The token tables below specify *what* each variant looks like; the Guidelines specify *when* and *why* to use each variant. To browse Do/Don't for any component:
+>
+> - **Live viewer:** [docs/design-system.html](docs/design-system.html) → pick a component in the sidebar → **Live** tab. Each component renders its `<Guidelines>` panel at the bottom of its Section.
+> - **Canonical source code:** [src/pages/components/ComponentsLibraryPage.jsx](src/pages/components/ComponentsLibraryPage.jsx). Search for the component's `<Guidelines behavior={[...]} dos={[...]} donts={[...]}/>` block.
+>
+> All 118 routed components carry a `<Guidelines>` panel as of 2026-05-23. To update, edit `ComponentsLibraryPage.jsx` only — design.md token mappings stay focused on the token layer.
+
+---
+
+---
+
+### Variants Matrix
+
+The Figma file contains **14 button families**, each with Style × State × Size combinations.
+
+| Button Family | Styles | States | Sizes | Figma Node |
+|---|---|---|---|---|
+| Brand Button | Fill, Outline, Ghost | Default, Hover, Disable, Selected | Small (36px h), Medium (40px h), Large (44px h) | `377-11596` |
+| Brand Subdue Button | Fill, Outline | Default, Hover, Disable, Selected | Small, Medium, Large | `2024-3589` |
+| Danger Button | Fill, Outline, Ghost | Default, Hover, Disable, Selected | Small, Medium, Large | `2024-3590` |
+| Danger Subdue Button | Fill, Outline | Default, Hover, Disable, Selected | Small, Medium, Large | `2024-3592` |
+| Neutral Button | Fill, Outline, Ghost | Default, Hover, Disable, Selected | Small, Medium, Large | `2024-3591` |
+| Neutral Subdue Button | Fill, Outline | Default, Hover, Disable, Selected | Small, Medium, Large | `2024-2940` |
+| Brand Icon Button | Fill, Outline, Ghost | Default, Hover, Disabled, Selected | Small (36px), Medium (40px), Large (44px) | `377-11596` |
+| Brand Subdue Icon Button | Fill, Outline | Default, Hover, Disabled, Selected | Small, Medium, Large | `2024-4352` |
+| Danger Icon Button | Fill, Outline, Ghost | Default, Hover, Disabled, Selected | Small, Medium, Large | `2024-3701` |
+| Danger Subdue Icon Button | Fill, Outline | Default, Hover, Disabled, Selected | Small, Medium, Large | `2024-4434` |
+| Neutral Icon Button | Fill, Outline, Ghost | Default, Hover, Disabled, Selected | Small, Medium, Large | `2024-4189` |
+| Neutral Subdue Icon Button | Fill, Outline | Default, Hover, Disabled, Selected | Small, Medium, Large | `2024-4516` |
+| Brand Circle Icon Button | Fill, Outline, Ghost | Default, Hover, Selected, Focus, Disabled | Small, Medium, Large | `2103-548` |
+| Brand Circle Subdue Icon Button | Fill, Outline | Default, Hover, Active, Focus, Disabled | XSmall (32px), Small, Medium, Large | `2103-645` |
+
+> **Note:** "Subdue" variants use lower-contrast background colors (tertiary/quaternary surface levels) compared to their standard counterparts.
+> "Selected" is an additional interactive state meaning the button is toggled/active.
+
+---
+
+### Token Mapping by Variant
+
+#### Key
+
+- **Surface** = button container background
+- **Text** = label color
+- **Icon** = icon color (leading/trailing icon, or icon-only)
+- **Border** = stroke color (Outline style only)
+- The `surface.*` tokens are the canonical container tokens; `background.*` tokens exist for contextual usage.
+
+---
+
+### 5.1. Brand Button (Primary)
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+#### Component Properties
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `style` | `Fill` \| `Outline` \| `Ghost` | `Fill` | Visual style variant |
+| `size` | `Large` \| `Medium` \| `Small` | `Large` | Button size (44px / 40px / 36px height) |
+| `state` | `Default` \| `Hover` \| `Disable` \| `Selected` | `Default` | Interaction state |
+| `showLeadingIcon` | `boolean` | `true` | แสดง icon **ด้านหน้า** (ซ้ายของ label) |
+| `showTailingIcon` | `boolean` | `true` | แสดง icon **ด้านหลัง** (ขวาของ label) |
+
+#### Spacing (verified from Figma node 377:12081)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Icon Placement
+
+| Size | Icon Size | Gap | Layout |
+|---|---|---|---|
+| Large (44px) | 20 × 20px | `dimension/space/200` (8px) | `[leading icon] [label] [tailing icon]` |
+| Medium (40px) | 20 × 20px | `dimension/space/200` (8px) | `[leading icon] [label] [tailing icon]` |
+| Small (36px) | 16 × 16px | `dimension/space/150` (6px) | `[leading icon] [label] [tailing icon]` |
+
+> **Note:** ทั้ง `showLeadingIcon` และ `showTailingIcon` สามารถ toggle แยกกันได้ — สามารถแสดง icon ด้านเดียว, ทั้งสองด้าน, หรือไม่แสดงเลยก็ได้
+>
+> **Icon alignment:** icon container ต้อง `display: inline-flex; align-items: center; justify-content: center` เพื่อให้ icon align center ในแนว vertical กับ label เสมอ
+>
+> **Icon ใน Figma (Figma node 377:12082 / I377:12082;367:9926):** ใช้ Feather `image` icon เป็น placeholder slot — ทั้ง leading และ trailing ใช้ icon เดียวกัน Developer สามารถเปลี่ยนเป็น icon ใด ๆ จาก icon library ได้ตามต้องการ
+
+#### Icon Implementation
+
+```html
+<!-- Icon slot — Feather image icon (ตาม Figma node 377:12082) -->
+<!-- Leading icon (ซ้าย) -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px;">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+
+<!-- Label -->
+<span>Button</span>
+
+<!-- Trailing icon (ขวา) -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px;">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+```
+
+> **Small size:** เปลี่ยน `width`/`height` ของ wrapper และ `<svg>` เป็น `16px`
+
+---
+
+#### 1a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Label | Color | `text.brandPrimaryButton.on-brand` | `Primitive/color/grey/50` | `#FFFFFF` | `#002318` |
+| Leading Icon | Color | `icon.brandPrimaryButton.on-brand` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+| Trailing Icon | Color | `icon.brandPrimaryButton.on-brand` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+| Border | — | *(no border on Fill style)* | — | — | — |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.default-hover` | `Brand/primary/800` | `#004C31` | `#C5EDDA` |
+| Label | Color | `text.brandPrimaryButton.on-brand` | `Primitive/color/grey/50` | `#FFFFFF` | `#002318` |
+| Leading Icon | Color | `icon.brandPrimaryButton.on-brand` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Label | Color | `text.disabledButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Leading Icon | Color | `icon.disablediconButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.secondary` | `Brand/primary/200` | `#C5EDDA` | `#004C31` |
+| Label | Color | `text.brandPrimaryButton.secondary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+| Leading Icon | Color | `icon.brandPrimaryButton.secondary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+
+---
+
+#### 1b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Border | Stroke | `border.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quinary-hover` | `Brand/primary/50` | `#F4FBF8` | `#002318` |
+| Label | Color | `text.brandPrimaryButton.secondary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default-hover` | `Brand/primary/800` | `#004C31` | `#C5EDDA` |
+| Border | Stroke | `border.brandPrimaryButton.default-hover` | `Brand/primary/800` | `#004C31` | `#C5EDDA` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#DADADA` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.disabledButton.default` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.tertiary` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+| Label | Color | `text.brandPrimaryButton.tertiary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+| Leading Icon | Color | `icon.brandPrimaryButton.tertiary` | `Brand/primary/400` | `#6AD6A5` | `#08A768` |
+| Border | Stroke | `border.brandPrimaryButton.tertiary` | `Brand/primary/200` | `#C5EDDA` | `#004C31` |
+
+---
+
+#### 1c. Ghost Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quaternary` | `Brand/primary/50` | `#F4FBF8` | `#002318` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Border | — | *(no border on Ghost style)* | — | — | — |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quaternary-hover` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+| Label | Color | `text.brandPrimaryButton.secondary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+| Leading Icon | Color | `icon.brandPrimaryButton.secondary-hover` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.tertiary` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+| Label | Color | `text.brandPrimaryButton.tertiary` | `Brand/primary/600` | `#08A768` | `#6AD6A5` |
+| Leading Icon | Color | `icon.brandPrimaryButton.tertiary` | `Brand/primary/400` | `#6AD6A5` | `#08A768` |
+
+---
+
+### 5.2. Brand Subdue Button
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+Subdue buttons use lower-contrast surface levels (tertiary/quaternary tiers), ideal for secondary actions where the primary button would be too prominent. Source: Figma node `2024-3589`.
+
+#### Component Properties
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `style` | `Fill` \| `Outline` | `Fill` | Visual style variant (ไม่มี Ghost) |
+| `size` | `Large` \| `Medium` \| `Small` | `Large` | Button size (44px / 40px / 36px height) |
+| `state` | `Default` \| `Hover` \| `Disable` \| `Selected` | `Default` | Interaction state |
+| `showLeadingIcon` | `boolean` | `true` | แสดง icon **ด้านหน้า** (ซ้ายของ label) |
+| `showTailingIcon` | `boolean` | `true` | แสดง icon **ด้านหลัง** (ขวาของ label) |
+
+#### Spacing (verified from Figma node 2024:3589)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Font
+
+| Size | Token | Value |
+|---|---|---|
+| Large / Medium | `typograpphy/size/base` | 16px, Sarabun Medium |
+| Small | `typograpphy/size/sm` | 14px, Sarabun Medium |
+
+#### Icon
+
+> **Icon (Figma node I2024:2428;367:9926):** ใช้ Feather `image` icon เป็น placeholder slot — ทั้ง leading และ trailing ใช้ icon เดียวกัน
+>
+> **Icon alignment:** icon container ต้อง `display: inline-flex; align-items: center; justify-content: center` เพื่อให้ icon align center ในแนว vertical กับ label เสมอ
+
+```html
+<!-- Leading icon — Large/Medium (20px) -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px;">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+<!-- Small size: เปลี่ยน width/height wrapper และ svg เป็น 16px -->
+```
+
+---
+
+#### 2a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.tertiary` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.tertiary-hover` | `Brand/primary/200` | `#C5EDDA` | `#004C31` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quaternary` | `Brand/primary/50` | `#F4FBF8` | `#002318` |
+| Container | Border | `border.brandPrimary.quaternary` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+
+---
+
+#### 2b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | *(transparent — no fill)* | — | — | — |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Border | Stroke | `border.brandPrimaryButton.tertiary` | `Brand/primary/200` | `#C5EDDA` | `#004C31` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quaternary` | `Brand/primary/50` | `#F4FBF8` | `#002318` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Border | Stroke | `border.brandPrimaryButton.quaternary-hover` | `Brand/primary/200` | `#C5EDDA` | `#004C31` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Border | Stroke | `border.disabledButton.tertiary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#363B3F` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.brandPrimaryButton.quaternary` | `Brand/primary/50` | `#F4FBF8` | `#002318` |
+| Label | Color | `text.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Leading Icon | Color | `icon.brandPrimaryButton.default` | `Brand/primary/700` | `#007549` | `#84DBB4` |
+| Border | Stroke | `border.brandPrimary.quaternary` | `Brand/primary/100` | `#E2F3EB` | `#003322` |
+
+---
+
+### 5.2a. Brand Dashed Add Button
+
+> **Figma node:** [`3360:2711`](https://www.figma.com/design/SBdh4TtY0KAa22s3dnyRNr/MIH-Design-System-Foundation?node-id=3360-2711) · MIH Design System Foundation  
+> **Code:** [`src/components/button/BrandDashedAddButton.jsx`](src/components/button/BrandDashedAddButton.jsx) · used by [`HistoryListForm`](src/components/forms/HistoryListForm.jsx) for `schema.addLabel` (e.g. เพิ่มชื่อยา/สารเคมี) and by [`VitalsForm`](src/components/forms/VitalsForm.jsx) for **เพิ่มรอบการวัด** (gated with `disabled` until required vitals are valid).
+
+Full-width **dashed** affordance for adding another row in a repeating history block. Matches Figma **HistoryListFormButton** (56px height tier `dimension/size/1200`).
+
+#### Dimension tokens
+
+| Property | Token | Value |
+|---|---|---|
+| Height | `dimension/size/1200` | **56 px** |
+| Padding X | `dimension/space/400` | **16 px** |
+| Padding Y | `dimension/space/200` | **8 px** |
+| Icon ↔ label gap | `dimension/space/200` | **8 px** |
+| Corner radius | `dimension/radius/200` | **8 px** |
+| Border | `dimension/stroke/200` | **2 px** dashed |
+| Leading icon | — | **20 × 20 px** (`plus`) |
+| Min width | — | **80 px** (content may span full column width) |
+
+#### Color tokens
+
+| State | Layer | Semantic token | CSS variable |
+|---|---|---|---|
+| Default | Background | `surface.brandPrimary.quaternary` | `--surface-brandPrimary-quaternary` |
+| Default | Border | `border.brandPrimaryButton.tertiary` | `--border-brandPrimaryButton-tertiary` |
+| Default | Label + icon | `text.brandPrimaryButton.default` · `icon.brandPrimaryButton.default` | `--text-brandPrimaryButton-default` (inherits on `<Icon>` via `currentColor`) |
+| Hover | Background | `surface.brandPrimary.quaternary-hover` | `--surface-brandPrimary-quaternary-hover` |
+| Hover | Border | `border.brandPrimaryButton.tertiary-hover` | `--border-brandPrimaryButton-tertiary-hover` → `Brand/primary/300` |
+| **Disabled** | Background | `surface.disabledButton.tertiary` | `--surface-disabledButton-tertiary` |
+| **Disabled** | Border | `border.disabledButton.tertiary` | `--border-disabledButton-tertiary` |
+| **Disabled** | Label + icon | `text.disabledButton.tertiary` · `icon.disabledButton.tertiary` | `--text-disabledButton-tertiary` · `--icon-disabledButton-tertiary` |
+
+Disabled matches **Brand Subdue Button · Outline · Disabled** (design.md §7f / row ~2461): neutral fill + neutral stroke + muted label/icon — **not** an opacity wash (`opacity: 0.55` was removed). Cursor remains `not-allowed`; hover does not retint while `disabled`.
+
+#### React props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `node` | — | Button label |
+| `onClick` | `function` | — | Click handler |
+| `disabled` | `boolean` | `false` | When `true`: disabledButton.tertiary surface/border/text/icon tokens, `cursor: not-allowed`, no hover |
+| `icon` | `string` | `'plus'` | Passed to `<Icon name={…}>` |
+| `iconSize` | `number` | `20` | Icon pixel size |
+| `className` / `style` | — | — | Layout overrides (e.g. width in a flex parent) |
+
+---
+
+### 5.3. Danger Button
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+**Component Properties:** style (Fill / Outline / Ghost) · size (Large / Medium / Small) · state (Default / Hover / Disable / Selected) · showLeadingIcon · showTailingIcon · Source: Figma node `2024-3590`
+
+#### Spacing (shared with Brand Button — verified from Figma 377:12081)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Font
+
+| Size | Family | Weight | Size | Line Height |
+|---|---|---|---|---|
+| Large / Medium | Sarabun | Medium (500) | 16px | 1.5 |
+| Small | Sarabun | Medium (500) | 14px | 1.5 |
+
+#### Icon
+
+> **Icon (Figma node 2024-3590):** Feather `image` icon as placeholder slot — ใช้ icon เดียวกันกับ Brand Button ทั้ง leading และ trailing. Danger Button รองรับ Ghost style ด้วย.
+
+```html
+<!-- Feather image icon — Danger Button icon slot -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+```
+
+| Placement | Size (Large / Medium) | Size (Small) |
+|---|---|---|
+| Leading Icon | 20 × 20px | 16 × 16px |
+| Trailing Icon | 20 × 20px | 16 × 16px |
+
+---
+
+#### 3a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Label | Color | `text.dangerButton.on-default` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+| Leading Icon | Color | `icon.dangerButton.on-default` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.default-hover` | `Primitive/color/red/800` | `#991B1B` | `#FECACA` |
+| Label | Color | `text.dangerButton.on-default` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+| Leading Icon | Color | `icon.dangerButton.on-default` | `Primitive/color/grey/50` | `#FFFFFF` | `#020617` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Label | Color | `text.disabledButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Leading Icon | Color | `icon.disablediconButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.secondary` | `Primitive/color/red/200` | `#FECACA` | `#991B1B` |
+| Label | Color | `text.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+| Leading Icon | Color | `icon.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+
+---
+
+#### 3b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#DADADA` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Border | Stroke | `border.dangerButton.default` | `Primitive/color/red/600` | `#DC2626` | `#FCA5A5` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quinary-hover` | `Primitive/color/red/50` | `#FFF0F0` | `#450A0A` |
+| Label | Color | `text.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+| Leading Icon | Color | `icon.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+| Border | Stroke | `border.dangerButton.default-hover` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#DADADA` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.disabledButton.default` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.tertiary` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+| Label | Color | `text.dangerButton.tertiary` | `Primitive/color/red/400` | `#F87171` | `#DC2626` |
+| Leading Icon | Color | `icon.dangerButton.tertiary` | `Primitive/color/red/400` | `#F87171` | `#DC2626` |
+| Border | Stroke | `border.dangerButton.tertiary` | `Primitive/color/red/200` | `#FECACA` | `#7F1D1D` |
+
+---
+
+#### 3c. Ghost Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quaternary` | `Primitive/color/red/50` | `#FFF0F0` | `#450A0A` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quaternary-hover` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+| Label | Color | `text.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+| Leading Icon | Color | `icon.dangerButton.secondary` | `Primitive/color/red/600` | `#DC2626` | `#F87171` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.tertiary` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+| Label | Color | `text.dangerButton.tertiary` | `Primitive/color/red/400` | `#F87171` | `#DC2626` |
+| Leading Icon | Color | `icon.dangerButton.tertiary` | `Primitive/color/red/400` | `#F87171` | `#DC2626` |
+
+---
+
+### 5.4. Danger Subdue Button
+
+Subdue danger buttons use softer red surface tiers, for confirmations or secondary destructive actions. Source: Figma node `2024-3592`.
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+**Component Properties:** style (Fill / Outline — **ไม่มี Ghost**) · size (Large / Medium / Small) · state (Default / Hover / Disable / Selected) · showLeadingIcon · showTailingIcon
+
+#### Spacing (shared with Brand Button — verified from Figma 377:12081)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Font
+
+| Size | Family | Weight | Size | Line Height |
+|---|---|---|---|---|
+| Large / Medium | Sarabun | Medium (500) | 16px | 1.5 |
+| Small | Sarabun | Medium (500) | 14px | 1.5 |
+
+#### Icon
+
+> **Icon (Figma node 2024-3592):** Feather `image` icon เหมือน Brand Button — ใช้เป็น placeholder slot. ทั้ง leading และ trailing ใช้ icon เดียวกัน. ไม่มี Ghost style สำหรับ Subdue variants.
+
+```html
+<!-- Feather image icon — Danger Subdue Button icon slot -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+```
+
+| Placement | Size (Large / Medium) | Size (Small) |
+|---|---|---|
+| Leading Icon | 20 × 20px | 16 × 16px |
+| Trailing Icon | 20 × 20px | 16 × 16px |
+
+---
+
+#### 4a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.tertiary` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.tertiary-hover` | `Primitive/color/red/200` | `#FECACA` | `#991B1B` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quaternary` | `Primitive/color/red/50` | `#FFF0F0` | `#450A0A` |
+| Container | Border | `border.danger.quaternary` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+
+---
+
+#### 4b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | *(transparent — no fill)* | — | — | — |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Border | Stroke | `border.dangerButton.tertiary` | `Primitive/color/red/200` | `#FECACA` | `#7F1D1D` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quaternary` | `Primitive/color/red/50` | `#FFF0F0` | `#450A0A` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Border | Stroke | `border.dangerButton.quaternary-hover` | `Primitive/color/red/200` | `#FECACA` | `#991B1B` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Border | Stroke | `border.disabledButton.tertiary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#363B3F` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.dangerButton.quaternary` | `Primitive/color/red/50` | `#FFF0F0` | `#450A0A` |
+| Label | Color | `text.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Leading Icon | Color | `icon.dangerButton.default` | `Primitive/color/red/700` | `#B91C1C` | `#FCA5A5` |
+| Border | Stroke | `border.danger.quaternary` | `Primitive/color/red/100` | `#FEE2E2` | `#7F1D1D` |
+
+---
+
+### 5.5. Neutral Button
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+**Component Properties:** style (Fill / Outline / Ghost) · size (Large / Medium / Small) · state (Default / Hover / Disable / Selected) · showLeadingIcon · showTailingIcon · Source: Figma node `2024-3591`
+
+#### Spacing (shared with Brand Button — verified from Figma 377:12081)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Font
+
+| Size | Family | Weight | Size | Line Height |
+|---|---|---|---|---|
+| Large / Medium | Sarabun | Medium (500) | 16px | 1.5 |
+| Small | Sarabun | Medium (500) | 14px | 1.5 |
+
+#### Icon
+
+> **Icon (Figma node 2024-3591):** Feather `image` icon เหมือน Brand Button — ใช้เป็น placeholder slot. ทั้ง leading และ trailing ใช้ icon เดียวกัน. Neutral Button รองรับ Ghost style.
+
+```html
+<!-- Feather image icon — Neutral Button icon slot -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+```
+
+| Placement | Size (Large / Medium) | Size (Small) |
+|---|---|---|
+| Leading Icon | 20 × 20px | 16 × 16px |
+| Trailing Icon | 20 × 20px | 16 × 16px |
+
+---
+
+#### 5a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Label | Color | `text.neutralButton.on-neutral` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Leading Icon | Color | `icon.neutralButton.on-neutral` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.default-hover` | `Primitive/color/neutral/800` | `#363B3F` | `#E2E4E6` |
+| Label | Color | `text.neutralButton.on-neutral` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Leading Icon | Color | `icon.neutralButton.on-neutral` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Label | Color | `text.disabledButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Leading Icon | Color | `icon.disablediconButton.on-disabled` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.secondary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#363B3F` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+---
+
+#### 5b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#111314` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.neutralButton.default` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quinary-hover` | `Primitive/color/neutral/50` | `#F9FBFB` | `#111314` |
+| Label | Color | `text.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Leading Icon | Color | `icon.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Border | Stroke | `border.neutralButton.default-hover` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.quinary` | `Primitive/color/grey/50` | `#FFFFFF` | `#DADADA` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.disabledButton.default` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#222629` |
+| Label | Color | `text.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Leading Icon | Color | `icon.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Border | Stroke | `border.neutralButton.tertiary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#4D5358` |
+
+---
+
+#### 5c. Ghost Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quaternary` | `Primitive/color/neutral/50` | `#F9FBFB` | `#111314` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quaternary-hover` | `Primitive/color/neutral/100` | `#F4F5F5` | `#222629` |
+| Label | Color | `text.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Leading Icon | Color | `icon.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.disablediconButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#222629` |
+| Label | Color | `text.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+| Leading Icon | Color | `icon.neutralButton.secondary` | `Primitive/color/neutral/600` | `#636B72` | `#ADB2B7` |
+
+---
+
+### 5.6. Neutral Subdue Button
+
+Neutral subdue uses lighter neutral backgrounds compared to the standard neutral button. Source: Figma node `2024-2940`.
+
+> 🔗 [ดู Button Preview](./button_preview.html)
+
+**Component Properties:** style (Fill / Outline — **ไม่มี Ghost**) · size (Large / Medium / Small) · state (Default / Hover / Disable / Selected) · showLeadingIcon · showTailingIcon
+
+#### Spacing (shared with Brand Button — verified from Figma 377:12081)
+
+| Size | Height | Padding X | Padding Y | Gap | Icon Size | Min Width | Max Width |
+|---|---|---|---|---|---|---|---|
+| Large | 44px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Medium | 40px | `dimension/space/400` (16px) | `dimension/space/200` (8px) | `dimension/space/200` (8px) | 20 × 20px | 80px | 384px |
+| Small | 36px | `dimension/space/300` (12px) | `dimension/space/150` (6px) | `dimension/space/150` (6px) | 16 × 16px | 80px | 384px |
+
+#### Font
+
+| Size | Family | Weight | Size | Line Height |
+|---|---|---|---|---|
+| Large / Medium | Sarabun | Medium (500) | 16px | 1.5 |
+| Small | Sarabun | Medium (500) | 14px | 1.5 |
+
+#### Icon
+
+> **Icon (Figma node 2024-2940):** Feather `image` icon เหมือน Brand Button — ใช้เป็น placeholder slot. ทั้ง leading และ trailing ใช้ icon เดียวกัน. ไม่มี Ghost style สำหรับ Subdue variants.
+
+```html
+<!-- Feather image icon — Neutral Subdue Button icon slot -->
+<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <polyline points="21 15 16 10 5 21"></polyline>
+  </svg>
+</span>
+```
+
+| Placement | Size (Large / Medium) | Size (Small) |
+|---|---|---|
+| Leading Icon | 20 × 20px | 16 × 16px |
+| Trailing Icon | 20 × 20px | 16 × 16px |
+
+---
+
+#### 6a. Fill Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.secondary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#363B3F` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.secondary-hover` | `Primitive/color/neutral/300` | `#C9CDD0` | `#4D5358` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quaternary` | `Primitive/color/neutral/50` | `#F9FBFB` | `#111314` |
+| Container | Border | `border.neutral.quaternary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#222629` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+
+---
+
+#### 6b. Outline Style
+
+##### Default State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | *(transparent — no fill)* | — | — | — |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.neutralButton.tertiary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#4D5358` |
+
+##### Hover State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quaternary` | `Primitive/color/neutral/50` | `#F9FBFB` | `#111314` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.neutralButton.tertiary-hover` | `Primitive/color/neutral/300` | `#C9CDD0` | `#636B72` |
+
+##### Disabled State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.disabledButton.tertiary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#363B3F` |
+| Label | Color | `text.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Leading Icon | Color | `icon.disabledButton.tertiary` | `Primitive/color/neutral/500` | `#ADB2B7` | `#636B72` |
+| Border | Stroke | `border.disabledButton.tertiary` | `Primitive/color/neutral/200` | `#E2E4E6` | `#363B3F` |
+
+##### Selected State
+
+| Layer | Property | Semantic Token | Primitive Alias | Light | Dark |
+|---|---|---|---|---|---|
+| Container | Background | `surface.neutralButton.quaternary` | `Primitive/color/neutral/50` | `#F9FBFB` | `#111314` |
+| Label | Color | `text.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Leading Icon | Color | `icon.neutralButton.default` | `Primitive/color/neutral/700` | `#4D5358` | `#C9CDD0` |
+| Border | Stroke | `border.neutral.quaternary` | `Primitive/color/neutral/100` | `#F4F5F5` | `#222629` |
+
+---
+
+### 5.7. Icon-Only Buttons
+
+Icon-only buttons are **square** containers (`width = height`) with a single centered icon. They use the same surface/border/icon tokens as their text counterparts — no `text.*` token applies since there is no label.
+
+#### Dimension Summary
+
+| Size | Width × Height | Icon Size | Border Radius | Dimension Token |
+|---|---|---|---|---|
+| Small | 36 × 36px | 16 × 16px | `dimension.radius.200` (8px) | `dimension.size.700` |
+| Medium | 40 × 40px | 20 × 20px | `dimension.radius.200` (8px) | `dimension.size.800` |
+| Large | 44 × 44px | 20 × 20px | `dimension.radius.200` (8px) | `dimension.size.900` |
+
+> Circle variants (§7g, §7h) use `dimension.radius.600` (24px) — full pill radius.
+
+---
+
+#### 7a. Brand Icon Button (Square)
+
+Source: Figma node `377-11596`. Styles: Fill, Outline, Ghost. Sizes: Small (36px), Medium (40px), Large (44px).
+
+| Style | State | Surface Token | Icon Token |
+|---|---|---|---|
+| Fill | Default | `surface.brandPrimaryButton.default` → `#007549` / `#84DBB4` | `icon.brandPrimaryButton.on-brand` → `#FFFFFF` / `#020617` |
+| Fill | Hover | `surface.brandPrimaryButton.default-hover` → `#004C31` / `#C5EDDA` | `icon.brandPrimaryButton.on-brand` → `#FFFFFF` / `#020617` |
+| Fill | Disabled | `surface.disabledButton.default` → `#4D5358` / `#C9CDD0` | `icon.disablediconButton.on-disabled` → `#FFFFFF` / `#111314` |
+| Fill | Selected | `surface.brandPrimaryButton.secondary` → `#C5EDDA` / `#004C31` | `icon.brandPrimaryButton.secondary` → `#08A768` / `#6AD6A5` |
+| Outline | Default | `surface.brandPrimaryButton.quinary` → `#FFFFFF` / `#020617` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Hover | `surface.brandPrimaryButton.quinary-hover` → `#F4FBF8` / `#002318` | `icon.brandPrimaryButton.default-hover` → `#004C31` / `#C5EDDA` |
+| Outline | Disabled | `surface.disabledButton.quinary` → `#FFFFFF` / `#DADADA` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Selected | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.tertiary` → `#6AD6A5` / `#08A768` |
+| Ghost | Default | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Ghost | Hover | `surface.brandPrimaryButton.quaternary-hover` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.secondary-hover` → `#007549` / `#84DBB4` |
+| Ghost | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Ghost | Selected | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.tertiary` → `#6AD6A5` / `#08A768` |
+
+---
+
+#### 7b. Brand Subdue Icon Button (Square)
+
+Source: Figma node `2024-4352`. Styles: Fill, Outline. No Ghost. Sizes: Small, Medium, Large.
+
+| Style | State | Surface Token | Icon Token |
+|---|---|---|---|
+| Fill | Default | `surface.brandPrimaryButton.secondary` → `#C5EDDA` / `#004C31` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Hover | `surface.brandPrimaryButton.secondary-hover` → `#84DBB4` / `#007549` | `icon.brandPrimaryButton.secondary-hover` → `#007549` / `#84DBB4` |
+| Fill | Disabled | `surface.disabledButton.secondary` → `#E2E4E6` / `#363B3F` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Fill | Selected | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.tertiary` → `#6AD6A5` / `#08A768` |
+| Outline | Default | `surface.brandPrimaryButton.quinary` → `#FFFFFF` / `#020617` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Hover | `surface.brandPrimaryButton.quinary-hover` → `#F4FBF8` / `#002318` | `icon.brandPrimaryButton.secondary-hover` → `#007549` / `#84DBB4` |
+| Outline | Disabled | `surface.disabledButton.quinary` → `#FFFFFF` / `#DADADA` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Selected | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.tertiary` → `#6AD6A5` / `#08A768` |
+
+---
+
+#### 7c. Danger Icon Button (Square)
+
+Source: Figma node `2024-3701`. Styles: Fill, Outline, Ghost. Sizes: Small, Medium, Large.
+
+| Style | State | Surface Token | Icon Token |
+|---|---|---|---|
+| Fill | Default | `surface.dangerButton.default` → `#B91C1C` / `#FCA5A5` | `icon.dangerButton.on-default` → `#FFFFFF` / `#020617` |
+| Fill | Hover | `surface.dangerButton.default-hover` → `#991B1B` / `#FECACA` | `icon.dangerButton.on-default` → `#FFFFFF` / `#020617` |
+| Fill | Disabled | `surface.disabledButton.default` → `#4D5358` / `#C9CDD0` | `icon.disablediconButton.on-disabled` → `#FFFFFF` / `#111314` |
+| Fill | Selected | `surface.dangerButton.secondary` → `#FECACA` / `#991B1B` | `icon.dangerButton.secondary` → `#DC2626` / `#F87171` |
+| Outline | Default | `surface.dangerButton.quinary` → `#FFFFFF` / `#DADADA` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Outline | Hover | `surface.dangerButton.quinary-hover` → `#FFF0F0` / `#450A0A` | `icon.dangerButton.secondary` → `#DC2626` / `#F87171` |
+| Outline | Disabled | `surface.disabledButton.quinary` → `#FFFFFF` / `#DADADA` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Selected | `surface.dangerButton.tertiary` → `#FEE2E2` / `#7F1D1D` | `icon.dangerButton.tertiary` → `#F87171` / `#DC2626` |
+| Ghost | Default | `surface.dangerButton.quaternary` → `#FFF0F0` / `#450A0A` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Ghost | Hover | `surface.dangerButton.quaternary-hover` → `#FEE2E2` / `#7F1D1D` | `icon.dangerButton.secondary` → `#DC2626` / `#F87171` |
+| Ghost | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Ghost | Selected | `surface.dangerButton.tertiary` → `#FEE2E2` / `#7F1D1D` | `icon.dangerButton.tertiary` → `#F87171` / `#DC2626` |
+
+---
+
+#### 7d. Neutral Icon Button (Square)
+
+Source: Figma node `2024-4189`. Styles: Fill, Outline, Ghost. Sizes: Small, Medium, Large.
+
+| Style | State | Surface Token | Icon Token |
+|---|---|---|---|
+| Fill | Default | `surface.neutralButton.default` → `#4D5358` / `#C9CDD0` | `icon.neutralButton.on-neutral` → `#FFFFFF` / `#111314` |
+| Fill | Hover | `surface.neutralButton.default-hover` → `#363B3F` / `#E2E4E6` | `icon.neutralButton.on-neutral` → `#FFFFFF` / `#111314` |
+| Fill | Disabled | `surface.disabledButton.default` → `#4D5358` / `#C9CDD0` | `icon.disablediconButton.on-disabled` → `#FFFFFF` / `#111314` |
+| Fill | Selected | `surface.neutralButton.secondary` → `#E2E4E6` / `#363B3F` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Default | `surface.neutralButton.quinary` → `#FFFFFF` / `#111314` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Hover | `surface.neutralButton.quinary-hover` → `#F9FBFB` / `#111314` | `icon.neutralButton.secondary` → `#636B72` / `#ADB2B7` |
+| Outline | Disabled | `surface.disabledButton.quinary` → `#FFFFFF` / `#DADADA` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Selected | `surface.neutralButton.tertiary` → `#F4F5F5` / `#222629` | `icon.neutralButton.secondary` → `#636B72` / `#ADB2B7` |
+| Ghost | Default | `surface.neutralButton.quaternary` → `#F9FBFB` / `#111314` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Ghost | Hover | `surface.neutralButton.quaternary-hover` → `#F4F5F5` / `#222629` | `icon.neutralButton.secondary` → `#636B72` / `#ADB2B7` |
+| Ghost | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `icon.disablediconButton.default` → `#4D5358` / `#C9CDD0` |
+| Ghost | Selected | `surface.neutralButton.tertiary` → `#F4F5F5` / `#222629` | `icon.neutralButton.secondary` → `#636B72` / `#ADB2B7` |
+
+---
+
+#### 7e. Danger Subdue Icon Button
+
+Source: Figma node `2024-4434`. Styles: Fill, Outline. No Ghost style on Subdue Icon variants.
+
+> ⚠️ Note: Outline Hover uses `border.dangerButton.secondary` (`#F87171`) — one step darker than the text button Outline Hover — matching the tighter visual weight of an icon-only button.
+
+| Style | State | Surface Token | Border Token | Icon Token |
+|---|---|---|---|---|
+| Fill | Default | `surface.dangerButton.tertiary` → `#FEE2E2` / `#7F1D1D` | — | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Fill | Hover | `surface.dangerButton.tertiary-hover` → `#FECACA` / `#991B1B` | — | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Fill | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | — | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Fill | Selected | `surface.dangerButton.quaternary` → `#FFF0F0` / `#450A0A` | `border.dangerButton.quaternary` → `#FEE2E2` / `#7F1D1D` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Outline | Default | *(transparent)* | `border.dangerButton.tertiary` → `#FECACA` / `#7F1D1D` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Outline | Hover | `surface.dangerButton.quaternary` → `#FFF0F0` / `#450A0A` | `border.dangerButton.secondary` → `#F87171` / `#DC2626` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+| Outline | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `border.disabledButton.tertiary` → `#E2E4E6` / `#363B3F` | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Outline | Selected | `surface.dangerButton.quaternary` → `#FFF0F0` / `#450A0A` | `border.dangerButton.quaternary` → `#FEE2E2` / `#7F1D1D` | `icon.dangerButton.default` → `#B91C1C` / `#FCA5A5` |
+
+---
+
+#### 7f. Neutral Subdue Icon Button
+
+Source: Figma node `2024-4516`. Styles: Fill, Outline. No Ghost style on Subdue Icon variants.
+
+> ⚠️ Note: Outline Default and Outline Hover share the same border token (`border.neutralButton.tertiary` = `#E2E4E6`) — the hover visual difference comes only from the background fill appearing.
+
+| Style | State | Surface Token | Border Token | Icon Token |
+|---|---|---|---|---|
+| Fill | Default | `surface.neutralButton.secondary` → `#E2E4E6` / `#363B3F` | — | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Fill | Hover | `surface.neutralButton.secondary-hover` → `#C9CDD0` / `#4D5358` | — | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Fill | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | — | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Fill | Selected | `surface.neutralButton.quaternary` → `#F9FBFB` / `#111314` | `border.neutralButton.quaternary` → `#F4F5F5` / `#222629` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Default | *(transparent)* | `border.neutralButton.tertiary` → `#E2E4E6` / `#4D5358` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Hover | `surface.neutralButton.quaternary` → `#F9FBFB` / `#111314` | `border.neutralButton.tertiary` → `#E2E4E6` / `#4D5358` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+| Outline | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `border.disabledButton.tertiary` → `#E2E4E6` / `#363B3F` | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Outline | Selected | `surface.neutralButton.quaternary` → `#F9FBFB` / `#111314` | `border.neutralButton.quaternary` → `#F4F5F5` / `#222629` | `icon.neutralButton.default` → `#4D5358` / `#C9CDD0` |
+
+---
+
+#### 7g. Brand Circle Icon Button
+
+Source: Figma node `2103-548`. Border radius: `dimension.radius.600` = **24px** (full circle). Sizes: Small (36px), Medium (40px), Large (44px). Styles: Fill, Outline, Ghost.
+
+> ⚠️ Key differences from Brand Square Icon Button (§7a):
+> - **Fill Hover = Fill Default** — same `surface.brandPrimaryButton.default` token, no darkening on hover
+> - **All Selected states** (Fill/Outline/Ghost) share `surface.brandPrimaryButton.quaternary` (`#F4FBF8`) + `border.brandPrimaryButton.quaternary` (`#E2F3EB`)
+> - **Ghost Default** is fully transparent — no background token applied
+> - **Outline Hover border** stays at `.default` token, does not darken to `.default-hover`
+> - **Disabled** uses `.tertiary` surface (lighter) vs square icon button's `.default` surface for Fill
+
+| Style | State | Surface Token | Border Token | Icon Token |
+|---|---|---|---|---|
+| Fill | Default | `surface.brandPrimaryButton.default` → `#007549` / `#84DBB4` | — | `icon.brandPrimaryButton.on-brand` → `#FFFFFF` / `#020617` |
+| Fill | Hover | `surface.brandPrimaryButton.default` → `#007549` / `#84DBB4` | — | `icon.brandPrimaryButton.on-brand` → `#FFFFFF` / `#020617` |
+| Fill | Selected | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.quaternary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Focus | `surface.brandPrimaryButton.default` → `#007549` / `#84DBB4` | `dimension.stroke.400` (`4px`) ring · `border.brandPrimaryButton.tertiary` → `#C5EDDA` / `#004C31` | `icon.brandPrimaryButton.on-brand` → `#FFFFFF` / `#020617` |
+| Fill | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | — | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Outline | Default | *(transparent)* | `border.brandPrimaryButton.default` → `#007549` / `#84DBB4` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Hover | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.default` → `#007549` / `#84DBB4` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Selected | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.quaternary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Focus | *(transparent)* | `dimension.stroke.400` (`4px`) ring · `border.brandPrimaryButton.tertiary` → `#C5EDDA` / `#004C31` *(replaces 1px outline)* | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `border.disabledButton.tertiary` → `#E2E4E6` / `#363B3F` | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Ghost | Default | *(transparent — no bg token)* | — | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Ghost | Hover | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | — | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Ghost | Selected | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.quaternary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Ghost | Focus | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `dimension.stroke.400` (`4px`) ring · `border.brandPrimaryButton.tertiary` → `#C5EDDA` / `#004C31` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Ghost | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | — | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+
+> **Drop shadow:** Fill Default and Fill Hover carry `Brand Drop Shadow Bottom/300` effect (`rgba(8,167,104,0.08–0.10)`, 4px offset) — absent on all other states and styles.
+>
+> **Focus ring:** Focus applies a 4px (`dimension.stroke.400`) `border.brandPrimaryButton.tertiary` ring on top of the state's existing surface, independent of `Selected`. The two states can stack — a Selected button that receives keyboard focus shows the brand-tertiary ring around the quaternary surface.
+
+---
+
+#### 7h. Brand Circle Subdue Icon Button
+
+Source: Figma node `2103-645`. Border radius: `dimension.radius.600` = **24px** (full circle). Styles: Fill, Outline **only** (no Ghost). Sizes: **XSmall (32px)**, Small (36px), Medium (40px), Large (44px).
+
+> ⚠️ Key differences from Brand Subdue Square Icon Button (§7b):
+> - **Fill Default** uses **tertiary** surface (`#E2F3EB`) — lighter than Brand Subdue Icon's **secondary** (`#C5EDDA`)
+> - **Fill Hover** → `surface.brandPrimaryButton.tertiary-hover` = `#C5EDDA` (still lighter than Brand Subdue Icon's `.secondary-hover` = `#84DBB4`)
+> - **Outline Hover** → `surface.brandPrimaryButton.quaternary-hover` (`#E2F3EB`) + `border.brandPrimaryButton.quaternary-hover` (`#C5EDDA`)
+> - **XSmall** (32px / `dimension.size.600`) size available — unique to this variant; icon size is 14px (`dimension.size.300`)
+
+| Style | State | Surface Token | Border Token | Icon Token |
+|---|---|---|---|---|
+| Fill | Default | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | — | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Hover | `surface.brandPrimaryButton.tertiary-hover` → `#C5EDDA` / `#004C31` | — | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Active | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.quaternary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Focus | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` | `dimension.stroke.400` (`4px`) ring · `border.brandPrimaryButton.tertiary` → `#C5EDDA` / `#004C31` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Fill | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | — | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+| Outline | Default | *(transparent)* | `border.brandPrimary.default` → `#007549` / `#84DBB4` (`1px`) | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Hover | `surface.brandPrimaryButton.tertiary` → `#E2F3EB` / `#003322` *(light tint on hover)* | `border.brandPrimary.default` → `#007549` / `#84DBB4` (`1px`) | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Active | `surface.brandPrimaryButton.quaternary` → `#F4FBF8` / `#002318` | `border.brandPrimaryButton.quaternary` → `#E2F3EB` / `#003322` | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Focus | *(transparent)* | `dimension.stroke.400` (`4px`) ring · `border.brandPrimaryButton.tertiary` → `#C5EDDA` / `#004C31` *(replaces 1px outline)* | `icon.brandPrimaryButton.default` → `#007549` / `#84DBB4` |
+| Outline | Disabled | `surface.disabledButton.tertiary` → `#F4F5F5` / `#363B3F` | `border.disabledButton.tertiary` → `#E2E4E6` / `#363B3F` | `icon.disabledButton.tertiary` → `#ADB2B7` / `#636B72` |
+
+> **Focus ring:** Same 4px tertiary-border pattern as Brand Circle Icon Button (§7g) — applied on top of the existing surface, with Active stacking visually when both states coincide.
+>
+> **Active vs Selected:** Per Figma node `2103-645`, this family uses the term **Active** (toggle-on metaphor) where the standard Circle Icon Button (§7g) uses **Selected**. The token mapping is the same; the prop in code is `active` (with `selected` accepted as a legacy alias).
+
+---
+
+### 5.8. Typography Tokens
+
+All button labels use the UI font family. Font size and weight vary by button **Size**.
+
+| Property | Token | Value |
+|---|---|---|
+| Font Family | `typography.family.ui` | `Sarabun` |
+| Font Style (default) | `typography.style.medium` | `Medium` |
+| Font Weight | `typography.weight.medium` | `500` |
+
+#### Size-Specific Typography
+
+| Button Size | Figma Height | Recommended Font Size Token | Resolved Value |
+|---|---|---|---|
+| Small | 36px | `typography.size.sm` | `14px` |
+| Medium | 40px | `typography.size.base` | `16px` |
+| Large | 44px | `typography.size.base` | `16px` |
+| XSmall (Circle Subdue only) | 32px | `typography.size.xs` | `12px` |
+
+> **Note:** The Figma data provides component dimensions rather than explicit typography variable bindings in the sparse section-level export. The size mappings above follow standard design system conventions for the observed component heights. Confirm per-component typography in the full node detail view if precise validation is required.
+
+---
+
+### 5.9. Spacing & Dimension Tokens
+
+#### Button Container Heights
+
+| Size Name | Height | Dimension Token | Resolved |
+|---|---|---|---|
+| XSmall | 32px | `dimension.size.600` | `32px` |
+| Small | 36px | `dimension.size.700` | `36px` |
+| Medium | 40px | `dimension.size.800` | `40px` |
+| Large | 44px | `dimension.size.900` | `44px` |
+
+#### Internal Padding (Horizontal)
+
+Standard text buttons use horizontal padding to achieve their measured widths (111px Small, 137px Medium/Large). The following tokens apply:
+
+| Size | Padding X Token | Resolved | Padding Y Token | Resolved |
+|---|---|---|---|---|
+| Small | `dimension.space.300` | `12px` | `dimension.space.200` | `8px` |
+| Medium | `dimension.space.400` | `16px` | `dimension.space.200` | `8px` |
+| Large | `dimension.space.400` | `16px` | `dimension.space.300` | `12px` |
+
+#### Gap Between Icon and Label
+
+| Token | Resolved |
+|---|---|
+| `dimension.space.200` | `8px` |
+
+#### Border Radius
+
+Buttons use the **full** pill radius by default in this design system:
+
+| Token | Resolved | Notes |
+|---|---|---|
+| `dimension.radius.full` | `9999px` | Standard pill shape for all Brand, Neutral, Danger text & icon buttons |
+| `dimension.radius.200` | `8px` | Alternative rounded rect (if applied to specific variants) |
+
+#### Border Width (Outline Style)
+
+| Token | Resolved |
+|---|---|
+| `dimension.stroke.100` | `1px` |
+
+#### Icon Size
+
+| Button Size | Icon Size Token | Resolved |
+|---|---|---|
+| XSmall | `dimension.size.300` | `16px` |
+| Small | `dimension.size.400` | `20px` |
+| Medium | `dimension.size.400` | `20px` |
+| Large | `dimension.size.500` | `24px` |
+
+---
+
+### 5.10. Summary: Token Quick-Reference by Button Family
+
+| Button Family | Surface (Default) | Text/Icon (on-fill) | Border (Outline) |
+|---|---|---|---|
+| Brand Fill | `surface.brandPrimaryButton.default` (`#007549`) | `text/icon.brandPrimaryButton.on-brand` (`#FFFFFF`) | — |
+| Brand Outline | `surface.brandPrimaryButton.quinary` (`#FFFFFF`) | `text/icon.brandPrimaryButton.default` (`#007549`) | `border.brandPrimaryButton.default` (`#007549`) |
+| Brand Ghost | `surface.brandPrimaryButton.quaternary` (`#F4FBF8`) | `text/icon.brandPrimaryButton.default` (`#007549`) | — |
+| Brand Subdue Fill | `surface.brandPrimaryButton.secondary` (`#C5EDDA`) | `text/icon.brandPrimaryButton.default` (`#007549`) | — |
+| Brand Subdue Outline | `surface.brandPrimaryButton.quinary` (`#FFFFFF`) | `text/icon.brandPrimaryButton.default` (`#007549`) | `border.brandPrimaryButton.tertiary` (`#C5EDDA`) |
+| Danger Fill | `surface.dangerButton.default` (`#B91C1C`) | `text/icon.dangerButton.on-default` (`#FFFFFF`) | — |
+| Danger Outline | `surface.dangerButton.quinary` (`#FFFFFF`) | `text/icon.dangerButton.default` (`#B91C1C`) | `border.dangerButton.default` (`#DC2626`) |
+| Danger Ghost | `surface.dangerButton.quaternary` (`#FFF0F0`) | `text/icon.dangerButton.default` (`#B91C1C`) | — |
+| Danger Subdue Fill | `surface.dangerButton.tertiary` (`#FEE2E2`) | `text/icon.dangerButton.default` (`#B91C1C`) | — |
+| Danger Subdue Outline | *(transparent)* | `text/icon.dangerButton.default` (`#B91C1C`) | `border.dangerButton.tertiary` (`#FECACA`) |
+| Neutral Fill | `surface.neutralButton.default` (`#4D5358`) | `text/icon.neutralButton.on-neutral` (`#FFFFFF`) | — |
+| Neutral Outline | `surface.neutralButton.quinary` (`#FFFFFF`) | `text/icon.neutralButton.default` (`#4D5358`) | `border.neutralButton.default` (`#636B72`) |
+| Neutral Ghost | `surface.neutralButton.quaternary` (`#F9FBFB`) | `text/icon.neutralButton.default` (`#4D5358`) | — |
+| Neutral Subdue Fill | `surface.neutralButton.secondary` (`#E2E4E6`) | `text/icon.neutralButton.default` (`#4D5358`) | — |
+| Neutral Subdue Outline | `surface.neutralButton.quinary` (`#FFFFFF`) | `text/icon.neutralButton.default` (`#4D5358`) | `border.neutralButton.secondary` (`#ADB2B7`) |
+| Any Disabled | `surface.disabledButton.*` (fill/outline/ghost level) | `text/icon.disabledButton.on-disabled` or `.default` | `border.disabledButton.*` |
+
+> **Icon-only buttons** use the same surface/border tokens as their text counterparts — replace `text.*` with `icon.*` only. See §5.7 for full state tables.
+
+| Icon Button Family | Surface (Fill Default) | Icon Color | Border (Outline Default) |
+|---|---|---|---|
+| Brand Icon | `surface.brandPrimaryButton.default` (`#007549`) | `icon.brandPrimaryButton.on-brand` (`#FFFFFF`) | `border.brandPrimaryButton.default` (`#007549`) |
+| Brand Subdue Icon | `surface.brandPrimaryButton.secondary` (`#C5EDDA`) | `icon.brandPrimaryButton.default` (`#007549`) | `border.brandPrimaryButton.tertiary` (`#C5EDDA`) |
+| Danger Icon | `surface.dangerButton.default` (`#B91C1C`) | `icon.dangerButton.on-default` (`#FFFFFF`) | `border.dangerButton.default` (`#DC2626`) |
+| Danger Subdue Icon | `surface.dangerButton.tertiary` (`#FEE2E2`) | `icon.dangerButton.default` (`#B91C1C`) | `border.dangerButton.tertiary` (`#FECACA`) |
+| Neutral Icon | `surface.neutralButton.default` (`#4D5358`) | `icon.neutralButton.on-neutral` (`#FFFFFF`) | `border.neutralButton.default` (`#636B72`) |
+| Neutral Subdue Icon | `surface.neutralButton.secondary` (`#E2E4E6`) | `icon.neutralButton.default` (`#4D5358`) | `border.neutralButton.tertiary` (`#E2E4E6`) |
+
+---
+
+#### 5.10.1. Button Usage Rules — Do & Don't
+
+##### ✅ Do
+
+| # | Rule | Rationale |
+|---|------|-----------|
+| 1 | **Use Fill for the primary CTA, Outline for secondary, Ghost for tertiary** | Creates clear visual hierarchy — the user always knows which action is most important |
+| 2 | **Use Subdue Fill / Subdue Outline for low-emphasis actions inside cards, panels, or table rows** | Reduces visual noise in dense UI while preserving interactivity; avoids competing with the main CTA |
+| 3 | **Use Neutral buttons for UI-level actions that are brand-agnostic** — filter, sort, expand, collapse | Reserve Brand green for business/conversion actions; Neutral signals utility, not commitment |
+| 4 | **Apply Danger style only for destructive or irreversible actions** — delete, remove, reset | Danger red carries strong semantic weight; misusing it dilutes its warning value |
+| 5 | **Use Danger Subdue Fill / Outline for soft-warning contexts** — archive, flag, unpublish (reversible) | Signals caution without the alarm of full Danger — appropriate when the action is recoverable |
+| 6 | **Pair icon-only buttons with `aria-label` or `title`** — always | Icon-only buttons (`btn-icon`) are invisible to screen readers without an accessible label |
+| 7 | **Keep button sizes consistent within the same action group** — Sm / Md / Lg must not be mixed | Mixing sizes in one row creates visual imbalance and breaks spatial alignment |
+| 8 | **Use the `disabled` attribute — not `opacity: 0.5`** when an action is unavailable | The system provides explicit `surface/text/disabledButton.*` tokens; opacity overlay bypasses them and fails WCAG |
+
+##### ❌ Don't
+
+| # | Rule | Why |
+|---|------|-----|
+| 1 | **Don't place two Fill buttons side by side** | Two equal-weight CTAs confuse users about which action to take — one must always be demoted to Outline or Ghost |
+| 2 | **Don't mix Brand and Danger Fill in the same action group** | Conflicting semantic colors (green + red) obscure visual hierarchy and alarm users unnecessarily |
+| 3 | **Don't use Subdue Fill as the sole CTA in a standalone context** | Subdue variants have low visual weight by design — they will be missed as a primary action outside dense UI |
+| 4 | **Don't use Ghost as a primary CTA** | Ghost (`quaternary` surface) is intentionally low-emphasis — it will go unnoticed when used as the main action |
+| 5 | **Don't use Danger style for non-destructive actions** — e.g., "Save changes", "Submit form" | Users will hesitate or abandon a safe action if it appears dangerous |
+| 6 | **Don't use icon-only buttons for complex or unfamiliar actions** | Icons require learned meaning — use a text label or icon + label when the action isn't universally understood |
+| 7 | **Don't mix button sizes in the same action group** | Sm + Lg pairing in one row breaks visual rhythm and spatial consistency |
+| 8 | **Don't style a `<div>` or `<a>` as a button** without `role="button"` and keyboard handling | Breaks keyboard navigation and assistive technology — always use `<button>` for interactive triggers |
+
+##### Style → Hierarchy Quick Map
+
+| Intent | Style | Key Token |
+|--------|-------|-----------|
+| Primary CTA (brand) | Brand Fill | `surface/brandPrimaryButton/default` |
+| Secondary CTA (brand) | Brand Outline | `border/brandPrimaryButton/default` |
+| Tertiary CTA (brand) | Brand Ghost | `surface/brandPrimaryButton/quaternary` |
+| Passive / low-emphasis (brand) | Brand Subdue Fill · Subdue Outline | `surface/brandPrimaryButton/tertiary` |
+| UI action (brand-agnostic) | Neutral Fill · Outline · Ghost | `surface/neutralButton/default` |
+| Passive UI action | Neutral Subdue Fill · Subdue Outline | `surface/neutralButton/secondary` |
+| Destructive action | Danger Fill · Outline · Ghost | `surface/dangerButton/default` |
+| Soft warning / reversible risk | Danger Subdue Fill · Subdue Outline | `surface/dangerButton/tertiary` |
+| Unavailable action | Disabled tokens | `surface/disabledButton/tertiary` (never `opacity`) |
+| Icon-only (any family) | + `.btn-icon` class | square `36/40/44px` · requires `aria-label` |
+
+---
+
+### 5.11. Badge
+
+Badges are non-interactive labels used to communicate status, category, or count. The MIH system has two main families: **Status Badge** and **Colorful Badge** (including Colorful Icon Badge/CIB).
+
+---
+
+#### 5.11.1. Status Badge
+
+Status badges use semantic color tokens that convey meaning (info, success, warning, error, neutral). Each badge may contain a leading icon (semantic shape SVG) or dot (filled circle), and a text label.
+
+**Sizes**
+
+| Size | Height | Icon size | H-padding | Token |
+|------|--------|-----------|-----------|-------|
+| Medium (`bd-md`) | 24px | 14×14px | 8px | `dimension.height.badge.md` = `24` |
+| Large (`bd-lg`) | 32px | 16×16px | 12px | `dimension.height.badge.lg` = `32` |
+
+- Border-radius: `dimension.radius.full` (fully rounded pill)
+- Gap (icon ↔ text): `dimension.gap.badge` = `4px`
+
+**Token Mapping — Status Badge**
+
+| Style | Surface Token | Icon Token | Border Token | Resolved Color |
+|-------|--------------|------------|--------------|----------------|
+| Neutral | `surface.statusBadge.neutral` | `icon.statuslBadge.neutral` | — | Surface `#E2E4E6` · Icon `#636B72` |
+| Info | `surface.statusBadge.info` | `icon.statuslBadge.info` | — | Surface `#DBEAFE` · Icon `#1D4ED8` |
+| Success | `surface.statusBadge.success` | `icon.statuslBadge.success` | — | Surface `#D1FAE5` · Icon `#065F46` |
+| Warning | `surface.statusBadge.warning` | `icon.statuslBadge.warning` | — | Surface `#FEF3C7` · Icon `#92400E` |
+| Error | `surface.statusBadge.error` | `icon.statuslBadge.error` | — | Surface `#FEE2E2` · Icon `#991B1B` |
+
+> **Note:** Figma variable name for icon tokens uses the typo `statuslBadge` (lowercase "l" before "Badge"). This is intentional in the Figma token file — use `icon.statuslBadge.*` exactly as documented.
+
+**Icon usage per status**
+
+| Style | Icon element | SVG shape |
+|-------|-------------|-----------|
+| Neutral | Dot (`.badge-dot`) | Filled circle `r=4` |
+| Info | Semantic icon (`.badge-semantic-icon`) | Circle outline + `i` glyph |
+| Success | Semantic icon (`.badge-semantic-icon`) | Circle outline + checkmark |
+| Warning | Semantic icon (`.badge-semantic-icon`) | Triangle outline + `!` |
+| Error | Semantic icon (`.badge-semantic-icon`) | Circle outline + `×` |
+
+---
+
+#### 5.11.2. Colorful Badge — Subtle
+
+Subtle colorful badges use a light tinted surface with a matching icon dot. No border token.
+
+**Sizes (`ColorfulBadge` `size` prop)**
+
+| Size | Height | Label | H-padding | V-padding | Dot | Icon | Source |
+|------|--------|-------|-----------|-----------|-----|------|--------|
+| `default` | 32px (`dimension.size.600`) | `typography.size.sm` 14 Medium | 12px (`space.300`) | 4px (`space.100`) | 8 | 16 | Figma DS |
+| `small` | 24px (`dimension.size.500`) | `typography.size.xs` 12 Medium | 8px (`space.200`) | 4px (`space.100`) | 6 | 16 | Figma DS |
+| `xsmall` | 20px (`dimension.size.400`) | `typography.size.xxs` 10 Medium | 6px (`space.150`) | 2px (`space.050`) | 4 | 12 | Code-side (not in Figma DS) — inline tag next to body text, e.g. the "ใหม่" new-patient tag after a worklist name (20 ก.ย. 69) — shared as `NewPatientTag` (`src/components/badge/NewPatientTag.jsx`), replaces every worklist "ประเภท รายใหม่/รายเก่า" column (8 ต.ค. 69) |
+
+**Token Mapping — Colorful Badge Subtle**
+
+| Color | Surface Token | Icon Token | Resolved Surface | Resolved Icon |
+|-------|--------------|------------|-----------------|---------------|
+| Grey | `surface.colorfulBadge.grey` | `icon.colorfulBadge.grey` | `#E2E4E6` | `#636B72` |
+| Red | `surface.colorfulBadge.red` | `icon.colorfulBadge.red` | `#FEE2E2` | `#991B1B` |
+| Orange | `surface.colorfulBadge.orange` | `icon.colorfulBadge.orange` | `#FFEDD5` | `#9A3412` |
+| Amber | `surface.colorfulBadge.amber` | `icon.colorfulBadge.amber` | `#FEF3C7` | `#92400E` |
+| Yellow | `surface.colorfulBadge.yellow` | `icon.colorfulBadge.yellow` | `#FEF9C3` | `#854D0E` |
+| Lime | `surface.colorfulBadge.lime` | `icon.colorfulBadge.lime` | `#ECFCCB` | `#3F6212` |
+| Green | `surface.colorfulBadge.green` | `icon.colorfulBadge.green` | `#D1FAE5` | `#065F46` |
+| Teal | `surface.colorfulBadge.teal` | `icon.colorfulBadge.teal` | `#CCFBF1` | `#134E4A` |
+| Cyan | `surface.colorfulBadge.cyan` | `icon.colorfulBadge.cyan` | `#CFFAFE` | `#164E63` |
+| Blue | `surface.colorfulBadge.blue` | `icon.colorfulBadge.blue` | `#DBEAFE` | `#1D4ED8` |
+| Purple | `surface.colorfulBadge.purple` | `icon.colorfulBadge.purple` | `#EDE9FE` | `#5B21B6` |
+| Pink | `surface.colorfulBadge.pink` | `icon.colorfulBadge.pink` | `#FCE7F3` | `#9D174D` |
+
+All subtle badges use `.badge-dot` (filled circle SVG) as the leading icon element.
+
+---
+
+#### 5.11.3. Colorful Badge — Bold
+
+Bold colorful badges use a saturated filled surface with a white icon dot.
+
+**Token Mapping — Colorful Badge Bold**
+
+| Color | Surface Token | Icon Token | Resolved Surface |
+|-------|--------------|------------|-----------------|
+| Grey Bold | `surface.colorfulBadge.grey-bold` | `icon.colorfulBadge.grey-bold` | `#636B72` |
+| Red Bold | `surface.colorfulBadge.red-bold` | `icon.colorfulBadge.red-bold` | `#DC2626` |
+| Orange Bold | `surface.colorfulBadge.orange-bold` | `icon.colorfulBadge.orange-bold` | `#EA580C` |
+| Amber Bold | `surface.colorfulBadge.amber-bold` | `icon.colorfulBadge.amber-bold` | `#D97706` |
+| Yellow Bold | `surface.colorfulBadge.yellow-bold` | `icon.colorfulBadge.yellow-bold` | `#CA8A04` |
+| Lime Bold | `surface.colorfulBadge.lime-bold` | `icon.colorfulBadge.lime-bold` | `#65A30D` |
+| Green Bold | `surface.colorfulBadge.green-bold` | `icon.colorfulBadge.green-bold` | `#059669` |
+| Teal Bold | `surface.colorfulBadge.teal-bold` | `icon.colorfulBadge.teal-bold` | `#0D9488` |
+| Cyan Bold | `surface.colorfulBadge.cyan-bold` | `icon.colorfulBadge.cyan-bold` | `#0891B2` |
+| **Blue Bold** | `surface.colorfulBadge.blue-bold` ([`--surface-colorfulbadge-blue-bold`](src/index.css)) | white | **`#3B82F6`** (blue/500 — Figma 3396:1627 / 3401:4293 AISearch recent-history ICD code prefix) |
+| **Indigo Bold** | `surface.colorfulBadge.indigo-bold` ([`--surface-colorfulbadge-indigo-bold`](src/index.css)) | white | **`#818CF8`** (indigo/400 — Figma 156:27354 Doctor AI ICD chip prefix) |
+| Purple Bold | `surface.colorfulBadge.purple-bold` | `icon.colorfulBadge.purple-bold` | `#7C3AED` |
+| Pink Bold | `surface.colorfulBadge.pink-bold` | `icon.colorfulBadge.pink-bold` | `#DB2777` |
+
+Icon token resolves to `#FFFFFF` (white) for all bold variants.
+
+**How `ColorfulBadge` selects the bold surface.** When `hierarchy='primary'`, the component renders `var(--surface-colorfulbadge-${style}-bold, var(--text-colorfulbadge-${style}))`. The CSS variable fallback chain means colors that have a published `*-bold` token (currently **blue** + **indigo**) pick up the dedicated mid-tone bg automatically — colors without one fall back to the saturated 700 accent. Adding more bold tokens to `src/index.css` (e.g. `--surface-colorfulbadge-teal-bold`) opts that style into the dedicated bold surface without any component edit. Outline + secondary hierarchies never touch the bold token.
+
+```jsx
+{/* Figma 156:27354 — Doctor-AI ICD code chip badge. */}
+<ColorfulBadge style='indigo' hierarchy='primary'>A90</ColorfulBadge>
+{/* Renders bg #818CF8 (indigo-bold), text #FFFFFF. */}
+```
+
+---
+
+#### 5.11.4. Colorful Badge — Outline
+
+Outline badges use a transparent/white surface with a colored border and matching icon.
+
+**Token Mapping — Colorful Badge Outline**
+
+| Color | Surface Token | Icon Token | Border Token | Resolved Border |
+|-------|--------------|------------|--------------|-----------------|
+| Grey Outline | `surface.colorfulBadge.grey-ol` | `icon.colorfulBadge.grey` | `border.colorfulBadge.grey` | `#ADB2B7` |
+| Green Outline | `surface.colorfulBadge.green-ol` | `icon.colorfulBadge.green` | `border.colorfulBadge.green` | `#6EE7B7` |
+
+- Surface resolves to `#FFFFFF` (white / transparent)
+- Border width: `dimension.stroke.100` = `1px`
+- Icon uses the same subtle-tier icon token as the matching subtle variant
+
+---
+
+#### 5.11.5. Colorful Icon Badge (CIB)
+
+CIB is a circular badge container with a centered SVG icon. It is used standalone (no text label).
+
+**Sizes**
+
+| Size class | Container size | Icon size | Token |
+|------------|---------------|-----------|-------|
+| `cib-sm` | 24×24px | 12×12px | `dimension.size.cib.sm` = `24` |
+| `cib-md` | 32×32px | 14×14px | `dimension.size.cib.md` = `32` |
+| `cib-lg` | 40×40px | 16×16px | `dimension.size.cib.lg` = `40` |
+| `cib-xl` | 48×48px | 20×20px | `dimension.size.cib.xl` = `48` |
+
+- Border-radius: `dimension.radius.full` (circle)
+
+**Token Mapping — CIB**
+
+| Color | Surface Token | Icon Token | Resolved Surface |
+|-------|--------------|------------|-----------------|
+| Grey | `surface.colorfulBadge.grey` | `icon.colorfulBadge.grey` | `#E2E4E6` · `#636B72` |
+| Red | `surface.colorfulBadge.red` | `icon.colorfulBadge.red` | `#FEE2E2` · `#991B1B` |
+| Orange | `surface.colorfulBadge.orange` | `icon.colorfulBadge.orange` | `#FFEDD5` · `#9A3412` |
+| Amber | `surface.colorfulBadge.amber` | `icon.colorfulBadge.amber` | `#FEF3C7` · `#92400E` |
+| Yellow | `surface.colorfulBadge.yellow` | `icon.colorfulBadge.yellow` | `#FEF9C3` · `#854D0E` |
+| Lime | `surface.colorfulBadge.lime` | `icon.colorfulBadge.lime` | `#ECFCCB` · `#3F6212` |
+| Green | `surface.colorfulBadge.green` | `icon.colorfulBadge.green` | `#D1FAE5` · `#065F46` |
+| Teal | `surface.colorfulBadge.teal` | `icon.colorfulBadge.teal` | `#CCFBF1` · `#134E4A` |
+| Cyan | `surface.colorfulBadge.cyan` | `icon.colorfulBadge.cyan` | `#CFFAFE` · `#164E63` |
+| Blue | `surface.colorfulBadge.blue` | `icon.colorfulBadge.blue` | `#DBEAFE` · `#1D4ED8` |
+| Purple | `surface.colorfulBadge.purple` | `icon.colorfulBadge.purple` | `#EDE9FE` · `#5B21B6` |
+| Pink | `surface.colorfulBadge.pink` | `icon.colorfulBadge.pink` | `#FCE7F3` · `#9D174D` |
+| Grey Outline (`grey-ol`) | `surface.colorfulBadge.grey-ol` | `icon.colorfulBadge.grey` | `#FFFFFF` · `border.colorfulBadge.grey` `#ADB2B7` |
+| Green Outline (`green-ol`) | `surface.colorfulBadge.green-ol` | `icon.colorfulBadge.green` | `#FFFFFF` · `border.colorfulBadge.green` `#6EE7B7` |
+
+CIB uses the `.cib-icon` class on its inner `<svg>` element; toggling the Icon control in the preview hides/shows `.cib-icon` alongside `.badge-semantic-icon`.
+
+---
+
+#### 5.11.6. Badge Text Tokens
+
+| Style Family | Text Token | Resolved Color |
+|-------------|-----------|----------------|
+| Status Badge (all) | `text.statuslBadge.default` | Inherits icon token color (same as `icon.statuslBadge.*`) |
+| Colorful Badge Subtle (all) | `text.colorfulBadge.default` | Inherits icon token color (same as `icon.colorfulBadge.*`) |
+| Colorful Badge Bold (all) | `text.colorfulBadge.on-bold` | `#FFFFFF` |
+
+> Text tokens follow the same "statusl" typo convention as icon tokens for status badges.
+
+---
+
+#### 5.11.7. Badge Dimension Summary
+
+| Token | Value | Description |
+|-------|-------|-------------|
+| `dimension.height.badge.md` | `24px` | Medium badge height |
+| `dimension.height.badge.lg` | `32px` | Large badge height |
+| `dimension.padding.badge.md` | `0 8px` | Medium horizontal padding |
+| `dimension.padding.badge.lg` | `0 12px` | Large horizontal padding |
+| `dimension.gap.badge` | `4px` | Icon-to-text gap |
+| `dimension.radius.full` | `9999px` | Pill border-radius (all badges) |
+| `dimension.stroke.100` | `1px` | Outline badge border width |
+| `dimension.size.badge.icon.md` | `14px` | Icon size in md badge |
+| `dimension.size.badge.icon.lg` | `16px` | Icon size in lg badge |
+| `dimension.size.cib.sm` | `24px` | CIB small container |
+| `dimension.size.cib.md` | `32px` | CIB medium container |
+| `dimension.size.cib.lg` | `40px` | CIB large container |
+| `dimension.size.cib.xl` | `48px` | CIB extra-large container |
+
+---
+
+#### 5.11.8. Usage Rules — Do & Don't
+
+##### ✅ Do
+
+| # | Rule | Example |
+|---|------|---------|
+| 1 | **ต้องมีอย่างน้อย 1 element** — icon, dot, หรือ text อย่างน้อยหนึ่งอย่าง | `<badge text-only>`, `<badge dot-only>`, `<CIB icon-only>` |
+| 2 | **ใช้ semantic color ตรงความหมาย** — info/success/warning/error ต้องสื่อความหมายที่ถูกต้อง | Success badge สำหรับ "Approved", Error badge สำหรับ "Failed" |
+| 3 | **ใช้ colorful badge สำหรับ category / tag** — ที่ไม่ใช่ status meaning | blue "Design", purple "UX", green "Frontend" |
+| 4 | **ข้อความสั้นกระชับ 1–3 คำ** — badge ไม่ใช่ที่สำหรับ description | "Active", "Draft", "Pending", "In Review" |
+| 5 | **ใช้ขนาดสม่ำเสมอในบริบทเดียวกัน** — ไม่ผสม md (32px) และ sm (24px) ในแถวเดียวกัน | ใช้ `bd-md` ทั้งหมดในตาราง หรือ default (24px) ทั้งหมด |
+
+##### ❌ Don't
+
+| # | Rule | Why |
+|---|------|-----|
+| 1 | **ห้ามใช้ badge เปล่า** — badge ที่ไม่มี icon, dot, หรือ text เลย | Empty pill ไม่สื่อความหมาย และ violates minimum content requirement |
+| 2 | **ห้ามใช้ icon + dot พร้อมกันบน badge เดียว** — เลือกอย่างใดอย่างหนึ่ง | Redundant double indicator ทำให้ badge ดู cluttered และ inconsistent กับ Figma spec |
+| 3 | **ห้ามใช้ badge เป็น interactive element** — ไม่มี click handler, cursor pointer, หรือ underline | Badge เป็น informational label ไม่ใช่ button หรือ link — ใช้ Button component แทน |
+| 4 | **ห้ามใช้ text ที่ยาวเกินไป** — ไม่ truncate text ด้วย ellipsis | Badge ที่ truncate สูญเสีย readability — ถ้าข้อมูลยาว ใช้ chip หรือ tag component แทน |
+| 5 | **ห้ามใช้สีผิด semantic** — เช่น ใช้ red bold badge สำหรับ non-error เพียงเพราะ aesthetic | ทำให้ users สับสนกับ error state — ใช้ colorful badge แทน status badge หากไม่ต้องการสื่อ status |
+
+##### Minimum Content Rule (สรุป)
+
+```
+Badge ต้องมีอย่างน้อย:
+  icon  (badge-semantic-icon สำหรับ status)
+  OR
+  dot   (badge-dot สำหรับ neutral status + colorful)
+  OR
+  text  (badge-text)
+
+CIB (Colorful Icon Badge) = icon-only badge → ยกเว้นกฎ text requirement
+Empty badge = ❌ INVALID
+```
+
+---
+
+### 5.12. Notes for Developers
+
+1. **Brand mode switching**: All tokens prefixed `Brand/primary/*` or `Brand/secondary/*` will automatically remap when the brand mode changes (e.g., switching from `default` to `sky-cyan`). No component code changes are required.
+
+2. **Disabled opacity vs. disabled tokens**: This system uses **explicit disabled tokens** (separate color values) rather than opacity overlays. Apply the disabled token directly — do not add `opacity: 0.5`.
+
+3. **Surface vs. Background tokens**: Both token groups exist. `surface.*` is preferred for interactive UI components. `background.*` is used in non-interactive or layout contexts.
+
+4. **Selected state**: The "Selected" state represents a toggled-on condition (e.g., a filter button that is active). It uses a lighter surface level than the Default state to signal selection without the full visual weight of the filled button.
+
+5. **Border width for Outline style**: Always `dimension.stroke.100` = `1px`. The stroke is inside the component bounds.
+
+6. **Icon-only buttons**: Use the same surface/icon tokens as text buttons at the same style/state combination. Circle variants use `dimension.radius.full` for the container; square icon buttons use `dimension.radius.200` (8px) or `dimension.radius.full` depending on the specific frame.
+
+---
+
+### 5.13. Figma ↔ React Component Map
+
+Central index of Figma component_sets / components in MIH Design System Foundation (`SBdh4TtY0KAa22s3dnyRNr`) paired with their React implementations. Use this as the **source of truth** for cross-tool navigation — open the Figma node in the design tool, then jump to the React file (and vice-versa).
+
+**Why this exists (not Code Connect):** Figma's official Code Connect mapping API (`send_code_connect_mappings`, `@figma/code-connect` CLI) requires an **Organization or Enterprise plan with Developer seats**. Until the org upgrades, this table is the manual equivalent — pair-tested with `get_metadata` on the live DS file.
+
+**Convention** — every React component file in `src/components/` SHOULD include a header docblock referencing its Figma node id, e.g.:
+
+```jsx
+/* MIH BrandButton — Figma node 231:29 (Brand Button ✅ · MIH Design System Foundation). */
+```
+
+The ✅ suffix marks the **approved** version of the component; some files reference older draft node ids historically (e.g. Alert.jsx had `325:2623` before the approved `297:59` set landed). When updating, supersede the old id and note it inline rather than deleting the history.
+
+#### Verified mappings (Phase 1)
+
+| Figma node | Figma name | React file | React export |
+|---|---|---|---|
+| `231:29`     | Brand Button ✅                 | [src/components/button/BrandButton.jsx](src/components/button/BrandButton.jsx) | `BrandButton` |
+| `377:11596`  | Brand Icon Button ✅            | [src/components/button/BrandIconButton.jsx](src/components/button/BrandIconButton.jsx) | `BrandIconButton` |
+| `302:73`     | Status Badge ✅                 | [src/components/badge/StatusBadge.jsx](src/components/badge/StatusBadge.jsx) | `StatusBadge` |
+| `2076:8413`  | Colorful Badge ✅               | [src/components/badge/ColorfulBadge.jsx](src/components/badge/ColorfulBadge.jsx) | `ColorfulBadge` |
+| `2307:11697` | Colorful icon Badge ✅          | [src/components/badge/ColorfulIconBadge.jsx](src/components/badge/ColorfulIconBadge.jsx) | `ColorfulIconBadge` |
+| `297:59`     | Alert (Large) ✅                | [src/components/alert/Alert.jsx](src/components/alert/Alert.jsx) | `Alert` |
+| `3355:3149`  | Small Alert ✅                  | [src/components/alert/SmallAlert.jsx](src/components/alert/SmallAlert.jsx) | `SmallAlert` |
+| `2796:3168`  | Action List ✅                  | [src/components/list/ActionList.jsx](src/components/list/ActionList.jsx) | `ActionList` |
+| `292:21`     | Accordion ✅                    | _(no React equivalent yet — TODO)_ | — |
+
+#### Pending mappings (Phase 2 — to be filled)
+
+To extend this table, run a one-off Figma scan (`use_figma` walking `figma.root.children` filtered to `COMPONENT_SET` nodes), then verify each React file exists. Add rows for at least: Neutral Button, Neutral Icon Button, Brand Subdue Button, Danger Button, Inputs (TextField, Select), Checkbox, Radio, Switch, Popup, Tabs, Stepper, Date Picker, Calendar.
+
+The MIH DS Foundation file has **~1500 component nodes** total (most are Feather icon imports on the `icon ✍️` page — those are *not* the target. Focus on `Component ✅` / `Button ✅ 🌙 ✍️` / `Badge ✅ 🌙 ✍️` etc. — the ✅-flagged production versions).
+
+#### Workflow when adding a new DS component
+
+1. Build the variant set in MIH Design System Foundation, name it `Component/<Name>` with ✅ suffix when approved.
+2. Capture its node id via `get_metadata` or inspecting the URL.
+3. Create the React file in `src/components/<family>/<Name>.jsx`.
+4. Add docblock header: `/* MIH <Name> — Figma node <id> (<Name> ✅ · MIH DS Foundation). */`.
+5. Add a row to §5.13 above.
+6. Add a Guidelines entry to [ComponentsLibraryPage.jsx](src/pages/components/ComponentsLibraryPage.jsx) with the demo + Do/Don't matrix.
+
+---
+
+## Appendix: How to Use This Reference
+
+### Token Path Format
+
+```
+{layer}.{category}.{variant}.{state}
+```
+
+**Examples:**
+```
+background.brandPrimary.default         → Brand primary color (changes per brand mode)
+background.brandPrimary.default-hover   → Hover state of the above
+text.neutral.default                    → Neutral text color (same across brands)
+border.brandPrimary.default             → Brand-colored border
+```
+
+### Implementing Multi-Brand Support
+
+1. Use **Semantic tokens** in all components (never Primitive tokens directly)
+2. Switch the **Brand mode** (default/B/C/D/E/F/G) to change `primary` + `secondary` colors globally
+3. Switch the **light/dark mode** on the Semantic layer to change the full theme
+4. Switch the **Platform mode** (desktop/mobile/tablet) to apply responsive sizing
+
+### Quick Reference: Brand Mode Colors
+
+| Mode | Primary (500) | Secondary (500) |
+|------|--------------|-----------------|
+| `default` | `#54CF97` | `#53954E` |
+| `blue-serenity` | `#8EA0F8` | `#8EA0F8` |
+| `cool-lavender` | `#6E45BC` | `#6E45BC` |
+| `dusty-mauve` | `#977177` | `#977177` |
+| `muted-teal` | `#6F9693` | `#6F9693` |
+| `pink` | `#EC4899` | `#EF4444` |
+| `rose` | `#E27B7F` | `#E27B7F` |
+| `sky-cyan` | `#0E90E8` | `#0E90E8` |
+| `soft-peach` | `#E05825` | `#E05825` |
+| `warm-gray` | `#8A8078` | `#8A8078` |
+
+
+---
+
 ## Appendix B: Icon Reference (MIH Design System)
 
 > **Source:** ของจริงในเว็บ — `src/components/icons/Icon.jsx` · ชื่อ Material Symbols ที่เรียกจริงใน `src/` (ตรวจกับชุด Material Symbols Outlined แล้ว) · ไม่รวม mobile / kiosk  
