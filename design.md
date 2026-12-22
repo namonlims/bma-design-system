@@ -14422,7 +14422,7 @@ Props: `hn` · `onCard` · hover/แตะ = `TooltipGroups` (หัวข้อ
 ### 6.51 PublicNoteBanner (ลงทะเบียน 26 ต.ค. 69)
 
 **PublicNoteBanner** — ป้ายเตือน Public Note ของผู้ป่วยเคสพิเศษ (พฤติกรรมพึงระวัง) ใต้การ์ดผู้ป่วยบนหน้าตรวจรักษา · ไฟล์ `src/components/patient/PublicNoteBanner.jsx` · API: `hn`
-· ข้อมูล `listPublicNotes(hn)` (`src/data/publicNotes.js`, ค่าตั้งต้น 67-00003 · 67-00010) · ไม่มีโน้ตที่เปิดอยู่ = ไม่แสดงอะไร · ใช้ที่ `/treat/record` (WG1 EMR-19)
+· มาจากแพทย์ติ๊ก "ผู้ป่วยรายนี้ต้องดูแลเป็นพิเศษ (Special care)" (`PsychDoctorFlag`) ข้อความเดียวกับป้าย checkbox · `listPublicNotes(hn)` (`src/data/publicNotes.js`, ค่าตั้งต้น 67-00003 · 67-00010) · ไม่ได้ติ๊ก = ไม่แสดงอะไร · ใช้ที่ `/treat/record` (WG1 EMR-19)
 
 | ส่วน | รายละเอียด |
 |---|---|
@@ -14991,7 +14991,7 @@ Props: ไม่มี (ผู้เรียกตัดสินว่าจ�
 
 | ส่วน | รายละเอียด |
 |---|---|
-| "มาฟังผล" | `ResultsVisitBadge` = ข้อความ xs `--text-info-default` + hover `TooltipGroups` (ส่งจาก · ผู้ส่ง · เวลา · แพทย์ · นัดพบแพทย์) |
+| "มาฟังผล" | `ResultsVisitBadge` = ข้อความ xs `--text-info-default` + hover `TooltipGroups`: นัดฟังผล (เรื่องที่นัดฟังผล · เวลานัด · แพทย์) → การส่งต่อ (ส่งจาก · ผู้ส่ง · เวลา) (21 ธ.ค. 69) |
 | "มารับยาแทน" | `ProxyPickupText` = ข้อความ xs `--text-info-default` (ไม่มี "· ข้ามคัดกรอง") |
 | ระยะ | ระหว่างรายการ 6 (`--dim-space-150`) · ตัดบรรทัดได้ |
 
