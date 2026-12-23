@@ -15306,15 +15306,15 @@ Props: ไม่มี (ผู้เรียกตัดสินว่าจ�
 ### 6.139 ReferralTransferPanel · ReferralTransferPopup (ลงทะเบียน 11 พ.ย. 69)
 
 **ReferralTransferPanel** — เนื้อหาแท็บ "ส่งต่อ" ของทุก worklist (`QueuePageShell consult='auto'` ใส่ให้ · คีย์ `REFERRAL_TAB_KEY`) · ไฟล์ `src/components/queue/ReferralTransferPanel.jsx` · ไม่มี prop (อ่านบทบาทปัจจุบัน)
-**ReferralTransferPopup** — ป๊อปอัป "รับผู้ป่วยส่งกลับ (Refer-in)" / "บันทึกการดูแล…" / "บันทึกผลการส่งไป (Refer Out)" · ไฟล์ `src/components/queue/ReferralTransferPopup.jsx` · API: `row` · `onClose` · `onSaved(row, entry)` · `demo`
+**ReferralTransferPopup** — ป๊อปอัป "รับเคสที่ส่งต่อมา" / "บันทึกการดูแล…" / "บันทึกผลการส่งตัวออก (Refer-out)" · ไฟล์ `src/components/queue/ReferralTransferPopup.jsx` · API: `row` · `onClose` · `onSaved(row, entry)` · `readOnly` · `demo`
 · ข้อมูล `src/data/referralTransfers.js` (ทะเบียน `/treat/refer` + ชุดตัวอย่างต่อคลินิก · ประวัติ `mih:referral-transfer-log`) · กติกาเต็ม `.claude/rules/worklist-consult.md`
 
 | ส่วน | รายละเอียด |
 |---|---|
-| แท็บย่อย | `TabBar` + `TabPill` กลาง "ส่งกลับ (Refer-in)" · "ส่งไป (Refer Out)" + count · จอแคบขึ้นบรรทัดใหม่ในการ์ด (ไม่ถูกตัด) |
+| แท็บย่อย | `TabBar` + `TabPill` กลาง "รับตัวเข้า (Refer-in)" · "ส่งตัวออก (Refer-out)" · "ส่งตัวกลับ (Refer-back)" + count · จอแคบขึ้นบรรทัดใหม่ในการ์ด (ไม่ถูกตัด) |
 | ตาราง | `Table`: วันที่ส่ง · ผู้รับบริการ · ส่งมาจาก/ส่งไปที่ · สาเหตุที่ส่งต่อ · สถานะ (`StatusBadge`) · การดำเนินการ (ตรึงขวา) |
-| ปุ่ม | รอรับ = `BrandButton` fill sm "รับเคส" (มติ คทง.3 10 พ.ย. 69) · อื่น = `BrandSubdueButton` outline sm "บันทึก" |
-| ป๊อปอัป | ข้อมูลการส่งต่อ (`ReviewRow`) → ผลการรับ/ผลจากปลายทาง (`SelectableCardButton`) · วันนัด · บันทึก → "ประวัติการบันทึก N ครั้ง" (`Table`, ใหม่ → เก่า) |
+| ปุ่ม | `useReferActions` · รอรับ (โรงพยาบาลส่งมา) = `ApprovalIconButtons` "รับเคส" + "ปฏิเสธ" · ในสำนักอนามัย = ประวัติ "ส่งต่อแล้ว" · คำร้องส่งออก "เลือกปลายทางนี้" / "ส่งคำร้องเพิ่ม" (ทุกแห่งปฏิเสธ) = `BrandButton` fill sm · งานอื่นทั้งหมดอยู่ใน `RowActionMenu` ⋮ ทุกแถว |
+| ป๊อปอัป | ข้อมูลการส่งต่อ (`ReviewRow`) → รอรับ: วันนัด* · เวลา · คลินิก* · แพทย์* + "ยืนยันตัวตนผู้รับเคส" รหัสประจำตัว* (`PasswordField` · ผู้ใช้ 22 ธ.ค. 69) · บันทึก → "ประวัติการบันทึก N ครั้ง" (`Table`, ใหม่ → เก่า) |
 
 ### 6.140 FastTrackMark (ลงทะเบียน 9 พ.ย. 69)
 
