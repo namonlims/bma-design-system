@@ -14458,7 +14458,7 @@ Props: `hn` · `onCard` · hover/แตะ = `TooltipGroups` (หัวข้อ
 
 ### 6.54 FormFieldBlock (ลงทะเบียน 26 ต.ค. 69)
 
-**FormFieldBlock** — กรอบช่องกรอกในฟอร์ม/ป๊อปอัป: ชื่อช่อง (+ * · ⓘ) → คำขยาย → ตัวกรอก → ข้อความผิดพลาด · ไฟล์ `src/components/forms/FormFieldBlock.jsx` · API: `label` · `sublabel` · `required` · `error` · `info` (ทูลทิปขาว) · `wide` (เต็มแถว grid) · `labelWeight` 'regular' | 'medium' · `children`
+**FormFieldBlock** — กรอบช่องกรอกในฟอร์ม/ป๊อปอัป: ชื่อช่อง (+ * · ⓘ) → คำขยาย → ตัวกรอก → ข้อความผิดพลาด · ไฟล์ `src/components/forms/FormFieldBlock.jsx` · API: `label` · `sublabel` · `required` · `error` · `info` (ทูลทิปขาว) · `wide` (เต็มแถว grid) · `labelWeight` 'regular' | 'medium' · `subgrid` (ช่องในกริดเดียวกันใช้แถวชื่อช่องร่วมกัน ตัวกรอกอยู่เส้นเดียวแม้บางช่องมีคำขยาย · ลูกในกริดต้องเป็น subgrid ทุกตัว) · ⓘ อยู่ท้ายชื่อช่องบรรทัดแรก · `children`
 · แทน `FieldBlock` ที่เคยเขียนซ้ำในป๊อปอัปขึ้นทะเบียน FP · TB · สุขภาพจิต · HIV/STI และแบบประเมิน TB (`labelWeight='medium'`)
 
 | ส่วน | รายละเอียด |
